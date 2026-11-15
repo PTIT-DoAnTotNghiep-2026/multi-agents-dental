@@ -1,0 +1,56 @@
+{
+  "schema_version": "dental-dense-index-v1",
+  "count": 1738,
+  "encoder": {
+    "model": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "dimension": 384,
+    "normalize_embeddings": true,
+    "dtype": "float32",
+    "input_version": "e5-passages-v1",
+    "passage_prefix": "passage: ",
+    "query_prefix": "query: ",
+    "max_sequence_length": 512,
+    "model_files_sha256": {
+      "model.safetensors": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+      "config.json": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959",
+      "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+      "tokenizer_config.json": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b",
+      "sentence_bert_config.json": "948201d8329907aae938fa62f9ceeed53f5694dacc2b87b9f3b78b37ee986529",
+      "modules.json": "c6e29747481e8b5dd2b58401966aeac910de39092f90cda9a704b1545f902b04",
+      "1_Pooling/config.json": "987f7a67a38fa564c849bb5d277c52ab9088a84368fc0be31a354125aebb12a0"
+    }
+  },
+  "source_files": {
+    "data/processed/public/chunks.jsonl": "b18f7025df9363f1b7d3a6df4ae21dcce7d9c7c3167b31cbbd05d2e7a602868e",
+    "data/processed/public/documents.jsonl": "1f95c931309424e63414d80511d71ef3d5b2011f02b135c53f59a98a78773084"
+  },
+  "records_sha256": "48c8b79292d7a2bd5d0b5bc1426533144d24117103ea133c63788ac7022c71cb",
+  "encoding_order": "token_length_desc_stable",
+  "max_passage_tokens": 364,
+  "status": "complete",
+  "completed_rows": 1738,
+  "elapsed_seconds": 104.81299999999464,
+  "runtime": {
+    "device": "cpu",
+    "threads": 6,
+    "batch_size": 32,
+    "torch": "2.6.0+cpu",
+    "sentence-transformers": "3.4.1",
+    "transformers": "4.48.3",
+    "numpy": "2.4.6"
+  },
+  "created_at": "2026-11-15T03:04:49.965169+00:00",
+  "reused_from": "D:\\Project\\DATN\\Multi-Agent-System-Using-Dental-Data-main\\data\\vectorstore\\e5_small_v1\\public",
+  "reused_indices": [],
+  "reused_rows": 0,
+  "new_embedding_rows": 1738,
+  "vectors_sha256": "106264d9e54cfb45283ae35a719e6dbbbb1f2b37f02c3ffc8211a1acaa9a4b57",
+  "completed_at": "2026-11-15T03:06:34.866426+00:00",
+  "counts_by_source": {
+    "byt": 1738
+  },
+  "counts_by_language": {
+    "vi": 1738
+  }
+}

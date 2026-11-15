@@ -1,0 +1,515 @@
+{
+  "purpose": "Terminology for search queries only; never answer evidence. Original questions and original source chunks are preserved.",
+  "terms": [
+    {
+      "vi": [
+        "sâu răng sữa"
+      ],
+      "en": [
+        "caries in primary teeth",
+        "primary tooth caries"
+      ]
+    },
+    {
+      "vi": [
+        "sâu răng"
+      ],
+      "en": [
+        "dental caries",
+        "tooth decay"
+      ]
+    },
+    {
+      "vi": [
+        "ngưng tiến triển sâu răng",
+        "làm ngừng sâu răng"
+      ],
+      "en": [
+        "caries arrest",
+        "arresting dental caries",
+        "arresting caries"
+      ]
+    },
+    {
+      "vi": [
+        "bạc diamine fluoride"
+      ],
+      "en": [
+        "silver diamine fluoride"
+      ]
+    },
+    {
+      "vi": [
+        "kỹ thuật Hall"
+      ],
+      "en": [
+        "Hall technique"
+      ]
+    },
+    {
+      "vi": [
+        "chụp thép không gỉ",
+        "chụp thép làm sẵn"
+      ],
+      "en": [
+        "stainless steel crown",
+        "preformed metal crown"
+      ]
+    },
+    {
+      "vi": [
+        "răng hàm sữa"
+      ],
+      "en": [
+        "primary molars",
+        "primary molar"
+      ]
+    },
+    {
+      "vi": [
+        "hội chứng kém khoáng hóa men răng hàm - răng cửa",
+        "kém khoáng hóa men răng hàm - răng cửa",
+        "kém khoáng hóa men răng hàm lớn - răng cửa"
+      ],
+      "en": [
+        "molar incisor hypomineralization",
+        "molar incisor hypomineralisation"
+      ]
+    },
+    {
+      "vi": [
+        "máng nhai"
+      ],
+      "en": [
+        "occlusal splint",
+        "bite splint"
+      ]
+    },
+    {
+      "vi": [
+        "nghiến răng"
+      ],
+      "en": [
+        "bruxism"
+      ]
+    },
+    {
+      "vi": [
+        "chọc rửa khớp thái dương hàm",
+        "bơm rửa nội khớp thái dương hàm",
+        "bơm rửa nội khớp"
+      ],
+      "en": [
+        "arthrocentesis",
+        "temporomandibular joint arthrocentesis"
+      ]
+    },
+    {
+      "vi": [
+        "rối loạn khớp thái dương hàm"
+      ],
+      "en": [
+        "temporomandibular disorder",
+        "temporomandibular joint disorder"
+      ]
+    },
+    {
+      "vi": [
+        "khớp thái dương hàm"
+      ],
+      "en": [
+        "temporomandibular joint"
+      ]
+    },
+    {
+      "vi": [
+        "giá khớp thích ứng"
+      ],
+      "en": [
+        "adjustable dental articulator"
+      ]
+    },
+    {
+      "vi": [
+        "giá khớp"
+      ],
+      "en": [
+        "dental articulator",
+        "articulator"
+      ]
+    },
+    {
+      "vi": [
+        "mảng bám răng",
+        "mảng bám"
+      ],
+      "en": [
+        "dental plaque"
+      ]
+    },
+    {
+      "vi": [
+        "hủy khoáng",
+        "khử khoáng"
+      ],
+      "en": [
+        "demineralization"
+      ]
+    },
+    {
+      "vi": [
+        "tái khoáng"
+      ],
+      "en": [
+        "remineralization"
+      ]
+    },
+    {
+      "vi": [
+        "men răng"
+      ],
+      "en": [
+        "tooth enamel",
+        "enamel"
+      ]
+    },
+    {
+      "vi": [
+        "ngà răng"
+      ],
+      "en": [
+        "dentin",
+        "dentine"
+      ]
+    },
+    {
+      "vi": [
+        "viêm nướu",
+        "viêm lợi"
+      ],
+      "en": [
+        "gingivitis"
+      ]
+    },
+    {
+      "vi": [
+        "điều trị bệnh nha chu",
+        "điều trị nha chu"
+      ],
+      "en": [
+        "periodontal treatment",
+        "periodontal therapy"
+      ]
+    },
+    {
+      "vi": [
+        "bệnh nha chu",
+        "viêm nha chu",
+        "viêm quanh răng"
+      ],
+      "en": [
+        "periodontitis",
+        "periodontal disease"
+      ]
+    },
+    {
+      "vi": [
+        "tụt lợi",
+        "tụt nướu"
+      ],
+      "en": [
+        "gingival recession"
+      ]
+    },
+    {
+      "vi": [
+        "viêm quanh implant"
+      ],
+      "en": [
+        "peri-implantitis"
+      ]
+    },
+    {
+      "vi": [
+        "che tủy trực tiếp"
+      ],
+      "en": [
+        "direct pulp capping",
+        "pulp capping"
+      ]
+    },
+    {
+      "vi": [
+        "che tủy gián tiếp"
+      ],
+      "en": [
+        "indirect pulp capping",
+        "pulp capping"
+      ]
+    },
+    {
+      "vi": [
+        "phẫu thuật cắt chóp",
+        "cắt chóp răng",
+        "cắt chóp"
+      ],
+      "en": [
+        "apicoectomy",
+        "root-end surgery",
+        "apical surgery"
+      ]
+    },
+    {
+      "vi": [
+        "điều trị nội nha một lần hẹn",
+        "nội nha một lần hẹn",
+        "điều trị nội nha một thì",
+        "nội nha một thì"
+      ],
+      "en": [
+        "single-visit root canal treatment",
+        "single-visit endodontic treatment",
+        "single-visit"
+      ]
+    },
+    {
+      "vi": [
+        "nhiều lần hẹn"
+      ],
+      "en": [
+        "multiple-visit",
+        "multi-visit"
+      ]
+    },
+    {
+      "vi": [
+        "lành thương quanh chóp"
+      ],
+      "en": [
+        "periapical healing",
+        "apical healing"
+      ]
+    },
+    {
+      "vi": [
+        "viêm tủy"
+      ],
+      "en": [
+        "pulpitis"
+      ]
+    },
+    {
+      "vi": [
+        "cắt thân răng"
+      ],
+      "en": [
+        "coronectomy"
+      ]
+    },
+    {
+      "vi": [
+        "thần kinh huyệt răng dưới",
+        "thần kinh răng dưới",
+        "ống thần kinh răng dưới"
+      ],
+      "en": [
+        "inferior alveolar nerve"
+      ]
+    },
+    {
+      "vi": [
+        "viêm huyệt ổ răng khô",
+        "viêm ổ răng khô",
+        "ổ răng khô"
+      ],
+      "en": [
+        "dry socket",
+        "alveolar osteitis"
+      ]
+    },
+    {
+      "vi": [
+        "lành thương ổ răng",
+        "lành thương huyệt ổ răng"
+      ],
+      "en": [
+        "socket healing",
+        "extraction socket healing"
+      ]
+    },
+    {
+      "vi": [
+        "huyết tương giàu fibrin"
+      ],
+      "en": [
+        "platelet-rich fibrin"
+      ]
+    },
+    {
+      "vi": [
+        "huyết tương giàu tiểu cầu"
+      ],
+      "en": [
+        "platelet-rich plasma"
+      ]
+    },
+    {
+      "vi": [
+        "nhổ răng khôn"
+      ],
+      "en": [
+        "third molar extraction",
+        "wisdom tooth extraction"
+      ]
+    },
+    {
+      "vi": [
+        "răng khôn"
+      ],
+      "en": [
+        "third molar",
+        "wisdom tooth"
+      ]
+    },
+    {
+      "vi": [
+        "răng sữa"
+      ],
+      "en": [
+        "primary teeth",
+        "deciduous teeth"
+      ]
+    },
+    {
+      "vi": [
+        "nhiễm fluor"
+      ],
+      "en": [
+        "dental fluorosis"
+      ]
+    },
+    {
+      "vi": [
+        "fluor"
+      ],
+      "en": [
+        "fluoride"
+      ]
+    },
+    {
+      "vi": [
+        "mất răng"
+      ],
+      "en": [
+        "tooth loss"
+      ]
+    },
+    {
+      "vi": [
+        "chỉnh nha"
+      ],
+      "en": [
+        "orthodontics"
+      ]
+    },
+    {
+      "vi": [
+        "sức khỏe răng miệng"
+      ],
+      "en": [
+        "oral health"
+      ]
+    },
+    {
+      "vi": [
+        "cắn khớp",
+        "khớp cắn"
+      ],
+      "en": [
+        "occlusion"
+      ]
+    },
+    {
+      "vi": [
+        "lồi cầu"
+      ],
+      "en": [
+        "condyle"
+      ]
+    },
+    {
+      "vi": [
+        "khô miệng"
+      ],
+      "en": [
+        "xerostomia",
+        "dry mouth"
+      ]
+    },
+    {
+      "vi": [
+        "đái tháo đường type 2",
+        "đái tháo đường týp 2",
+        "tiểu đường type 2"
+      ],
+      "en": [
+        "type 2 diabetes",
+        "diabetes mellitus type 2"
+      ]
+    },
+    {
+      "vi": [
+        "kiểm soát đường huyết"
+      ],
+      "en": [
+        "glycemic control",
+        "blood glucose control"
+      ]
+    },
+    {
+      "vi": [
+        "gel hyaluronic acid",
+        "axit hyaluronic"
+      ],
+      "en": [
+        "hyaluronic acid"
+      ]
+    },
+    {
+      "vi": [
+        "chlorhexidine"
+      ],
+      "en": [
+        "chlorhexidine"
+      ]
+    },
+    {
+      "vi": [
+        "véc ni fluor",
+        "véc-ni fluor",
+        "vecni fluor",
+        "vécni fluor",
+        "véc ni fluoride"
+      ],
+      "en": [
+        "fluoride varnish"
+      ]
+    },
+    {
+      "vi": [
+        "tổng quan hệ thống"
+      ],
+      "en": [
+        "systematic review"
+      ]
+    },
+    {
+      "vi": [
+        "trẻ em"
+      ],
+      "en": [
+        "children"
+      ]
+    }
+  ]
+}

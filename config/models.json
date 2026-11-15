@@ -1,0 +1,83 @@
+{
+  "text_models": {
+    "python": "D:\\Project\\DATN\\.venv-a1\\Scripts\\python.exe",
+    "base_model": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "model_dir": "D:\\Project\\DATN\\Multi-Agent-System-Using-Dental-Data-main\\data\\models\\Qwen--Qwen3-1.7B\\70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "timeout_seconds": 600,
+    "max_input_tokens": 4096,
+    "generation_tokens": {
+      "A1": 256,
+      "A2": 512,
+      "A3": 384,
+      "A4": 512
+    },
+    "worker_module": "src.inference.worker",
+    "a2_protocol": "internal_answer_v1",
+    "a2_variant": "finetuned",
+    "inference_dtype": "float16",
+    "a3_protocol": "a3_supplement_v1",
+    "a1_adapter_dir": "adapters/supervisor",
+    "a2_adapter_dir": "adapters/internal",
+    "a3_adapter_dir": "adapters/public"
+  },
+  "synthesis": {
+    "enabled": true,
+    "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "model_dir": "D:\\Project\\DATN\\Multi-Agent-System-Using-Dental-Data-main\\data\\models\\Qwen--Qwen2.5-1.5B-Instruct\\989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "adapter_dir": "adapters/synthesis",
+    "max_input_tokens": 4096,
+    "max_new_tokens": 768,
+    "claims_only": true
+  },
+  "vision": {
+    "enabled": true,
+    "base_model": "Qwen/Qwen2-VL-2B-Instruct",
+    "revision": "895c3a49bc3fa70a340399125c650a463535e71c",
+    "model_dir": "D:\\Project\\DATN\\Multi-Agent-System-Using-Dental-Data-main\\data\\models\\Qwen--Qwen2-VL-2B-Instruct\\895c3a49bc3fa70a340399125c650a463535e71c",
+    "adapter_dir": "adapters/vision",
+    "max_input_tokens": 4096,
+    "max_new_tokens": 768
+  },
+  "assets": {
+    "A1": {
+      "directory": "adapters/supervisor",
+      "sha256": {
+        "adapter_config.json": "07a064d207630c3d6d63999902868223597506fefd12253cc36c61224bcd75a1",
+        "adapter_model.safetensors": "b61a65da90600f67689b9a250d7696b03792e0ba1f431f7d6f3047bada99e2a7"
+      }
+    },
+    "A2": {
+      "directory": "adapters/internal",
+      "sha256": {
+        "adapter_config.json": "ab5ea92a4ddd282eb8be5c3d0db84af796de9480542bade2280799f76da0077b",
+        "adapter_model.safetensors": "8b613689ac41da01e00c2b9071c71e4e2e4ef9cc0c71bf5b5eb1c4e6756fd5db"
+      }
+    },
+    "A3": {
+      "directory": "adapters/public",
+      "sha256": {
+        "adapter_config.json": "a3104f93b829658145f2f87cfe39e16f9ee490d8b19d214b0b06a119c5816a50",
+        "adapter_model.safetensors": "94abbba06e0a87e1c0119e1ef3bf86c44cdbba65505bf0717a6074373ddd9cac"
+      }
+    },
+    "A4": {
+      "directory": "adapters/synthesis",
+      "sha256": {
+        "adapter_config.json": "4eb022b8cf413097dc1f44f41c94d0803d26ea813be5c70c2f68c9057ce6c00e",
+        "adapter_model.safetensors": "9a4161ae1cc7b88df253b6a8e6ac55f4ab77a63e05a730db0d8d436285cfdab3"
+      }
+    },
+    "A5": {
+      "directory": "adapters/vision",
+      "sha256": {
+        "adapter_config.json": "2004e417f0713858e6ff782a01984d5818d2422196cc85daff27915f1d125d8d",
+        "adapter_model.safetensors": "23d49a7488df07924c282f39fe6820b56e331035fedaa0c6b53a3e7240b22d03"
+      }
+    },
+    "reranker": {
+      "directory": "D:\\Project\\DATN\\Multi-Agent-System-Using-Dental-Data-main\\data\\models\\BAAI--bge-reranker-v2-m3\\953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+    }
+  }
+}
