@@ -216,8 +216,7 @@ Các kiểm thử này dùng dữ liệu và phản hồi mô phỏng, không th
 
 Hệ thống đã nối được luồng xử lý nhưng chất lượng giữa các bước chưa đồng đều. Các lượt thử vẫn có trường hợp A2/A3 chọn thiếu ý, lấy sai khía cạnh hoặc hiểu nhầm thuật ngữ từ abstract tiếng Anh. A3 cũng có thể lặp ý A2 thay vì bổ sung nội dung mới.
 
-Adapter tổng hợp chưa luôn giữ đúng nội dung và nguồn, nên ứng dụng giữ lại phần A2/A3 khi đầu ra A4 không phù hợp. Cách này hạn chế ý mới do tổng hợp tự thêm, nhưng không sửa được nội dung vốn đã bị A2 hoặc A3 hiểu sai.
+Adapter tổng hợp chưa luôn giữ đúng nội dung và nguồn, nên ứng dụng giữ lại phần A2/A3 khi đầu ra A4 không phù hợp. 
 
 Nhánh đọc ảnh chưa ổn định, kể cả khi thử model nền để đọc chữ. Nhánh dịch vụ phòng khám chưa có dữ liệu được duyệt, nên yêu cầu về giá, lịch hoặc thông tin thực tế cần được người phụ trách tiếp nhận.
 
-Trên máy phát triển có GPU 4 GB VRAM, thời gian xử lý vẫn còn dài do phải lần lượt chạy nhiều bước và chuyển họ model. Mã trích dẫn hợp lệ và một lượt chạy hoàn tất chỉ cho biết luồng đã thực hiện được; chúng không đồng nghĩa nội dung đã được xác nhận đúng về chuyên môn.
