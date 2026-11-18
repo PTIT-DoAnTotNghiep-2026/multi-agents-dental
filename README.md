@@ -142,6 +142,32 @@ Khi đó mở http://127.0.0.1:8001. Nhấn `Ctrl+C` trong cửa sổ chạy ser
 
 Model chạy trên máy. Hai kho đã có sẵn được truy xuất cục bộ; kết nối Internet được dùng khi A3 cần tìm PubMed. Nếu tìm trực tuyến thất bại, hệ thống ghi lỗi và tiếp tục theo phần thông tin còn sử dụng được.
 
+## Chạy suy luận trên Modal Cloud GPU (Co-hosting 3 model cùng lúc)
+
+Khi chạy cục bộ, GPU cá nhân thường chỉ đủ VRAM cho 1 họ model tại một thời điểm (phải nạp/xả khi chuyển đổi giữa A1-A3, A4, A5). Khi sử dụng **Modal Cloud GPU** (NVIDIA T4 16GB hoặc A10G 24GB):
+- **Cả 3 họ model (Qwen3-1.7B, Qwen2.5-1.5B, Qwen2-VL-2B) và 5 adapter được nạp đồng thời vào VRAM** (~5,4 GB VRAM tổng cộng).
+- Không còn độ trễ unload/reload model giữa các lượt xử lý; toàn bộ tác tử A1, A2, A3, A4, A5 phản hồi tức thì.
+- Máy chạy web chỉ cần CPU để xử lý RAG và giao diện web, không cần GPU hay cài đặt CUDA cục bộ.
+
+### 1. Triển khai Modal Worker lên Cloud GPU:
+
+```bash
+# Kiểm tra nhanh kết nối và nạp model trên Modal
+modal run src/inference/modal_worker.py
+
+# Hoặc triển khai worker cố định (Serverless GPU endpoint)
+modal deploy src/inference/modal_worker.py
+```
+
+### 2. Khởi chạy Web kết nối Modal GPU:
+
+```bash
+# Thêm cờ --modal khi chạy web
+python run.py --modal
+
+# Hoặc cấu hình trong config/runtime.json: "inference_backend": "modal"
+```
+
 ## Clone repository và chuẩn bị trên máy khác
 
 Trọng số adapter được quản lý bằng **Git LFS**. Khi lấy repository về, cần có Git LFS và tải đủ các đối tượng LFS:

@@ -1,7 +1,7 @@
 """Assemble the active five-agent workflow. No legacy verifier or training code."""
 from types import SimpleNamespace
 from src.paths import ROOT,load_config,file_hash
-from src.inference.client import SharedQwenClient,AgentChatModel
+from src.inference.client import SharedQwenClient,AgentChatModel,create_inference_client
 from src.workflows.assistant import create_assistant_pipeline
 from src.workflows.knowledge import create_internal_answer_pipeline
 from src.agents.internal import InternalAnswer,PROTOCOL
@@ -84,9 +84,9 @@ class KnowledgeBackend:
 
 
 class AssistantBundle:
-    def __init__(self,config_path=None):
+    def __init__(self,config_path=None,backend=None):
         self.config=load_config(config_path)
-        self.client=SharedQwenClient(config_path or ROOT/'config/runtime.json')
+        self.client=create_inference_client(config_path or ROOT/'config/runtime.json',backend=backend)
         self.models={role:AgentChatModel(self.client,role) for role in ('A1','A2','A3','A4')}
         if self.config['text_models']['a2_protocol']!=PROTOCOL or self.config['text_models']['a3_protocol']!='a3_supplement_v1':
             raise ValueError('Cấu hình sai giao thức A2/A3')

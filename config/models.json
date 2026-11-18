@@ -1,9 +1,9 @@
 {
   "text_models": {
-    "python": "D:\\Project\\DATN\\.venv-a1\\Scripts\\python.exe",
+    "python": "venv/Scripts/python.exe",
     "base_model": "Qwen/Qwen3-1.7B",
     "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
-    "model_dir": "D:\\Project\\DATN\\Multi-Agent-System-Using-Dental-Data-main\\data\\models\\Qwen--Qwen3-1.7B\\70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "model_dir": "models/Qwen--Qwen3-1.7B/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
     "timeout_seconds": 600,
     "max_input_tokens": 4096,
     "generation_tokens": {
@@ -25,7 +25,7 @@
     "enabled": true,
     "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
     "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
-    "model_dir": "D:\\Project\\DATN\\Multi-Agent-System-Using-Dental-Data-main\\data\\models\\Qwen--Qwen2.5-1.5B-Instruct\\989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "model_dir": "models/Qwen--Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
     "adapter_dir": "adapters/synthesis",
     "max_input_tokens": 4096,
     "max_new_tokens": 768,
@@ -35,7 +35,7 @@
     "enabled": true,
     "base_model": "Qwen/Qwen2-VL-2B-Instruct",
     "revision": "895c3a49bc3fa70a340399125c650a463535e71c",
-    "model_dir": "D:\\Project\\DATN\\Multi-Agent-System-Using-Dental-Data-main\\data\\models\\Qwen--Qwen2-VL-2B-Instruct\\895c3a49bc3fa70a340399125c650a463535e71c",
+    "model_dir": "models/Qwen--Qwen2-VL-2B-Instruct/895c3a49bc3fa70a340399125c650a463535e71c",
     "adapter_dir": "adapters/vision",
     "max_input_tokens": 4096,
     "max_new_tokens": 768
@@ -77,7 +77,7 @@
       }
     },
     "reranker": {
-      "directory": "D:\\Project\\DATN\\Multi-Agent-System-Using-Dental-Data-main\\data\\models\\BAAI--bge-reranker-v2-m3\\953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+      "directory": "models/reranker"
     }
   }
 }

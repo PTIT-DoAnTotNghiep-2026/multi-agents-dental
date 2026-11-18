@@ -22,8 +22,13 @@ def verify_adapter(role,directory):
 
 
 def verify_base(spec):
-    directory=Path(spec['model_dir'])
-    manifest=json.loads((directory/'download_manifest.json').read_text(encoding='utf8'))
+    raw = spec['model_dir']
+    path = Path(raw)
+    directory = path if path.is_absolute() else (ROOT / path)
+    manifest_file = directory / 'download_manifest.json'
+    if not manifest_file.is_file():
+        raise FileNotFoundError(f'Chưa có file manifest tại {manifest_file}; model nền chưa được chuẩn bị')
+    manifest = json.loads(manifest_file.read_text(encoding='utf8'))
     if manifest['repo']!=spec['base_model'] or manifest['revision']!=spec['revision']:
         raise ValueError('Sai model nền: '+spec['base_model'])
     for name,sha in manifest['sha256'].items():
@@ -33,8 +38,13 @@ def verify_base(spec):
 
 def checked_model(name):
     if name!='reranker': raise ValueError('Không dùng model phụ này: '+name)
-    directory=Path(registry()['reranker']['directory'])
-    manifest=json.loads((directory/'download_manifest.json').read_text(encoding='utf8'))
+    raw=registry()['reranker']['directory']
+    path=Path(raw)
+    directory=path if path.is_absolute() else (ROOT/path)
+    manifest_file=directory/'download_manifest.json'
+    if not manifest_file.is_file():
+        raise FileNotFoundError(f'Chưa có file manifest tại {manifest_file}; model reranker chưa được chuẩn bị')
+    manifest=json.loads(manifest_file.read_text(encoding='utf8'))
     if manifest['repo']!='BAAI/bge-reranker-v2-m3' or manifest['revision']!='953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e':
         raise ValueError('Sai reranker đã chốt')
     for name,sha in manifest['sha256'].items():

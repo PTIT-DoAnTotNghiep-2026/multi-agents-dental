@@ -1,15 +1,95 @@
+# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
-.pytest_cache/
+*$py.class
+
+# Virtual Environments
+venv/
+.venv/
 .venv*/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Testing & Coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDEs & Editors
+.vscode/
 .idea/
+*.sublime-project
+*.sublime-workspace
+*.mmd
+
+# Operating System files
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Runtime, Sessions, and Dynamic Uploads
 var/runtime/*
 var/uploads/*
 var/sessions/*
 !var/**/.gitkeep
-.env
+
+# Scripts folder (never upload scripts)
+scripts/
+
+# Reports and Benchmark runs (never upload reports)
+data/reports/
+reports/
+*.report
+*.docx
+
+# Data & Datasets: Ignore all new datasets, raw data, external data, and databases
+data/qdrant_db/
+data/uploads/
+data/external_datasets/
+data/images/
+images/
+data/evaluation/
+data/training/*
+!data/training/.gitkeep
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/internal/
+!data/processed/public/
+
+# Local Model Weights Cache (official adapters are tracked in adapters/ via Git LFS)
+models/
+
+# Model Weight Formats (allow only adapters/ via Git LFS)
 *.safetensors
 !adapters/**/*.safetensors
 *.pt
 *.pth
+*.bin
+*.onnx
 *.gguf
+*.h5
+
+# Logs & Temporary Test Files
+*.log
+*.tmp
+*.bak
+test_web_consult.json
+
+# Microsoft Office temporary lock files
+~$*.doc*
+~$*.xls*
+~$*.ppt*

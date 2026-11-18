@@ -36,8 +36,8 @@ class LocalHTTPServer(ThreadingHTTPServer):
 
 
 class WebApplication:
-    def __init__(self, config, bundle=None):
-        self.bundle = bundle if bundle is not None else AssistantBundle(config)
+    def __init__(self, config, bundle=None, backend=None):
+        self.bundle = bundle if bundle is not None else AssistantBundle(config, backend=backend)
         self.lock = threading.RLock()
         self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="dental-inference")
         self.status = "loading"
@@ -248,6 +248,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config",type=Path,default=ROOT/"config/runtime.json")
     parser.add_argument("--port",type=int,default=8000)
+    parser.add_argument("--modal",action="store_true",help="Sử dụng Modal Cloud GPU co-hosting đồng thời 3 model (A1-A5)")
     args=parser.parse_args()
     try:
         server=LocalHTTPServer(("127.0.0.1",args.port),BaseHTTPRequestHandler)
@@ -255,10 +256,14 @@ def main():
         parser.exit(1,f'Cổng {args.port} đang được dùng. Mở http://127.0.0.1:{args.port} hoặc chọn --port khác.\n')
     app=None
     try:
-        app=WebApplication(args.config)
+        backend="modal" if args.modal else None
+        app=WebApplication(args.config,backend=backend)
         server.RequestHandlerClass=handler_for(app)
         print(f'Web thử nghiệm: http://127.0.0.1:{args.port}',flush=True)
-        print("Đang nạp Qwen3 và các kho RAG. Mở web để theo dõi trạng thái. Ctrl+C để dừng.",flush=True)
+        if args.modal:
+            print("Đang kết nối Modal Cloud GPU (3 base models + 5 adapters cùng online). Mở web để theo dõi. Ctrl+C để dừng.",flush=True)
+        else:
+            print("Đang nạp Qwen3 và các kho RAG. Mở web để theo dõi trạng thái. Ctrl+C để dừng.",flush=True)
         server.serve_forever()
     except KeyboardInterrupt:
         print("Đang đóng ứng dụng...",flush=True)

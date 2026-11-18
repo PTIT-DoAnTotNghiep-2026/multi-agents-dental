@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 from queue import Queue, Empty
 import subprocess
+import sys
 import threading
 import time
 from types import SimpleNamespace
@@ -50,7 +51,10 @@ class SharedQwenClient:
             directory.mkdir(parents=True, exist_ok=True)
             self.log = (directory / "qwen_worker.log").open("a", encoding="utf-8")
             self.responses = Queue()
-            python = (ROOT / self.config["python"]).resolve()
+            python_cfg = self.config.get("python", "venv/Scripts/python.exe")
+            candidate = Path(python_cfg)
+            resolved = candidate if candidate.is_absolute() else (ROOT / candidate)
+            python = resolved.resolve() if resolved.is_file() else Path(sys.executable)
             module = self.config.get("worker_module", "src.inference.text_worker")
             self.process = subprocess.Popen([str(python), "-X", "utf8", "-u", "-m", module,
                 "--config", str(self.config_path)], cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -118,6 +122,17 @@ class SharedQwenClient:
             if self.log is not None:
                 self.log.close()
                 self.log = None
+
+
+def create_inference_client(config_path=None, backend=None):
+    """Factory to create either local SharedQwenClient or cloud ModalQwenClient."""
+    path = Path(config_path or (ROOT / "config/runtime.json")).resolve()
+    full_config = load_config(path) if path.is_file() else {}
+    selected = backend or os.environ.get("INFERENCE_BACKEND") or full_config.get("inference_backend", "local")
+    if selected == "modal":
+        from src.inference.modal_client import ModalQwenClient
+        return ModalQwenClient(path)
+    return SharedQwenClient(path)
 
 
 class AgentChatModel:

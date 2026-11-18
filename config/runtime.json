@@ -6,7 +6,7 @@
     "candidate_k": 30,
     "bilingual_queries": false,
     "context_neighbors": 0,
-    "query_translation_dir": "D:\\Project\\DATN\\Multi-Agent-System-Using-Dental-Data-main\\data\\models\\facebook--nllb-200-distilled-600M\\f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+    "query_translation_dir": "models/translation",
     "internal_min_rerank_logit": 0.0,
     "public_min_rerank_logit": 0.4,
     "pubmed_live": {
@@ -20,5 +20,11 @@
     },
     "public_candidate_k": 8
   },
-  "models_file": "config/models.json"
+  "models_file": "config/models.json",
+  "inference_backend": "local",
+  "modal": {
+    "app_name": "dental-multi-agent",
+    "cls_name": "DentalModalWorker",
+    "endpoint_url": ""
+  }
 }
