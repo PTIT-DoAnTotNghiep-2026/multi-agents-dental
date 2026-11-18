@@ -274,7 +274,7 @@ if modal is not None:
                 else:
                     raise ValueError("A5 yêu cầu ảnh (image_b64 hoặc image_path)")
                 image = ImageOps.exif_transpose(source).convert("RGB")
-                image.thumbnail((512, 512))
+                image.thumbnail((1280, 1280))
                 chat = [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": request["prompt"]}]}]
                 text = self.vision_processor.apply_chat_template(chat, tokenize=False, add_generation_prompt=True)
                 inputs = self.vision_processor(text=[text], images=[image], return_tensors="pt").to("cuda")
@@ -291,6 +291,7 @@ if modal is not None:
                         temperature=None,
                         top_p=None,
                         top_k=None,
+                        repetition_penalty=1.15,
                         eos_token_id=self.vision_tokenizer.eos_token_id,
                         pad_token_id=self.vision_tokenizer.pad_token_id,
                     )
