@@ -12,7 +12,20 @@ try:
 except ImportError:
     modal = None
 
-from src.paths import ROOT
+def _find_adapters_dir() -> Path:
+    root_adapters = Path("/root/adapters")
+    if root_adapters.is_dir():
+        return root_adapters
+    curr = Path(__file__).resolve()
+    for parent in [curr.parent, *curr.parents]:
+        cand = parent / "adapters"
+        if cand.is_dir():
+            return cand
+    cwd_adapters = Path.cwd() / "adapters"
+    if cwd_adapters.is_dir():
+        return cwd_adapters
+    return root_adapters
+
 
 if modal is not None:
     app = modal.App("dental-multi-agent")
@@ -21,6 +34,7 @@ if modal is not None:
         modal.Image.debian_slim(python_version="3.11")
         .pip_install(
             "torch>=2.4.0",
+            "torchvision>=0.19.0",
             "transformers>=4.48.0",
             "peft>=0.14.0",
             "bitsandbytes>=0.45.0",
@@ -31,8 +45,9 @@ if modal is not None:
             "sentencepiece>=0.2.0",
         )
     )
-    if (ROOT / "adapters").is_dir():
-        image = image.add_local_dir(str(ROOT / "adapters"), remote_path="/root/adapters")
+    local_adapters = _find_adapters_dir()
+    if local_adapters.is_dir() and str(local_adapters) != "/root/adapters":
+        image = image.add_local_dir(str(local_adapters), remote_path="/root/adapters")
 
 
     @app.cls(gpu="T4", image=image, timeout=600, scaledown_window=300)
@@ -53,7 +68,7 @@ if modal is not None:
             )
             from peft import PeftModel
 
-            self.adapters_dir = Path("/root/adapters") if Path("/root/adapters").is_dir() else (ROOT / "adapters")
+            self.adapters_dir = Path("/root/adapters") if Path("/root/adapters").is_dir() else _find_adapters_dir()
             self.dtype = torch.float16
             quant = BitsAndBytesConfig(
                 load_in_4bit=True,
@@ -153,20 +168,21 @@ if modal is not None:
 
             if role in ("A1", "A2", "A3"):
                 messages = request["messages"]
-                prompt = self.qwen3_tokenizer.apply_chat_template(
+                encoded = self.qwen3_tokenizer.apply_chat_template(
                     messages, tokenize=True, add_generation_prompt=True,
                     enable_thinking=False, return_tensors="pt"
                 )
-                length = prompt.shape[1]
+                input_ids = encoded["input_ids"] if (isinstance(encoded, dict) or hasattr(encoded, "input_ids")) else encoded
+                length = input_ids.shape[1]
                 if length > 4096:
                     raise ValueError(f"{role}_INPUT_TOO_LONG: {length} > 4096")
                 self.qwen3_model.set_adapter(role.lower())
-                prompt = prompt.to("cuda")
+                input_ids = input_ids.to("cuda")
                 max_new = {"A1": 256, "A2": 512, "A3": 384}.get(role, 512)
                 with torch.inference_mode(), torch.autocast("cuda", dtype=self.dtype):
                     output = self.qwen3_model.generate(
-                        input_ids=prompt,
-                        attention_mask=torch.ones_like(prompt),
+                        input_ids=input_ids,
+                        attention_mask=torch.ones_like(input_ids),
                         max_new_tokens=max_new,
                         do_sample=False,
                         temperature=None,
@@ -301,13 +317,17 @@ if modal is not None:
         @modal.fastapi_endpoint(method="POST")
         def api(self, request: dict) -> dict:
             try:
+                if hasattr(self.generate, "local"):
+                    return self.generate.local(request)
                 return self.generate(request)
             except Exception as exc:
+                import traceback
                 return {
                     "id": request.get("id"),
                     "role": request.get("role"),
                     "status": "error",
                     "error": f"{type(exc).__name__}: {str(exc)}",
+                    "traceback": traceback.format_exc(),
                 }
 
         @modal.fastapi_endpoint(method="GET")
