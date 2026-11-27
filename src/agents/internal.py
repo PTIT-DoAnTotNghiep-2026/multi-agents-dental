@@ -1,12 +1,14 @@
 """A2 direct, cited Vietnamese answer; synced prompt and parser for SFT and runtime inference."""
+import json
 import re
 from typing import Literal
 
-from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from pydantic import Field
 
 from src.protocols.evidence import Citation, Evidence, StrictModel, citation_of
 from src.protocols.internal_answer import A2_V5_SYSTEM_PROMPT, _GAP_PHRASES
+from src.protocols import relation_answer, thinking_answer
 
 PROTOCOL = "internal_answer_v1"
 INSUFFICIENT = "Tài liệu được cung cấp chưa đủ thông tin để trả lời câu hỏi này."
@@ -77,6 +79,8 @@ class InternalAnswer(StrictModel):
     text: str
     citations: list[Citation] = Field(default_factory=list)
     limitations: str = ""
+    missing_aspects: list[str] = Field(default_factory=list)
+    supported_text: str | None = None
     protocol: str = PROTOCOL
 
 
@@ -98,7 +102,7 @@ def make_messages(question, evidence, history=None):
     return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": text}]
 
 
-def parse_answer(raw, evidence):
+def parse_answer(raw, evidence, *, require_block_citations=True):
     text = raw.strip()
     if not text:
         raise ValueError("A2 trả nội dung rỗng")
@@ -120,7 +124,8 @@ def parse_answer(raw, evidence):
     if not body:
         raise ValueError("A2 thiếu phần nội dung có trích dẫn")
     # Check source syntax on supported blocks; do not claim semantic verification by this parser.
-    for block in re.split(r"\n\s*\n|\n(?=\s*[-*•]\s)", body):
+    blocks = re.split(r"\n\s*\n|\n(?=\s*[-*•]\s)", body) if require_block_citations else ()
+    for block in blocks:
         if block.strip() and not _CITATION.search(block):
             if not block.strip().startswith("#") and not block.rstrip().endswith(":"):
                 raise ValueError("Có đoạn trả lời chưa gắn nguồn")
@@ -129,22 +134,121 @@ def parse_answer(raw, evidence):
 
 
 class InternalAnswerAgent:
-    def __init__(self, llm):
+    def __init__(self, llm, evidence_selector=None, message_builder=None, protocol=PROTOCOL):
         self.llm = llm
+        self.evidence_selector = evidence_selector
+        self.message_builder = message_builder or make_messages
+        self.protocol = protocol
         self.last_trace = []
+
+    def _invoke(self, messages):
+        message_types = {"system": SystemMessage, "user": HumanMessage, "assistant": AIMessage}
+        response = self.llm.invoke([message_types[m["role"]](content=m["content"]) for m in messages])
+        metadata = getattr(response, "response_metadata", {})
+        self.last_trace.append(dict(protocol=self.protocol, raw=response.content,
+                                    model_identity=getattr(self.llm, "identity", None), **metadata))
+        return response.content, metadata.get("limit_reached")
+
+    def _relation_result(self, text, evidence, gaps):
+        if not relation_answer.citation_ids(text):
+            return InternalAnswer(status="insufficient_evidence", text=INSUFFICIENT,
+                                  protocol=self.protocol, missing_aspects=gaps, supported_text="")
+        result = parse_answer(text, evidence)
+        result.protocol = self.protocol
+        result.missing_aspects = gaps
+        result.supported_text = split_partial_answer(text)[0]
+        if gaps:
+            result.status = "partial"
+            if not result.limitations:
+                result.limitations = "Tài liệu chưa đủ thông tin về " + "; ".join(gaps) + "."
+                result.text += "\n\n" + result.limitations
+        return result
+
+    def _run_relation(self, messages, evidence):
+        sources = {item.evidence_id: item.content for item in evidence}
+
+        def inspect(raw, truncated):
+            answer, rows, issues, gaps = relation_answer.inspect_output(raw, sources)
+            if truncated:
+                issues.append("Đầu ra chạm giới hạn token")
+            if not issues:
+                try:
+                    return self._relation_result(answer, evidence, gaps), answer, rows, issues, gaps
+                except ValueError as error:
+                    issues.append(str(error))
+            return None, answer, rows, issues, gaps
+
+        raw, truncated = self._invoke(messages)
+        result, draft, rows, issues, gaps = inspect(raw, truncated)
+        self.last_trace[-1].update(valid=not issues, findings=issues)
+        if result is not None:
+            return result
+
+        supported = {r["candidate_source"] for r in rows if r["relation"] == "supports"}
+        protected = []
+        for segment in _split_segments_preserve_cites(draft):
+            ids = relation_answer.citation_ids(segment)
+            # Preserve complete cited segments. Segments with unresolved sources stay editable.
+            if ids and ids <= supported and not re.search(r"\[[^\]\n]+\]", _CITATION.sub("", segment)):
+                protected.append(segment)
+        locked = [r for r in rows if r["relation"] == "supports"]
+        repair = "\n- ".join(issues)
+        safeguards = json.dumps(dict(preserve_sub_questions=locked, preserve_answer_segments=protected,
+                                      unresolved_aspects=gaps), ensure_ascii=False)
+        correction = {"role": "user", "content": "Sửa câu trả lời trước dựa trên các đoạn nguồn ban đầu. "
+                      "Giữ nguyên các mục và đoạn được đánh dấu cần giữ. Xử lý từng ý chưa giải quyết. "
+                      "Nếu sai câu trích, chép nguyên văn từ đoạn thực sự hỗ trợ ý hỏi. "
+                      "Trả duy nhất một JSON có đúng hai khóa sub_questions và answer.\n"
+                      "Lỗi cần sửa:\n- " + repair + "\nDữ liệu đối chiếu:\n" + safeguards}
+        try:
+            repaired_raw, truncated = self._invoke([*messages, {"role": "assistant", "content": raw}, correction])
+            result, revised, revised_rows, repair_issues, revised_gaps = inspect(repaired_raw, truncated)
+            revised_segments = {relation_answer.normalize(s) for s in _split_segments_preserve_cites(revised)}
+            if any(row not in revised_rows for row in locked) or any(
+                    relation_answer.normalize(segment) not in revised_segments for segment in protected):
+                repair_issues.append("Lượt sửa đã đổi hoặc bỏ phần trả lời được giữ lại")
+            resolved = {relation_answer.normalize(r["aspect"]) for r in revised_rows if r["relation"] == "supports"}
+            if any(relation_answer.normalize(gap) not in resolved and gap not in revised_gaps for gap in gaps):
+                repair_issues.append("Lượt sửa bỏ ý chưa được giải quyết")
+            self.last_trace[-1].update(repair=True, valid=not repair_issues, findings=repair_issues)
+            if result is not None and not repair_issues:
+                return result
+        except (ValueError, RuntimeError, OSError) as error:
+            self.last_trace.append(dict(protocol=self.protocol, repair=True, valid=False, findings=[str(error)]))
+        # Keep only the original cited segments that passed the structural checks.
+        retained = "\n\n".join(protected)
+        covered = relation_answer.citation_ids(retained)
+        gaps = list(dict.fromkeys([*gaps, *(r["aspect"].strip() for r in locked if r["candidate_source"] not in covered)]))
+        self.last_trace.append(dict(protocol=self.protocol, stage="repair_fallback", preserved_segments=len(protected)))
+        return self._relation_result(retained, evidence, gaps)
 
     def run(self, question, evidence, history=None):
         self.last_trace = []
-        messages = make_messages(question, evidence, history)
+        if self.evidence_selector is not None and evidence:
+            evidence, selection_trace = self.evidence_selector.select(question, evidence)
+            self.last_trace.append(dict(stage='evidence_selection', **selection_trace))
+        messages = self.message_builder(question, evidence, history)
         if not evidence:
-            return InternalAnswer(status="insufficient_evidence", text=INSUFFICIENT)
-        response = self.llm.invoke([SystemMessage(content=messages[0]["content"]),
-                                    HumanMessage(content=messages[1]["content"])])
-        metadata = getattr(response, "response_metadata", {})
-        self.last_trace.append(dict(protocol=PROTOCOL, raw=response.content,
-                                    model_identity=getattr(self.llm, "identity", None), **metadata))
-        if metadata.get("limit_reached"):
-            raise ValueError("A2_OUTPUT_TRUNCATED: câu trả lời chạm giới hạn token")
-        result = parse_answer(response.content, evidence)
+            return InternalAnswer(status="insufficient_evidence", text=INSUFFICIENT, protocol=self.protocol)
+        if self.protocol == relation_answer.PROTOCOL:
+            messages[0] = {"role": "system", "content": relation_answer.SYSTEM_PROMPT}
+            return self._run_relation(messages, evidence)
+        thinking = self.protocol == thinking_answer.PROTOCOL
+        if thinking:
+            messages[0] = {"role": "system", "content": thinking_answer.RUNTIME_PROMPT}
+        raw, truncated = self._invoke(messages)
+        try:
+            if truncated:
+                raise ValueError("A2_OUTPUT_TRUNCATED: câu trả lời chạm giới hạn token")
+            result = parse_answer(thinking_answer.final_answer(raw) if thinking else raw, evidence,
+                                  require_block_citations=not thinking)
+        except ValueError as error:
+            self.last_trace[-1].update(valid=False, findings=[str(error)])
+            raise
+        if thinking:
+            result.protocol = self.protocol
+            result.supported_text, _ = split_partial_answer(result.text)
+            if result.limitations:
+                result.missing_aspects = [result.limitations]
         self.last_trace[-1]["valid"] = True
         return result

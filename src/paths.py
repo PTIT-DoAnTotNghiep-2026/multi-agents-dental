@@ -25,7 +25,10 @@ def load_config(path=None):
     path=Path(path or ROOT/'config/runtime.json')
     config=json.loads(path.read_text(encoding='utf8'))
     models=ROOT/config.get('models_file','config/models.json')
-    return {**config,**json.loads(models.read_text(encoding='utf8'))}
+    loaded = {**config, **json.loads(models.read_text(encoding='utf8'))}
+    if overrides := config.get('text_models_overrides'):
+        loaded['text_models'] = {**loaded['text_models'], **overrides}
+    return loaded
 
 
 def terminate_worker(process):

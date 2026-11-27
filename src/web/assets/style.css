@@ -16,3 +16,12 @@ form.drag-over{border-color:var(--accent);background:#edf5f1;box-shadow:0 0 0 2p
 .image-remove-btn:hover{background:#ea5455;color:#fff}
 
 .user-turn-image{display:block;max-width:260px;max-height:200px;border-radius:10px;margin-bottom:8px;object-fit:cover;border:1px solid rgba(0,0,0,0.08)}
+.image-upload{display:block;font-size:12px;color:#657080;margin:8px 0}.image-upload input{display:block;margin-top:5px;max-width:100%}
+
+.a2-grid #answer{white-space:normal}
+.a2-grid #answer p,.a2-grid #answer ul,.a2-grid #answer ol{margin:0 0 12px}
+.a2-grid #answer h3{font-size:15px;margin:14px 0 6px}
+.a2-grid #answer ul,.a2-grid #answer ol{padding-left:24px}
+.a2-grid #answer li+li{margin-top:4px}
+
+.a2-lab h1{font-size:24px;line-height:1.1;margin:0}.a2-lab h2{font-size:18px;margin:0 0 14px}.a2-lab header a{color:var(--accent)}.a2-grid{width:min(1200px,100%);margin:28px auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:20px}.a2-grid>section{min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}.a2-grid form{display:grid;align-items:stretch;padding:14px}.a2-grid label{font-weight:650}.a2-actions{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.a2-actions button{border:1px solid #cddbd3;background:#fff;border-radius:8px;padding:8px 12px;color:var(--ink)}.a2-actions #run{background:var(--accent);border-color:var(--accent);color:#fff}.a2-grid details{border-top:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}.a2-grid summary{cursor:pointer}.a2-grid #answer{max-width:100%}.a2-grid #status{color:var(--muted)}@media(max-width:780px){.a2-grid{grid-template-columns:1fr;padding:0 14px;gap:12px;margin-top:14px}}

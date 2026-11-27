@@ -17,6 +17,7 @@ import uuid
 
 from src.paths import ROOT
 from src.application import AssistantBundle
+from src.workflows.knowledge import create_internal_answer_pipeline
 
 WEB = ROOT / "src/web/assets"
 STAGES = {"a1_plan":"A1 tiếp nhận yêu cầu", "a1_validate":"A2 bắt đầu tra tài liệu",
@@ -75,7 +76,7 @@ class WebApplication:
             self.sessions[key]={"history":[],"turn":0}
             return key
 
-    def submit(self, session_id, message, image=None):
+    def submit(self, session_id, message, image=None, *, a2_only=False):
         if not isinstance(message,str) or not message.strip() or len(message)>2000:
             raise ValueError("Câu hỏi cần có từ 1 đến 2.000 ký tự")
         with self.lock:
@@ -95,9 +96,25 @@ class WebApplication:
                 image_path = save_upload(image, key)
             self.jobs[key]={"id":key,"session_id":session_id,"status":"queued","stage":"Đang chờ xử lý",
                             "created":time.time(),"result":None}
-            self.executor.submit(self._run_vision if image_path else self._run,key,message.strip(),
+            runner = self._run_a2 if a2_only else self._run_vision if image_path else self._run
+            self.executor.submit(runner,key,message.strip(),
                                  *([image_path] if image_path else []))
             return key
+
+    def _run_a2(self, job_id, question):
+        with self.lock:
+            job = self.jobs[job_id]
+            job.update(status="running", stage="A2 đang truy xuất và đọc tài liệu", started=time.time())
+        try:
+            backend = self.bundle.backend
+            pipeline = create_internal_answer_pipeline(backend.warmup().internal, self.bundle.models['A2'],
+                                                       protocol=backend.protocol)
+            result = pipeline.invoke({"question": question})
+            with self.lock:
+                job.update(status="completed", stage="Hoàn tất", finished=time.time(), result=result)
+        except Exception as exc:
+            with self.lock:
+                job.update(status="failed", stage="Xử lý chưa hoàn tất", finished=time.time(), error=str(exc))
 
     def _run_vision(self, job_id, message, image_path):
         # The same graph makes A1 route the image to A5 and consumes its text.
@@ -206,6 +223,7 @@ def handler_for(application):
             from urllib.parse import parse_qs
             url=urlsplit(self.path)
             assets={"/":("index.html","text/html; charset=utf-8"),"/app.js":("app.js","text/javascript; charset=utf-8"),
+                    "/a2":("a2.html","text/html; charset=utf-8"), "/a2.js":("a2.js","text/javascript; charset=utf-8"),
                     "/style.css":("style.css","text/css; charset=utf-8")}
             if url.path in assets:
                 file,kind=assets[url.path];self.reply(200,(WEB/file).read_bytes(),kind)
@@ -229,6 +247,9 @@ def handler_for(application):
                 if self.path=="/api/session":self.reply(201,{"session_id":application.new_session()})
                 elif self.path=="/api/chat":
                     key=application.submit(payload.get("session_id"),payload.get("message"))
+                    self.reply(202,{"job_id":key})
+                elif self.path=="/api/a2":
+                    key=application.submit(payload.get("session_id"),payload.get("message"),a2_only=True)
                     self.reply(202,{"job_id":key})
                 elif self.path == '/api/vision':
                     if 'image' not in payload:

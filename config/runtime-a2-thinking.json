@@ -1,0 +1,35 @@
+{
+  "knowledge": {
+    "internal_index": "data/vectorstore/internal",
+    "public_index": "data/vectorstore/public",
+    "public_corpus": "data/processed/public",
+    "candidate_k": 30,
+    "bilingual_queries": false,
+    "context_neighbors": 0,
+    "query_translation_dir": "models/translation",
+    "internal_min_rerank_logit": 0.0,
+    "public_min_rerank_logit": 0.4,
+    "pubmed_live": {
+      "enabled": true,
+      "timeout_seconds": 12,
+      "max_candidates": 5,
+      "recent_years": 10,
+      "use_europepmc_fallback": true,
+      "min_rerank_logit": 0.0,
+      "priority_weight": 0.35
+    },
+    "public_candidate_k": 8
+  },
+  "models_file": "config/models.json",
+  "text_models_overrides": {
+    "a2_protocol": "a2_thinking_v1",
+    "a2_adapter_dir": "adapters/internal-thinking-95479e933e5e8939",
+    "a2_run_id": "95479e933e5e8939",
+    "generation_tokens": {
+      "A1": 256,
+      "A2": 2560,
+      "A3": 384,
+      "A4": 512
+    }
+  }
+}

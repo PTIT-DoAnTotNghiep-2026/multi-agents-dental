@@ -6,12 +6,14 @@ import sys
 import time
 
 from src.paths import ROOT, file_hash
+from src.protocols.thinking_answer import PROTOCOL as THINKING_PROTOCOL
 
 
 def verified_artifacts(spec):
     from src.inference.registry import verify_adapter, verify_base
     directory, identity = verify_base(spec)
-    return directory, verify_adapter('A1', spec['a1_adapter_dir']), verify_adapter('A2', spec['a2_adapter_dir']), identity
+    a2_role = 'A2-thinking' if spec.get('a2_protocol') == THINKING_PROTOCOL else 'A2'
+    return directory, verify_adapter('A1', spec['a1_adapter_dir']), verify_adapter(a2_role, spec['a2_adapter_dir']), identity
 
 
 def load(spec):
@@ -53,6 +55,8 @@ def load(spec):
     if adapter3 is not None:
         identity["agents"]["A3"] = {"variant": "finetuned", "adapter": str(adapter3),
             "sha256": file_hash(adapter3 / "adapter_model.safetensors")}
+    if spec.get("a2_protocol") == THINKING_PROTOCOL:
+        identity["agents"]["A2"].update(protocol=THINKING_PROTOCOL, run_id=spec["a2_run_id"])
     return model, tokenizer, dtype, identity
 
 
@@ -66,8 +70,9 @@ def generate(model, tokenizer, dtype, spec, request, identity):
             m.get("role") not in ("system", "user", "assistant") or not isinstance(m.get("content"), str)
             for m in messages):
         raise ValueError("Messages không hợp lệ")
+    thinking = role == "A2" and spec.get("a2_protocol") == THINKING_PROTOCOL
     prompt = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True,
-        enable_thinking=False, return_tensors="pt")
+        enable_thinking=thinking, return_tensors="pt")
     limit = spec.get("max_input_tokens", 4096)
     if prompt.shape[1] > limit:
         raise ValueError(f'{role}_INPUT_TOO_LONG: {prompt.shape[1]} > {limit}; cần rút gọn hội thoại hoặc ngữ cảnh')
@@ -87,7 +92,8 @@ def generate(model, tokenizer, dtype, spec, request, identity):
     generated = output[0, prompt.shape[1]:]
     eos = tokenizer.eos_token_id
     limit_reached = len(generated) >= spec.get("generation_tokens", {}).get(role, 512) and (not len(generated) or int(generated[-1]) != eos)
-    raw = tokenizer.decode(generated, skip_special_tokens=True).strip()
+    visible_tokens = generated[:-1] if thinking and len(generated) and int(generated[-1]) == eos else generated
+    raw = tokenizer.decode(visible_tokens, skip_special_tokens=not thinking).strip()
     if not raw:
         raise RuntimeError("Qwen3 trả nội dung rỗng")
     return {"id": request["id"], "role": role, "status": "ok", "raw_output": raw,

@@ -32,6 +32,9 @@ DEFAULT_IDENTITY = {
 class ModalQwenClient:
     """Seamless drop-in replacement for SharedQwenClient connecting to Modal GPU."""
 
+    # This worker serves the original adapters and answer format.
+    a2_protocol = "internal_answer_v1"
+
     def __init__(self, config_path=None, endpoint_url=None):
         self.config_path = Path(config_path or (ROOT / "config/runtime.json")).resolve()
         self.full_config = load_config(self.config_path) if self.config_path.is_file() else {}

@@ -8,18 +8,18 @@
     "max_input_tokens": 4096,
     "generation_tokens": {
       "A1": 256,
-      "A2": 512,
+      "A2": 1024,
       "A3": 384,
       "A4": 512
     },
     "worker_module": "src.inference.worker",
-    "a2_protocol": "internal_answer_v1",
+    "a2_protocol": "a2_relation_check_v1",
     "a2_variant": "finetuned",
     "inference_dtype": "float16",
     "a3_protocol": "a3_supplement_v1",
     "a1_adapter_dir": "adapters/supervisor",
-    "a2_adapter_dir": "adapters/internal",
-    "a3_adapter_dir": "adapters/public"
+    "a2_adapter_dir": "adapters/internal-relation-epoch3",
+    "a3_adapter_dir": "adapters/public-v3"
   },
   "synthesis": {
     "enabled": true,
@@ -49,17 +49,17 @@
       }
     },
     "A2": {
-      "directory": "adapters/internal",
+      "directory": "adapters/internal-relation-epoch3",
       "sha256": {
-        "adapter_config.json": "ab5ea92a4ddd282eb8be5c3d0db84af796de9480542bade2280799f76da0077b",
-        "adapter_model.safetensors": "8b613689ac41da01e00c2b9071c71e4e2e4ef9cc0c71bf5b5eb1c4e6756fd5db"
+        "adapter_config.json": "5ba9d7a6fb16380e384b23354487d45bc2ca47bc04aee7e598d0f8332c8d2cf5",
+        "adapter_model.safetensors": "eadde3856b587e47678b02d94a55ed2ec1c64b70ebc83bacbd0e74ecafee9602"
       }
     },
     "A3": {
-      "directory": "adapters/public",
+      "directory": "adapters/public-v3",
       "sha256": {
-        "adapter_config.json": "a3104f93b829658145f2f87cfe39e16f9ee490d8b19d214b0b06a119c5816a50",
-        "adapter_model.safetensors": "94abbba06e0a87e1c0119e1ef3bf86c44cdbba65505bf0717a6074373ddd9cac"
+        "adapter_config.json": "65e1cdf5380a3063e71ce33b5a1b8cfc696971c11705721e9f707bb123b93c53",
+        "adapter_model.safetensors": "50f4ec9931063ba27ccf0d26f5595a7e8b403ec7c4428e16202faf7c67322b64"
       }
     },
     "A4": {
@@ -78,6 +78,13 @@
     },
     "reranker": {
       "directory": "models/reranker"
+    },
+    "A2-thinking": {
+      "directory": "adapters/internal-thinking-95479e933e5e8939",
+      "sha256": {
+        "adapter_config.json": "d9d980fe8e7eb3da1fb1d1add877c02841970e2ed9c6989f1a5e4a66e397e464",
+        "adapter_model.safetensors": "31f831e94678aa867878624fa2553eb5591a5e5ad0a13add4e2d6627a450a3b8"
+      }
     }
   }
 }

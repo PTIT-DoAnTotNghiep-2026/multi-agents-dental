@@ -23,15 +23,16 @@ class InternalState(TypedDict, total=False):
     error: str
 
 
-def create_internal_answer_pipeline(retriever, llm, supplement_agent=None):
-    agent = InternalAnswerAgent(llm)
+def create_internal_answer_pipeline(retriever, llm, supplement_agent=None, evidence_selector=None, message_builder=None,
+                                    protocol=PROTOCOL):
+    agent = InternalAnswerAgent(llm, evidence_selector=evidence_selector, message_builder=message_builder, protocol=protocol)
 
     def retrieve(state):
         started = time.perf_counter()
         evidence = evidence_bundle(retriever.retrieve(state.get("retrieval_query", state["question"]), top_k=3), "I", "internal")
         if len(evidence) > 3:
             raise ValueError("Retriever A2 trả quá 3 đoạn")
-        return dict(status="retrieved", workflow=PROTOCOL,
+        return dict(status="retrieved", workflow=protocol,
             internal_evidence=[e.model_dump() for e in evidence],
             internal_retrieval=getattr(retriever, "last_run", {}), a2_answer={},
             # Extension point for a future open-RAG A3, not a verifier result.
@@ -59,7 +60,14 @@ def create_internal_answer_pipeline(retriever, llm, supplement_agent=None):
     if supplement_agent is not None:
         def supplement(state):
             start = time.perf_counter()
-            result = supplement_agent.run(state.get('retrieval_query', state['question']), state.get("a2_answer", {}).get("text", ""))
+            a2 = state.get("a2_answer", {})
+            draft = a2.get("supported_text")
+            if protocol == PROTOCOL:
+                result = supplement_agent.run(state.get("retrieval_query", state["question"]), a2.get("text", ""))
+            else:
+                result = supplement_agent.run(state["question"], draft or "",
+                                              retrieval_query=state.get("retrieval_query"),
+                                              missing_aspects=a2.get("missing_aspects", []))
             return {"supplementation": result, 'trace': [*state.get('trace', []),
                 dict(step='a3_supplement', status=result['status'], milliseconds=(time.perf_counter()-start)*1000)]}
         graph.add_node("a3_supplement", supplement)

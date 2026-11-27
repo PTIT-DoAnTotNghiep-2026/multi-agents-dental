@@ -5,6 +5,8 @@ from src.inference.client import SharedQwenClient,AgentChatModel,create_inferenc
 from src.workflows.assistant import create_assistant_pipeline
 from src.workflows.knowledge import create_internal_answer_pipeline
 from src.agents.internal import InternalAnswer,PROTOCOL
+from src.protocols.relation_answer import PROTOCOL as RELATION_PROTOCOL
+from src.protocols.thinking_answer import PROTOCOL as THINKING_PROTOCOL
 from src.agents.public import OpenSupplementAgent
 from src.agents.synthesis import SupplementSynthesisAgent
 from src.agents.vision import analyze_image
@@ -20,8 +22,9 @@ def matches(item,doc):
 
 
 class KnowledgeBackend:
-    def __init__(self,models,config):
+    def __init__(self,models,config,protocol=PROTOCOL):
         self.models,self.config=models,config
+        self.protocol=protocol
         self.runtime=None
         self.progress_callback=None
 
@@ -38,7 +41,7 @@ class KnowledgeBackend:
             if file_hash(ROOT/name)!=sha:raise ValueError('Corpus nội bộ khác index: '+name)
         public=build_public(ROOT/self.config['public_index'],encoder,self.config,ROOT)
         pipeline=create_internal_answer_pipeline(internal,self.models['A2'],
-            OpenSupplementAgent(public,self.models['A3'],local_first=True))
+            OpenSupplementAgent(public,self.models['A3'],local_first=True), protocol=self.protocol)
         self.runtime=SimpleNamespace(encoder=encoder,internal=internal,public=public,pipeline=pipeline)
         return self.runtime
 
@@ -88,10 +91,11 @@ class AssistantBundle:
         self.config=load_config(config_path)
         self.client=create_inference_client(config_path or ROOT/'config/runtime.json',backend=backend)
         self.models={role:AgentChatModel(self.client,role) for role in ('A1','A2','A3','A4')}
-        if self.config['text_models']['a2_protocol']!=PROTOCOL or self.config['text_models']['a3_protocol']!='a3_supplement_v1':
+        protocol=getattr(self.client, 'a2_protocol', self.config['text_models']['a2_protocol'])
+        if protocol not in (PROTOCOL, RELATION_PROTOCOL, THINKING_PROTOCOL) or self.config['text_models']['a3_protocol']!='a3_supplement_v1':
             raise ValueError('Cấu hình sai giao thức A2/A3')
         self.on_progress=None
-        self.backend=KnowledgeBackend(self.models,self.config['knowledge'])
+        self.backend=KnowledgeBackend(self.models,self.config['knowledge'],protocol)
         self.backend.progress_callback=lambda n,s:self.on_progress(n,s) if self.on_progress else None
         self.graph=create_assistant_pipeline(self.client,self.backend,synthesis_agent=SupplementSynthesisAgent(self.models['A4']),
             vision_runner=self.analyze_image if self.config['vision'].get('enabled') else None)
