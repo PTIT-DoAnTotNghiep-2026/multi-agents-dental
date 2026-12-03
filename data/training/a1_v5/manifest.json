@@ -1,0 +1,44 @@
+{
+  "dataset_name": "a1_supervisor_v5_deep_audited",
+  "policy_version": "a1-ingress-v1",
+  "deep_audit_batch_size": 4,
+  "deep_audit_verdicts": {
+    "PASS": 1031,
+    "FIXED": 49
+  },
+  "neardups_purged": 35,
+  "deep_audit_fixed": 49,
+  "deep_audit_dropped": 0,
+  "invalid_fixes_dropped": 0,
+  "counts": {
+    "v4_train_kept": 802,
+    "v5_new_train": 971,
+    "total_train": 1773,
+    "val_v4_frozen": 59,
+    "test_v4_frozen": 59,
+    "test_multiturn_v5": 109
+  },
+  "train_by_decision": {
+    "handoff": 347,
+    "out_of_scope": 69,
+    "route": 1151,
+    "clarify": 127,
+    "respond": 79
+  },
+  "train_hist_lengths": {
+    "0": 841,
+    "2": 451,
+    "4": 341,
+    "6": 124,
+    "8": 16
+  },
+  "test_mt_by_decision": {
+    "route": 82,
+    "handoff": 20,
+    "out_of_scope": 3,
+    "respond": 3,
+    "clarify": 1
+  },
+  "train_metadata_sha256": "2878c4b8699caac7d203aac4b60aed535d9054f9f9990990b69ac18a9b06a389",
+  "handoff_msg_sanitized": 5
+}

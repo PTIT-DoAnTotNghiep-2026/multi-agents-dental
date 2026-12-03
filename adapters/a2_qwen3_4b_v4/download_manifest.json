@@ -1,0 +1,7 @@
+{
+  "sha256": {
+    "adapter/adapter_config.json": "f008748cd4f7c2ab851228de0323e8463c778f7a2d720346a2ce7b6f62c87e23",
+    "adapter/adapter_model.safetensors": "e86b87f16ddbdaa671b755dbd588cd4f290d97edfd9d38057464043264ff55c5",
+    "adapter/README.md": "3a6c9c47c0c52d5bb9081486c31a9cd7bcff2eb3af02568f57c533c73895a842"
+  }
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chat với Qwen3-1.7B</title>
+<style>
+:root{font-family:Inter,"Segoe UI",sans-serif;color:#222b36;background:#f5f6f8}*{box-sizing:border-box}body{margin:0}main{max-width:860px;height:100dvh;margin:auto;display:flex;flex-direction:column;padding:24px 20px}header{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #dce1e6;padding-bottom:18px}h1{font-size:22px;margin:0 0 6px;font-weight:650}p{margin:0;color:#697586;font-size:13px}button{border:1px solid #cbd3dd;border-radius:10px;padding:11px 16px;background:#fff;color:#293443;cursor:pointer;font:inherit;font-size:14px}button:hover{background:#eef2f7}button:disabled{opacity:.5;cursor:default}#status{padding:15px 0;font-size:13px;color:#697586}#messages{flex:1;overflow:auto;padding:10px 0 22px;min-height:0}.empty{text-align:center;margin:15vh 0;color:#778393}.bubble{max-width:90%;padding:14px 18px;border-radius:16px;margin:0 0 18px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}.user{background:#e0ebfb;margin-left:auto}.assistant{background:white;border:1px solid #e2e6ed}.error{color:#9e3030;background:#fff1f1}.who{font-size:12px;font-weight:600;color:#68778b;margin-bottom:6px}.meta{font-size:12px;color:#768397;margin-top:10px}form{display:flex;gap:10px;align-items:flex-end;padding-top:12px;border-top:1px solid #dce1e6}textarea{resize:vertical;min-height:70px;max-height:200px;width:100%;padding:14px;font:inherit;font-size:15px;border:1px solid #cbd3dd;border-radius:12px;background:white}textarea:focus{outline:2px solid #9ebde7;border-color:transparent}#send{background:#255db0;border-color:#255db0;color:white;height:48px;min-width:80px}.hint{padding-top:9px;font-size:12px;color:#7b8795}@media(max-width:550px){main{padding:16px 12px}.bubble{max-width:97%}h1{font-size:19px}header button{padding:10px}}
+</style>
+<main>
+ <header><div><h1>Qwen3-1.7B</h1><p>Model gốc · Chạy trên máy · NF4 4-bit</p></div><button id="reset">Hội thoại mới</button></header>
+ <div id="status" role="status">Đang kết nối…</div>
+ <section id="messages" aria-live="polite"><div class="empty">Bạn muốn hỏi điều gì?</div></section>
+ <form id="form"><textarea id="input" placeholder="Nhập tin nhắn…" aria-label="Tin nhắn" maxlength="16000" disabled></textarea><button id="send" disabled>Gửi</button></form>
+ <div class="hint">Enter để gửi · Shift + Enter để xuống dòng · Trả lời tối đa 512 token</div>
+</main>
+<script>
+const messages=document.querySelector('#messages'),input=document.querySelector('#input'),send=document.querySelector('#send'),status=document.querySelector('#status'),reset=document.querySelector('#reset');
+let history=[],ready=false,busy=false;
+function controls(){input.disabled=!ready||busy;send.disabled=!ready||busy;reset.disabled=busy}
+function bubble(role,text,error=false){messages.querySelector('.empty')?.remove();const box=document.createElement('div');box.className='bubble '+role+(error?' error':'');const label=document.createElement('div');label.className='who';label.textContent=role==='user'?'Bạn':'Qwen3-1.7B';box.append(label,document.createTextNode(text));messages.append(box);messages.scrollTop=messages.scrollHeight;return box}
+async function check(){try{const response=await fetch('/api/status'),data=await response.json();ready=data.state==='ready';status.textContent=ready?'Sẵn sàng':data.state==='error'?'Lỗi nạp model: '+data.error:'Đang nạp model lên GPU…';controls();if(data.state==='loading')setTimeout(check,2000)}catch(error){status.textContent='Chưa kết nối được máy chủ. Đang thử lại…';setTimeout(check,3000)}}
+document.querySelector('#form').addEventListener('submit',async event=>{event.preventDefault();const text=input.value.trim();if(!text||!ready||busy)return;busy=true;controls();bubble('user',text);input.value='';status.textContent='Qwen đang trả lời…';try{const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[...history,{role:'user',content:text}]})});const data=await response.json();if(!response.ok)throw Error(data.error);history.push({role:'user',content:text},{role:'assistant',content:data.reply});const box=bubble('assistant',data.reply),meta=document.createElement('div');meta.className='meta';meta.textContent=data.seconds+' giây · '+data.output_tokens+' token'+(data.limit_reached?' · Đã đạt giới hạn trả lời':'');box.append(meta);status.textContent='Sẵn sàng'}catch(error){bubble('assistant',error.message,true);input.value=text;status.textContent='Gửi chưa thành công'}finally{busy=false;controls();input.focus();messages.scrollTop=messages.scrollHeight}});
+input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();document.querySelector('#form').requestSubmit()}});
+reset.addEventListener('click',()=>{history=[];messages.replaceChildren();input.value='';if(ready)status.textContent='Sẵn sàng';input.focus()});check();
+</script>
+</html>

@@ -1,0 +1,13 @@
+{
+  "base_model": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "epoch": 3,
+  "quantization": "4bit_nf4_double_quant_qlora",
+  "dataset_manifest_sha256": "c4fec3d1869f6dea9c18a136742359ac7f7c6cc34a1db9d0ea8b8965037cdd80",
+  "train_metadata_sha256": "2878c4b8699caac7d203aac4b60aed535d9054f9f9990990b69ac18a9b06a389",
+  "files_sha256": {
+    "adapter_config.json": "85204481e8d490ef654deeea1662e7c18d48b28e504285bf350a5f748396a371",
+    "adapter_model.safetensors": "9e4b7fb58845641dcb409a5268bb767180362d8adf578158e4262265d6b64c97",
+    "README.md": "cf9e35b68e3eb2c59d521be0ba624d50f8e9c613df7ee5bfe49ff1af94425810"
+  }
+}

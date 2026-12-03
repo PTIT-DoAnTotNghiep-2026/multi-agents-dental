@@ -1,0 +1,74 @@
+{
+  "base_model": "Qwen/Qwen3-4B",
+  "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "vram_gib": 39.5,
+  "peak_vram_gib": 17.0,
+  "liger_applied": true,
+  "batch_config": "4x2",
+  "train_rows": 2400,
+  "val_rows": 120,
+  "train_seconds": 6047.69,
+  "total_seconds": 6557.79,
+  "recipe": {
+    "protocol": "a2_thinking_v2",
+    "lora_rank": 32,
+    "lora_alpha": 64,
+    "lora_targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "epochs": 3,
+    "effective_batch_size": 8,
+    "lr": 0.0001,
+    "warmup_ratio": 0.05,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0
+  },
+  "eval_summaries": {
+    "epoch_2": {
+      "checkpoint": "epoch2",
+      "total": 120,
+      "truncated": 1,
+      "missing_think": 0,
+      "bad_cites": 0,
+      "uncited_positive": 4,
+      "p_leaks": 0,
+      "foreign_scripts": 0,
+      "gap_cue_by_group": {
+        "clean_refusal_off_topic": "6/10",
+        "conversational_followup_resolved": "1/6",
+        "cross_doc_entity_isolation": "1/20",
+        "direct_long_parent_full": "0/22",
+        "multi_parent_deep_synthesis": "5/32",
+        "partial_two_part_answer": "9/16",
+        "synonym_and_uncertainty_anti_false_refusal": "2/14"
+      }
+    },
+    "epoch_3": {
+      "checkpoint": "epoch3",
+      "total": 120,
+      "truncated": 0,
+      "missing_think": 0,
+      "bad_cites": 0,
+      "uncited_positive": 2,
+      "p_leaks": 0,
+      "foreign_scripts": 0,
+      "gap_cue_by_group": {
+        "clean_refusal_off_topic": "9/10",
+        "conversational_followup_resolved": "0/6",
+        "cross_doc_entity_isolation": "0/20",
+        "direct_long_parent_full": "0/22",
+        "multi_parent_deep_synthesis": "4/32",
+        "partial_two_part_answer": "13/16",
+        "synonym_and_uncertainty_anti_false_refusal": "1/14"
+      }
+    }
+  },
+  "packs": {}
+}

@@ -1,0 +1,102 @@
+{
+  "text_models": {
+    "python": "../.venv-a1/Scripts/python.exe",
+    "base_model": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "model_dir": "data/models/Qwen--Qwen3-1.7B/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "a1_run_dir": "adapters/a1_qwen3_17b_v5",
+    "timeout_seconds": 600,
+    "max_input_tokens": 4096,
+    "generation_tokens": {
+      "A1": 256,
+      "A2": 512,
+      "A3": 384,
+      "A4": 512
+    },
+    "worker_module": "scripts.integrated_worker",
+    "a2_protocol": "internal_answer_v1",
+    "a2_variant": "finetuned",
+    "inference_dtype": "float16",
+    "a3_protocol": "a3_supplement_v1"
+  },
+  "a2_a3_4b": {
+    "enabled": true,
+    "base_model": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "model_dir": "data/models/Qwen--Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c",
+    "inference_dtype": "float16",
+    "max_input_tokens": 5120,
+    "a2_run_dir": "adapters/a2_qwen3_4b_v4",
+    "a2_protocol": "a2_thinking_v2",
+    "a3_run_dir": "adapters/a3_qwen3_4b_v5",
+    "a3_protocol": "a3_thinking_v5_vi",
+    "a4_run_dir": "adapters/a4_qwen3_4b_v2",
+    "a4_protocol": "a4_synthesis_v2",
+    "generation_tokens": {
+      "A2": 2048,
+      "A3": 1792,
+      "A4": 3072
+    }
+  },
+  "knowledge": {
+    "index_dir": "data/vectorstore/e5_small_v1",
+    "internal_index": "data/vectorstore/e5_small_internal_v4/internal",
+    "public_index": "data/vectorstore/e5_small_public_byt_v2/public",
+    "public_corpus": "data/processed/public_byt_v2/corpus",
+    "candidate_k": 30,
+    "bilingual_queries": false,
+    "context_neighbors": 0,
+    "query_translation_dir": "data/models/facebook--nllb-200-distilled-600M/f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+    "internal_min_rerank_logit": 0.0,
+    "internal_score_drop_margin": 3.5,
+    "public_min_rerank_logit": 0.4,
+    "pubmed_live": {
+      "enabled": true,
+      "timeout_seconds": 12,
+      "max_candidates": 5,
+      "recent_years": 10,
+      "use_europepmc_fallback": true,
+      "min_rerank_logit": 0.4,
+      "priority_weight": 0.35
+    },
+    "pubmed_translation": {
+      "enabled": true,
+      "cache_path": "data/cache/pubmed_en2vi_cache.json",
+      "model": "gemini-3-8-flash",
+      "fallback_model": "deepseek-v4-1-flash-1017",
+      "timeout_seconds": 18,
+      "rpm_per_key": 8
+    },
+    "workflow": "internal_answer_v1",
+    "a3_open_rag": true,
+    "public_candidate_k": 16,
+    "internal_rerank": true,
+    "internal_rerank_candidates": 16,
+    "internal_max_web_articles": 1,
+    "dental_synonyms": true,
+    "multi_aspect_retrieval": true,
+    "use_a1_resolved_request": true,
+    "parent_child_retrieval": true,
+    "internal_max_evidence_tokens": 3000,
+    "max_evidence_tokens": 3000
+  },
+  "synthesis": {
+    "enabled": false,
+    "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "model_dir": "data/models/Qwen--Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "adapter_dir": "adapters/a4_qwen3_4b_v2/adapter",
+    "max_input_tokens": 4096,
+    "max_new_tokens": 768,
+    "claims_only": true
+  },
+  "vision": {
+    "enabled": true,
+    "base_model": "Qwen/Qwen2-VL-2B-Instruct",
+    "revision": "895c3a49bc3fa70a340399125c650a463535e71c",
+    "model_dir": "data/models/Qwen--Qwen2-VL-2B-Instruct/895c3a49bc3fa70a340399125c650a463535e71c",
+    "adapter_dir": "adapters/a5_qwen2_vl_2b",
+    "max_input_tokens": 4096,
+    "max_new_tokens": 768
+  }
+}

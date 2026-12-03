@@ -1,0 +1,24 @@
+{
+  "warehouse": "public",
+  "parent_count": 442,
+  "child_count": 1201,
+  "document_count": 3,
+  "parent_tokens": {
+    "min": 295,
+    "med": 708,
+    "p90": 987,
+    "max": 1443
+  },
+  "child_tokens": {
+    "min": 36,
+    "med": 315,
+    "p90": 369,
+    "max": 380
+  },
+  "children_per_parent": 2.72,
+  "sha256": {
+    "parents.jsonl": "b7654f920b770b778d29285c7ccca9269c955134e69211117d6c1eead04d4dcc",
+    "chunks.jsonl": "d809694f0f44f981da024f95e4e8e01bb368de501c7ff4cc24609efed23a76da",
+    "byt_documents.jsonl": "1b9fe965c3b189a66f12b9f5654267ff4dbfdc9c00e39a823225f221328d7d02"
+  }
+}

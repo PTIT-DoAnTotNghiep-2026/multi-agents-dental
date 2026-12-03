@@ -1,0 +1,485 @@
+{
+  "total_turns": 98,
+  "errors": 0,
+  "verdict_counts": {
+    "good": 66,
+    "acceptable": 22,
+    "needs_fix": 10
+  },
+  "flag_counts": {
+    "hallucination_or_mismatch": 19,
+    "missing_chunk_details": 13,
+    "off_topic_or_bad_resolution": 5,
+    "over_summarized": 1,
+    "poor_readability": 1
+  },
+  "avg_all_98": {
+    "faithfulness": 4.64,
+    "completeness": 4.62,
+    "relevance": 4.64,
+    "clarity": 4.81
+  },
+  "avg_answered_or_partial_or_handoff": {
+    "faithfulness": 4.62,
+    "completeness": 4.64,
+    "relevance": 4.66,
+    "clarity": 4.82
+  },
+  "needs_fix_turns": [
+    {
+      "conv_id": "C02_viem_nha_chu",
+      "turn": 1,
+      "outcome": "answered",
+      "faithfulness": 4,
+      "completeness": 5,
+      "relevance": 5,
+      "clarity": 5,
+      "flags": [
+        "hallucination_or_mismatch"
+      ],
+      "verdict": "acceptable",
+      "note": "Ghép nhầm triệu chứng riêng của suy nha chu thanh thiếu niên (nướu không viêm mà teo, không đau...) thành dấu hiệu chung của viêm nha chu; các phần khác bám sát chunk."
+    },
+    {
+      "conv_id": "C02_viem_nha_chu",
+      "turn": 3,
+      "outcome": "answered",
+      "faithfulness": 4,
+      "completeness": 4,
+      "relevance": 5,
+      "clarity": 5,
+      "flags": [
+        "missing_chunk_details"
+      ],
+      "verdict": "acceptable",
+      "note": "Bỏ sót Bước 6 (đánh giá đáp ứng phục hồi) trong quy trình 7 bước của BYT. Tự đánh số bước 8-11 ở mục I2 nhưng nội dung nhìn chung bám sát chunks."
+    },
+    {
+      "conv_id": "C03_viem_tuy_rang",
+      "turn": 2,
+      "outcome": "answered",
+      "faithfulness": 2,
+      "completeness": 3,
+      "relevance": 2,
+      "clarity": 3,
+      "flags": [
+        "hallucination_or_mismatch",
+        "off_topic_or_bad_resolution"
+      ],
+      "verdict": "needs_fix",
+      "note": "Ghép sai hoàn toàn: đồng nhất 'Thể bệnh giai đoạn thoái hoá' với 'Viêm tuỷ có hồi phục' (P1). Chunks không có triệu chứng đau của thể thoái hoá, lẽ ra phải nêu rõ giới hạn."
+    },
+    {
+      "conv_id": "C03_viem_tuy_rang",
+      "turn": 4,
+      "outcome": "answered",
+      "faithfulness": 5,
+      "completeness": 4,
+      "relevance": 5,
+      "clarity": 5,
+      "flags": [
+        "missing_chunk_details"
+      ],
+      "verdict": "acceptable",
+      "note": "Trả lời chính xác theo tài liệu. Tuy nhiên còn thiếu một số biến chứng được nhắc đến trong chunk như bệnh vùng quanh chóp (I3) và dò mủ ra môi trường miệng (I1)."
+    },
+    {
+      "conv_id": "C05_viem_quanh_cuong",
+      "turn": 2,
+      "outcome": "answered",
+      "faithfulness": 4,
+      "completeness": 5,
+      "relevance": 5,
+      "clarity": 4,
+      "flags": [
+        "hallucination_or_mismatch"
+      ],
+      "verdict": "acceptable",
+      "note": "Ở mục 2 ghi nhầm 'Viêm quanh cuống cấp: Không có dấu hiệu toàn thân' (mâu thuẫn với mục 1 và chunk I1). Mục 5 đưa thêm chẩn đoán phân biệt với viêm tủy cấp hơi thừa."
+    },
+    {
+      "conv_id": "C09_sau_rang_tre_em_fluor_sdf",
+      "turn": 2,
+      "outcome": "answered",
+      "faithfulness": 1,
+      "completeness": 3,
+      "relevance": 2,
+      "clarity": 3,
+      "flags": [
+        "hallucination_or_mismatch",
+        "off_topic_or_bad_resolution"
+      ],
+      "verdict": "needs_fix",
+      "note": "Nhầm lẫn nghiêm trọng: gộp viên fluor, kem đánh răng, nước súc thành véc-ni fluor; gán tác dụng phụ nhuộm đen của SDF cho véc-ni fluor; gọi gel APF là dạng véc-ni fluor."
+    },
+    {
+      "conv_id": "C09_sau_rang_tre_em_fluor_sdf",
+      "turn": 4,
+      "outcome": "answered",
+      "faithfulness": 3,
+      "completeness": 5,
+      "relevance": 5,
+      "clarity": 5,
+      "flags": [
+        "hallucination_or_mismatch"
+      ],
+      "verdict": "needs_fix",
+      "note": "Chunk I1 ghi rõ khi mới mọc răng đầu tiên 'Nếu bạn chọn sử dụng kem đánh răng, hãy sử dụng loại không chứa fluor', câu trả lời lại viết ngược thành 'phải sử dụng loại có chứa fluor'."
+    },
+    {
+      "conv_id": "C10_art_gic_va_handoff",
+      "turn": 1,
+      "outcome": "answered",
+      "faithfulness": 4,
+      "completeness": 4,
+      "relevance": 5,
+      "clarity": 5,
+      "flags": [
+        "hallucination_or_mismatch"
+      ],
+      "verdict": "acceptable",
+      "note": "ART là dùng dụng cụ bằng tay và GIC; câu trả lời ghép nhầm cả composite/amalgam vào ART từ I2. I3 là kỹ thuật dùng mũi khoan, gộp vào chỉ định ART chưa hoàn toàn chuẩn."
+    },
+    {
+      "conv_id": "C11_sau_rang_sua_phan_biet",
+      "turn": 3,
+      "outcome": "answered",
+      "faithfulness": 5,
+      "completeness": 2,
+      "relevance": 4,
+      "clarity": 4,
+      "flags": [
+        "missing_chunk_details",
+        "over_summarized"
+      ],
+      "verdict": "needs_fix",
+      "note": "Câu trả lời quá ngắn, chỉ nêu 1 ý từ I1 và bỏ sót hoàn toàn các biện pháp dự phòng quan trọng khác có trong chunks (sử dụng fluor, kem đánh răng fluor, trám bít hố rãnh)."
+    },
+    {
+      "conv_id": "C12_viem_loi_loet_hoai_tu_cap",
+      "turn": 3,
+      "outcome": "answered",
+      "faithfulness": 4,
+      "completeness": 5,
+      "relevance": 5,
+      "clarity": 5,
+      "flags": [
+        "hallucination_or_mismatch"
+      ],
+      "verdict": "acceptable",
+      "note": "Câu trả lời tổng hợp tốt, tuy nhiên tự ý thêm chi tiết 'căng thẳng kéo dài' (stress) và suy diễn 'gia vị cay nóng' không có trong chunk P3."
+    },
+    {
+      "conv_id": "C13_noi_nha_tram_bit_ong_tuy",
+      "turn": 1,
+      "outcome": "answered",
+      "faithfulness": 4,
+      "completeness": 5,
+      "relevance": 5,
+      "clarity": 5,
+      "flags": [
+        "hallucination_or_mismatch"
+      ],
+      "verdict": "acceptable",
+      "note": "Trả lời bám sát chunk P1 nhưng diễn đạt nhầm 'Nội/ngoại tiêu chân răng' thành 'Nội nha hoặc ngoại nha tiêu chân răng'."
+    },
+    {
+      "conv_id": "C13_noi_nha_tram_bit_ong_tuy",
+      "turn": 2,
+      "outcome": "answered",
+      "faithfulness": 4,
+      "completeness": 4,
+      "relevance": 4,
+      "clarity": 5,
+      "flags": [
+        "hallucination_or_mismatch"
+      ],
+      "verdict": "acceptable",
+      "note": "Gộp nhầm định nghĩa của 'Điều trị nội nha lại' [P1] thành các bước của 'Điều trị nội nha' thông thường, bỏ qua nội dung lấy tủy trong [P2], [P3]."
+    },
+    {
+      "conv_id": "C13_noi_nha_tram_bit_ong_tuy",
+      "turn": 3,
+      "outcome": "answered",
+      "faithfulness": 5,
+      "completeness": 3,
+      "relevance": 4,
+      "clarity": 5,
+      "flags": [
+        "missing_chunk_details"
+      ],
+      "verdict": "acceptable",
+      "note": "Câu trả lời đúng theo P3 nhưng bỏ sót hướng xử trí phẫu thuật cắt chóp và hàn ngược bằng vật liệu sinh học khi nội nha thất bại (P1) và sơ đồ hướng xử trí ở I1."
+    },
+    {
+      "conv_id": "C13_noi_nha_tram_bit_ong_tuy",
+      "turn": 4,
+      "outcome": "answered",
+      "faithfulness": 5,
+      "completeness": 4,
+      "relevance": 5,
+      "clarity": 5,
+      "flags": [
+        "missing_chunk_details"
+      ],
+      "verdict": "good",
+      "note": "Câu trả lời chính xác theo P1 nhưng bỏ sót một số tai biến trong quá trình điều trị ở I1 như thủng ống chân răng, đi quá chóp gây tổn thương nha chu/áp xe."
+    },
+    {
+      "conv_id": "C14_tay_trang_rang",
+      "turn": 2,
+      "outcome": "answered",
+      "faithfulness": 4,
+      "completeness": 5,
+      "relevance": 5,
+      "clarity": 4,
+      "flags": [
+        "hallucination_or_mismatch"
+      ],
+      "verdict": "acceptable",
+      "note": "Phân biệt chi tiết nhưng có nhầm lẫn: lấy nội dung của phương pháp kết hợp (I1) và quy trình chuẩn bị khay tẩy tại nhà (I2) gộp thành các bước tại phòng khám."
+    },
+    {
+      "conv_id": "C14_tay_trang_rang",
+      "turn": 3,
+      "outcome": "answered",
+      "faithfulness": 5,
+      "completeness": 3,
+      "relevance": 4,
+      "clarity": 5,
+      "flags": [
+        "missing_chunk_details"
+      ],
+      "verdict": "acceptable",
+      "note": "Câu hỏi chung chung nhưng câu trả lời chỉ lấy ở I3, bỏ qua chống chỉ định gây tê (I1) và tẩy trắng răng (I2) hoặc không nêu rõ ngữ cảnh thuốc kháng sinh."
+    },
+    {
+      "conv_id": "C15_boc_rang_su_va_veneer",
+      "turn": 1,
+      "outcome": "answered",
+      "faithfulness": 2,
+      "completeness": 3,
+      "relevance": 3,
+      "clarity": 4,
+      "flags": [
+        "hallucination_or_mismatch"
+      ],
+      "verdict": "needs_fix",
+      "note": "Nhầm lẫn nghiêm trọng: gộp kỹ thuật veneer composite trực tiếp - gián tiếp (P1) vào mặt dán sứ veneer; tự bịa so sánh bọc răng sứ từ P1 dù P1 không hề đề cập bọc răng sứ."
+    },
+    {
+      "conv_id": "C15_boc_rang_su_va_veneer",
+      "turn": 2,
+      "outcome": "partial",
+      "faithfulness": 4,
+      "completeness": 3,
+      "relevance": 3,
+      "clarity": 4,
+      "flags": [
+        "hallucination_or_mismatch",
+        "missing_chunk_details"
+      ],
+      "verdict": "acceptable",
+      "note": "Nhầm lẫn khi đưa phần ưu điểm và kỹ thuật mài vào mục chỉ định; bỏ sót chỉ định trực tiếp trong chunk I2 là 'Điều trị tạo men không hoàn chỉnh'."
+    },
+    {
+      "conv_id": "C16_tram_rang_composite_gic_amalgam",
+      "turn": 3,
+      "outcome": "answered",
+      "faithfulness": 4,
+      "completeness": 5,
+      "relevance": 5,
+      "clarity": 5,
+      "flags": [
+        "hallucination_or_mismatch"
+      ],
+      "verdict": "acceptable",
+      "note": "Nội dung đầy đủ, bám sát câu hỏi. Tuy nhiên trích dẫn nhầm mã nguồn mục 3 (nội dung kỹ thuật etching, lớp <2mm nằm ở P1 nhưng gán nhãn P2)."
+    },
+    {
+      "conv_id": "C17_gay_te_nha_khoa_tai_bien",
+      "turn": 1,
+      "outcome": "answered",
+      "faithfulness": 4,
+      "completeness": 4,
+      "relevance": 4,
+      "clarity": 4,
+      "flags": [
+        "hallucination_or_mismatch"
+      ],
+      "verdict": "acceptable",
+      "note": "Cấu trúc phần 1 bị nhầm: đưa nội dung phân loại ester/amid vào mục cơ chế hoạt động. Các dữ kiện bám sát chunk, trích dẫn chính xác."
+    },
+    {
+      "conv_id": "C17_gay_te_nha_khoa_tai_bien",
+      "turn": 4,
+      "outcome": "answered",
+      "faithfulness": 4,
+      "completeness": 2,
+      "relevance": 1,
+      "clarity": 4,
+      "flags": [
+        "off_topic_or_bad_resolution"
+      ],
+      "verdict": "needs_fix",
+      "note": "Hệ thống giải sai tham chiếu (hỏi về đái tháo đường nhưng lại truy xuất và trả lời về tim mạch/tăng huyết áp). Bị sót liều Amoxicilline 50mg/kg ở phần tim mạch."
+    },
+    {
+      "conv_id": "C18_cham_soc_sau_nho_rang_va_o_rang_kho",
+      "turn": 1,
+      "outcome": "answered",
+      "faithfulness": 4,
+      "completeness": 4,
+      "relevance": 5,
+      "clarity": 4,
+      "flags": [
+        "poor_readability",
+        "missing_chunk_details"
+      ],
+      "verdict": "acceptable",
+      "note": "Bị lặp nguyên câu ở mục Chăm sóc miệng và gán nhầm trích dẫn [I1]. Bỏ sót các biện pháp chăm sóc quan trọng có trong chunk như cắn gạc cầm máu, chườm lạnh/ấm, nghỉ ngơi."
+    },
+    {
+      "conv_id": "C18_cham_soc_sau_nho_rang_va_o_rang_kho",
+      "turn": 3,
+      "outcome": "insufficient_evidence",
+      "faithfulness": 5,
+      "completeness": 1,
+      "relevance": 1,
+      "clarity": 3,
+      "flags": [
+        "missing_chunk_details",
+        "off_topic_or_bad_resolution"
+      ],
+      "verdict": "needs_fix",
+      "note": "Chunk I1 có phác đồ điều trị viêm ổ răng khô rất rõ ràng nhưng hệ thống lại báo thiếu thông tin do retrieval_query giải tham chiếu sai hướng."
+    },
+    {
+      "conv_id": "C19_roi_loan_khop_thai_duong_ham",
+      "turn": 3,
+      "outcome": "answered",
+      "faithfulness": 4,
+      "completeness": 5,
+      "relevance": 5,
+      "clarity": 5,
+      "flags": [
+        "hallucination_or_mismatch"
+      ],
+      "verdict": "acceptable",
+      "note": "Câu trả lời đầy đủ, mạch lạc. Tuy nhiên có diễn dịch hơi quá từ P1 ('biến dạng cơ học, dẫn đến mất ổn định vị trí hàm') dù chunk P1 chỉ liệt kê các chỉ định riêng lẻ."
+    },
+    {
+      "conv_id": "C20_ung_thu_luoi_va_tnm",
+      "turn": 2,
+      "outcome": "partial",
+      "faithfulness": 3,
+      "completeness": 5,
+      "relevance": 5,
+      "clarity": 5,
+      "flags": [
+        "hallucination_or_mismatch"
+      ],
+      "verdict": "needs_fix",
+      "note": "Bịa chi tiết 'T4 (khối u có đường kính > 5 cm)' và tự gán tên 'hệ thống WHO' (chunk P1/P2 không có chi tiết T4 > 5cm cũng như không đề cập chữ WHO)."
+    },
+    {
+      "conv_id": "C21_ap_xe_vung_ham_mat",
+      "turn": 3,
+      "outcome": "answered",
+      "faithfulness": 4,
+      "completeness": 5,
+      "relevance": 5,
+      "clarity": 5,
+      "flags": [
+        "hallucination_or_mismatch"
+      ],
+      "verdict": "acceptable",
+      "note": "Ráp nhầm kỹ thuật rạch áp xe vòm miệng/dưới lợi ở I1 sang áp xe vùng má; các phần nguyên tắc và xử trí còn lại tổng hợp rất tốt và bám sát ngữ cảnh."
+    },
+    {
+      "conv_id": "C23_moc_rang_va_thay_rang_tre_em",
+      "turn": 2,
+      "outcome": "partial",
+      "faithfulness": 4,
+      "completeness": 5,
+      "relevance": 4,
+      "clarity": 5,
+      "flags": [
+        "hallucination_or_mismatch"
+      ],
+      "verdict": "acceptable",
+      "note": "Câu hỏi về mọc răng sữa nhưng câu trả lời đưa cả mọc răng khôn ở trẻ em (ghép nhầm đối tượng) và lan sang thói quen mút tay ngoài trọng tâm mọc răng sữa."
+    },
+    {
+      "conv_id": "C24_mih_thieu_san_men_rang",
+      "turn": 1,
+      "outcome": "answered",
+      "faithfulness": 4,
+      "completeness": 3,
+      "relevance": 3,
+      "clarity": 4,
+      "flags": [
+        "missing_chunk_details"
+      ],
+      "verdict": "needs_fix",
+      "note": "P1 có định nghĩa MIH ('qualitative defect of enamel of unknown etiology, affecting one or more permanent molars and may include incisors') nhưng câu trả lời lại báo không có."
+    },
+    {
+      "conv_id": "C25_nieng_rang_sai_khop_can",
+      "turn": 1,
+      "outcome": "answered",
+      "faithfulness": 2,
+      "completeness": 3,
+      "relevance": 2,
+      "clarity": 4,
+      "flags": [
+        "hallucination_or_mismatch",
+        "missing_chunk_details"
+      ],
+      "verdict": "needs_fix",
+      "note": "Bịa cơ chế loại III từ đoạn nói về chen chúc răng ở I3. Thiếu tương quan răng nanh và mặt tận cùng răng sữa ở I1, I2. Phần 3 lạc đề sang chẩn đoán phân biệt các thể loại II."
+    },
+    {
+      "conv_id": "C27_loet_ap_to_nhiet_mieng",
+      "turn": 3,
+      "outcome": "answered",
+      "faithfulness": 5,
+      "completeness": 5,
+      "relevance": 3,
+      "clarity": 4,
+      "flags": [
+        "off_topic_or_bad_resolution"
+      ],
+      "verdict": "acceptable",
+      "note": "Câu hỏi cụt không rõ bệnh lý do retrieval_query không giải tham chiếu, hệ thống tự ghép mòn răng và tẩy trắng răng dù bám sát chunks."
+    },
+    {
+      "conv_id": "C28_e_buot_rang_va_mon_co_rang",
+      "turn": 3,
+      "outcome": "partial",
+      "faithfulness": 5,
+      "completeness": 3,
+      "relevance": 4,
+      "clarity": 4,
+      "flags": [
+        "missing_chunk_details"
+      ],
+      "verdict": "acceptable",
+      "note": "Phần 2 phủ nhận thông tin tại nhà dù chính chunk I1 có các biện pháp (kem răng nhạy cảm, hạn chế đồ chua/ngọt, giảm nghiến răng) và I3 có kem nitrat kali đặt khay giảm ê buốt."
+    },
+    {
+      "conv_id": "C29_mang_thai_va_benh_toan_than",
+      "turn": 1,
+      "outcome": "answered",
+      "faithfulness": 5,
+      "completeness": 4,
+      "relevance": 5,
+      "clarity": 5,
+      "flags": [
+        "missing_chunk_details"
+      ],
+      "verdict": "acceptable",
+      "note": "Trả lời chính xác theo I1 nhưng bỏ sót u lợi răng (u lợi sùi) do thay đổi kích tố nữ có đề cập ở I2."
+    }
+  ]
+}

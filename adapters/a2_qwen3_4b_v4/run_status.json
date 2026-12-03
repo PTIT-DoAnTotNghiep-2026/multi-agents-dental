@@ -1,0 +1,9 @@
+{
+  "status": "completed",
+  "epoch": 3,
+  "train_rows": 2400,
+  "val_rows": 120,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "liger_applied": true,
+  "train_seconds": 6047.69
+}

@@ -1,0 +1,97 @@
+{
+  "seed": 20261125,
+  "max_seq_length": 6144,
+  "audit_repaired_passed": 404,
+  "audit_dropped": 91,
+  "train_shortfalls": {
+    "multi_parent_deep_synthesis": 59
+  },
+  "val_shortfalls": {},
+  "train_val_primary_parent_overlap": 0,
+  "unique_train_dental_parents": 724,
+  "unique_val_dental_parents": 65,
+  "max_eval_cosine_train_dental": 0.915,
+  "max_eval_cosine_val_dental": 0.9116,
+  "train": {
+    "count": 2400,
+    "domain_counts": {
+      "dental": 2040,
+      "nonmed_long": 360
+    },
+    "group_counts": {
+      "direct_long_parent_full": 392,
+      "partial_two_part_answer": 290,
+      "multi_parent_deep_synthesis": 491,
+      "nonmed_multi_evidence_synthesis": 180,
+      "cross_doc_entity_isolation": 341,
+      "conversational_followup_resolved": 108,
+      "clean_refusal_off_topic": 185,
+      "nonmed_direct_clear": 100,
+      "nonmed_partial_evidence": 60,
+      "synonym_and_uncertainty_anti_false_refusal": 233,
+      "nonmed_same_entity_wrong_aspect": 20
+    },
+    "book_counts": {
+      "HVQY": 304,
+      "RHM1": 422,
+      "TAP2": 177,
+      "NONMED": 360,
+      "YHUE": 200,
+      "YDS1": 415,
+      "TAP1": 193,
+      "BVRHM": 329
+    },
+    "total_qwen_tokens": {
+      "min": 731,
+      "med": 2552,
+      "p90": 3811,
+      "max": 5428
+    },
+    "think_qwen_tokens": {
+      "min": 71,
+      "med": 252,
+      "p90": 375,
+      "max": 560
+    }
+  },
+  "val": {
+    "count": 120,
+    "domain_counts": {
+      "dental": 120
+    },
+    "group_counts": {
+      "clean_refusal_off_topic": 10,
+      "multi_parent_deep_synthesis": 32,
+      "direct_long_parent_full": 22,
+      "synonym_and_uncertainty_anti_false_refusal": 14,
+      "cross_doc_entity_isolation": 20,
+      "partial_two_part_answer": 16,
+      "conversational_followup_resolved": 6
+    },
+    "book_counts": {
+      "TAP1": 12,
+      "YDS1": 28,
+      "HVQY": 15,
+      "TAP2": 12,
+      "BVRHM": 19,
+      "YHUE": 10,
+      "RHM1": 24
+    },
+    "total_qwen_tokens": {
+      "min": 917,
+      "med": 2921,
+      "p90": 3894,
+      "max": 5082
+    },
+    "think_qwen_tokens": {
+      "min": 123,
+      "med": 236,
+      "p90": 341,
+      "max": 429
+    }
+  },
+  "sha256": {
+    "train_a2_v4_thinking.jsonl": "f44dae671d4c5a34bb8414a2a5877c357928988a0326ae9ad99ea75addf7c87c",
+    "val_a2_v4_120.jsonl": "7378d1fac71c2d3a3538b542635c1367d940df71e27dfb0a25254056840b43d9"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "protocol": "a4_synthesis_v2",
+  "sha256": {
+    "adapter/adapter_config.json": "5c29c722ab827f2f8845b47c8d178fc3ae8c83e6a71d448e79464c16df1dc89e",
+    "adapter/adapter_model.safetensors": "76b347fcb9372d398f3abccfc3d212c0376079f61a63f459c0ce5f7c6b754364"
+  }
+}
