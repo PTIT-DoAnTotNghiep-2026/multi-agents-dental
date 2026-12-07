@@ -16,11 +16,11 @@ from pathlib import Path
 
 import modal
 
-BASE_DIR = Path(r"D:\Project\DATN\outputs\a1_dataset_v5")
+BASE_DIR = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a1_dataset_v5"
 TR = BASE_DIR / "train_ready"
-V4_ADAPTER = Path(
-    r"D:\Project\DATN\Multi-Agent-System-Using-Dental-Data-main\outputs\a1_training"
-    r"\qwen3_17b_v4_20261106_213145_386069\epoch_02\adapter"
+V4_ADAPTER = (
+    Path(__file__).resolve().parents[3]
+    / "outputs/a1_training/qwen3_17b_v4_20261106_213145_386069/epoch_02/adapter"
 )
 LOCAL_OUT = BASE_DIR / "runs/modal_a1_v5_qlora"
 

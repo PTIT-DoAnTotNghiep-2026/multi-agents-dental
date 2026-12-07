@@ -37,7 +37,7 @@ from typing import Any
 
 import modal
 
-REPO = Path(r"D:\Project\DATN\Multi-Agent-System-Using-Dental-Data-main")
+REPO = Path(__file__).resolve().parents[1]
 
 app = modal.App("dental-assistant-a100-web")
 hf_vol = modal.Volume.from_name("dental-a2-v2-bench", create_if_missing=True)

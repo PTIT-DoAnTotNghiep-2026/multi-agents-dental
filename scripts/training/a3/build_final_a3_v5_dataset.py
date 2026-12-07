@@ -6,11 +6,12 @@ import hashlib
 import json
 import re
 from collections import Counter
+import os
 from pathlib import Path
 
 from transformers import AutoTokenizer
 
-OUT_DIR = Path(r"D:\Project\DATN\outputs\a3_dataset_v5_vi_2500")
+OUT_DIR = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a3_dataset_v5_vi_2500"
 TRAIN_READY = OUT_DIR / "train_ready"
 TRAIN_READY.mkdir(parents=True, exist_ok=True)
 
@@ -19,7 +20,7 @@ REBUILT_682 = OUT_DIR / "pass2_rebuild/merged_682.json"
 P3_OUT = OUT_DIR / "pass3_audit/outputs"
 VAL_V5 = OUT_DIR / "eval_suites/validation_inputs_v5_vi.json"
 TEST_V5 = OUT_DIR / "eval_suites/test_inputs_v5_vi.json"
-TOKENIZER_DIR = Path(r"D:\Project\DATN\Multi-Agent-System-Using-Dental-Data-main\data\models\Qwen--Qwen3-4B\1cfa9a7208912126459214e8b04321603b3df60c")
+TOKENIZER_DIR = Path(__file__).resolve().parents[3] / "data/models/Qwen--Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c"
 
 A3_V5_SYSTEM_PROMPT = (
     "Bạn là trợ lý y khoa AI. Hãy trả lời câu hỏi đầy đủ, mạch lạc, tự nhiên và chỉ dựa vào các đoạn tài liệu công khai bằng tiếng Việt được cung cấp "

@@ -11,15 +11,16 @@ import threading
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import os
 from pathlib import Path
 from typing import Any
 
 from transformers import AutoTokenizer
 
-REPO = Path(r"D:\Project\DATN\Multi-Agent-System-Using-Dental-Data-main")
-OUT = Path(r"D:\Project\DATN\outputs\a2_dataset_v4_parent_child")
+REPO = Path(__file__).resolve().parents[3]
+OUT = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a2_dataset_v4_parent_child"
 QWEN_DIR = REPO / "data/models/Qwen--Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c"
-NONMED_SRC = Path(r"D:\Project\DATN\outputs\a2_dataset_v3_3000\curated_base\a2_v2_curated_2200.jsonl")
+NONMED_SRC = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a2_dataset_v3_3000/curated_base/a2_v2_curated_2200.jsonl"
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(OUT / "scripts"))
 

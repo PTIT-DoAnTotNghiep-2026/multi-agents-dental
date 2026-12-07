@@ -4,13 +4,14 @@ from __future__ import annotations
 import json
 import sys
 import time
+import os
 from pathlib import Path
 
 import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-REPO = Path(r"D:\Project\DATN\Multi-Agent-System-Using-Dental-Data-main")
-OUT = Path(r"D:\Project\DATN\outputs\a2_dataset_v4_parent_child")
+REPO = Path(__file__).resolve().parents[3]
+OUT = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a2_dataset_v4_parent_child"
 RERANKER_DIR = REPO / "data/models/BAAI--bge-reranker-v2-m3/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
 RECORDS_PATH = REPO / "data/vectorstore/e5_small_internal_v4/internal/records.jsonl"
 PAIRS_PATH = OUT / "stage1_rerank_pairs.json"

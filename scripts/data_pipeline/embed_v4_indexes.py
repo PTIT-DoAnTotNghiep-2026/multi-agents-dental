@@ -7,7 +7,7 @@ import shutil
 import sys
 from pathlib import Path
 
-REPO = Path(r"D:\Project\DATN\Multi-Agent-System-Using-Dental-Data-main")
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 
 from src.data.public_chunks import PublicChunk  # noqa: E402

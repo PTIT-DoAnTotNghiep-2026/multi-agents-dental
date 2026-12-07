@@ -13,7 +13,7 @@ from pathlib import Path
 
 import modal
 
-OUT_BASE = Path(r"D:\Project\DATN\outputs\a2_dataset_v4_parent_child")
+OUT_BASE = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a2_dataset_v4_parent_child"
 TRAIN_JSONL = OUT_BASE / "train_ready/train_a2_v4_thinking.jsonl"
 VAL_JSONL = OUT_BASE / "train_ready/val_a2_v4_120.jsonl"
 WORKER_SCRIPT = OUT_BASE / "scripts/train_a2_v4_worker.py"

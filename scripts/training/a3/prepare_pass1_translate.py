@@ -4,18 +4,19 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import os
 from pathlib import Path
 
-OUT_DIR = Path(r"D:\Project\DATN\outputs\a3_dataset_v5_vi_2500")
+OUT_DIR = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a3_dataset_v5_vi_2500"
 SHARD_DIR = OUT_DIR / "pass1_translate/shards"
 OUT_TRANS_DIR = OUT_DIR / "pass1_translate/outputs"
 SHARD_DIR.mkdir(parents=True, exist_ok=True)
 OUT_TRANS_DIR.mkdir(parents=True, exist_ok=True)
 
-TRAIN_V4 = Path(r"D:\Project\DATN\outputs\a3_dataset_v4_2500\train_ready\train_a3_thinking.jsonl")
-VAL_V4 = Path(r"D:\Project\DATN\outputs\a3_dataset_v4_2500\eval_suites\validation_inputs.json")
-TEST_V4 = Path(r"D:\Project\DATN\outputs\a3_dataset_v4_2500\eval_suites\test_inputs.json")
-TEST_20_GEM = Path(r"C:\Users\vn567\.gemini\antigravity\brain\639c5f2c-0e18-4d31-9edc-d6a9ce63be91\scratch\online_20_translations.json")
+TRAIN_V4 = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a3_dataset_v4_2500/train_ready/train_a3_thinking.jsonl"
+VAL_V4 = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a3_dataset_v4_2500/eval_suites/validation_inputs.json"
+TEST_V4 = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a3_dataset_v4_2500/eval_suites/test_inputs.json"
+TEST_20_GEM = Path(os.environ.get("A3_TEST_20_GEM", Path(__file__).resolve().parents[3] / "data/cache/online_20_translations.json"))
 
 
 def is_en_doc(chunk: str) -> bool:

@@ -13,7 +13,7 @@ import json
 import re
 from pathlib import Path
 
-CLEAN_ROOT = Path(r"D:\Project\DATN\Multi-Agent-System-Using-Dental-Data-main\data\processed\internal_books_clean_md")
+CLEAN_ROOT = Path(__file__).resolve().parents[2] / "data/processed/internal_books_clean_md"
 AUDIT_JSONL = CLEAN_ROOT / "chapter_audit_results.jsonl"
 MANIFEST_PATH = CLEAN_ROOT / "chapters_manifest.json"
 

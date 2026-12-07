@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
-OUT_DIR = Path(r"D:\Project\DATN\outputs\a3_dataset_v5_vi_2500")
+OUT_DIR = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a3_dataset_v5_vi_2500"
 P2_SHARDS = OUT_DIR / "pass2_rebuild/shards"
 P2_OUT = OUT_DIR / "pass2_rebuild/outputs"
 P3_SHARDS = OUT_DIR / "pass3_audit/shards"

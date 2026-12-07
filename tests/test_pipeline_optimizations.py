@@ -28,8 +28,10 @@ from src.rag.reranked_retriever import RerankedRetriever
 
 
 def test_item1_a4_v2_prompt_parity_and_single_source_bypass():
-    train_path = Path(r"D:\Project\DATN\outputs\a4_dataset_v2_2400\train_ready\train_a4_v2_thinking.jsonl")
-    if train_path.exists():
+    import os
+    env_train = os.environ.get("A4_V2_TRAIN_PATH", "")
+    train_path = Path(env_train) if env_train else None
+    if train_path and train_path.exists():
         first_row = json.loads(train_path.read_text(encoding="utf-8").splitlines()[0])
         assert A4_V2_SYSTEM_PROMPT == first_row["messages"][0]["content"]
 

@@ -6,9 +6,10 @@ import json
 import random
 import re
 from collections import Counter
+import os
 from pathlib import Path
 
-OUT_DIR = Path(r"D:\Project\DATN\outputs\a4_dataset_v2_2400")
+OUT_DIR = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a4_dataset_v2_2400"
 TB_SHARDS = OUT_DIR / "track_b_hard/shards"
 TB_OUT = OUT_DIR / "track_b_hard/outputs"
 TA_DIR = OUT_DIR / "track_a_real_rag"
@@ -16,10 +17,10 @@ TB_SHARDS.mkdir(parents=True, exist_ok=True)
 TB_OUT.mkdir(parents=True, exist_ok=True)
 TA_DIR.mkdir(parents=True, exist_ok=True)
 
-A2_TRAIN = Path(r"D:\Project\DATN\outputs\a2_dataset_v2_2800\train_ready\train_thinking.jsonl")
-A3_V5_TRAIN = Path(r"D:\Project\DATN\outputs\a3_dataset_v5_vi_2500\train_ready\train_a3_v5_thinking.jsonl")
-A3_V5_VAL = Path(r"D:\Project\DATN\outputs\a3_dataset_v5_vi_2500\eval_suites\validation_inputs_v5_vi.json")
-A3_V5_TEST = Path(r"D:\Project\DATN\outputs\a3_dataset_v5_vi_2500\eval_suites\test_inputs_v5_vi.json")
+A2_TRAIN = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a2_dataset_v2_2800/train_ready/train_thinking.jsonl"
+A3_V5_TRAIN = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a3_dataset_v5_vi_2500/train_ready/train_a3_v5_thinking.jsonl"
+A3_V5_VAL = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a3_dataset_v5_vi_2500/eval_suites/validation_inputs_v5_vi.json"
+A3_V5_TEST = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a3_dataset_v5_vi_2500/eval_suites/test_inputs_v5_vi.json"
 
 I_CITE_RE = re.compile(r"\[(I\d+(?:\s*,\s*I\d+)*)\]")
 P_CITE_RE = re.compile(r"\[(P\d+(?:\s*,\s*P\d+)*)\]")

@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-REPO = Path(r"D:\Project\DATN\Multi-Agent-System-Using-Dental-Data-main")
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 
 from src.rag.local_embeddings import LocalE5Embeddings

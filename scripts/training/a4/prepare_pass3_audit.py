@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
-BASE = Path(r"D:\Project\DATN\outputs\a4_dataset_v2_2400")
+BASE = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a4_dataset_v2_2400"
 TA_OUT = BASE / "track_a_real_rag/outputs"
 TB_MERGED = BASE / "track_b_hard/track_b_merged_1080.json"
 AUD_SHARDS = BASE / "pass3_audit/shards"

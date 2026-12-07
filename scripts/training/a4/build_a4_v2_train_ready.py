@@ -8,13 +8,14 @@ import random
 import re
 import sys
 from collections import Counter
+import os
 from pathlib import Path
 
-REPO = Path(r"D:\Project\DATN\Multi-Agent-System-Using-Dental-Data-main")
+REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
 from src.agents.supplement_synthesis import A4_V2_SYSTEM_PROMPT, make_a4_v2_messages
 
-BASE = Path(r"D:\Project\DATN\outputs\a4_dataset_v2_2400")
+BASE = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a4_dataset_v2_2400"
 TA_OUT = BASE / "track_a_real_rag/outputs"
 TA_VAL = BASE / "track_a_real_rag/track_a_val_110.json"
 TA_TEST = BASE / "track_a_real_rag/track_a_test_110.json"

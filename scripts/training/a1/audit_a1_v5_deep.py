@@ -20,7 +20,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-REPO = Path(r"D:\Project\DATN\Multi-Agent-System-Using-Dental-Data-main")
+REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
 
 from src.data.a1_dataset import (
@@ -33,7 +33,7 @@ from src.data.a1_dataset import (
 )
 from src.training.coarena_client import CoarenaClient
 
-OUT = Path(r"D:\Project\DATN\outputs\a1_dataset_v5")
+OUT = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a1_dataset_v5"
 TR = OUT / "train_ready"
 DEEP_DIR = OUT / "deep_audit_v2"
 ENV_PATH = REPO / ".env"

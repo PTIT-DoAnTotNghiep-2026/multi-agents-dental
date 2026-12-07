@@ -24,7 +24,7 @@ from typing import Any
 from huggingface_hub import snapshot_download
 from transformers import AutoTokenizer
 
-REPO = Path(r"D:\Project\DATN\Multi-Agent-System-Using-Dental-Data-main")
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 from src.data.public_chunks import PublicChunk, TextSpan, count_tokens, split_offsets  # noqa: E402
 from src.data.public_schema import Locator  # noqa: E402

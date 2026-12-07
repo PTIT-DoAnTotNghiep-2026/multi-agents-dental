@@ -21,7 +21,7 @@ from typing import Any
 
 from transformers import AutoTokenizer
 
-REPO = Path(r"D:\Project\DATN\Multi-Agent-System-Using-Dental-Data-main")
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 from src.data.public_schema import PublicDocument  # noqa: E402
 import src.data.byt_compactor as bc  # noqa: E402

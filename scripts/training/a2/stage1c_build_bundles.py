@@ -6,11 +6,12 @@ import random
 import sys
 import time
 from collections import Counter
+import os
 from pathlib import Path
 from typing import Any
 
-REPO = Path(r"D:\Project\DATN\Multi-Agent-System-Using-Dental-Data-main")
-OUT = Path(r"D:\Project\DATN\outputs\a2_dataset_v4_parent_child")
+REPO = Path(__file__).resolve().parents[3]
+OUT = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a2_dataset_v4_parent_child"
 sys.path.insert(0, str(REPO))
 
 from src.agents.contracts import evidence_bundle  # noqa: E402
