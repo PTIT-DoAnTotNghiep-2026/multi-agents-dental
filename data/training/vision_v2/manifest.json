@@ -1,0 +1,69 @@
+{
+  "schema": "dental-vision-ocr-sft-splits-v2",
+  "created_at": "2026-12-07T07:19:56.776044+00:00",
+  "seed": 42,
+  "image_overlap_verified_zero": true,
+  "total_samples": 3206,
+  "splits": {
+    "train": {
+      "file": "data/training/vision_v2/train.jsonl",
+      "samples": 2566,
+      "unique_images": 2566,
+      "by_source": {
+        "Gingivitis_Image_Captioning": 16,
+        "OralSDv1": 950,
+        "synthetic_prescription_dataset": 1600
+      },
+      "by_class": {
+        "Calculus": 160,
+        "Caries": 161,
+        "Gingivitis": 176,
+        "Hypodontia": 164,
+        "Mouth_Ulcers": 160,
+        "Tooth_Discoloration": 145,
+        "prescription_blur": 491,
+        "prescription_clear": 1109
+      }
+    },
+    "validation": {
+      "file": "data/training/vision_v2/validation.jsonl",
+      "samples": 320,
+      "unique_images": 320,
+      "by_source": {
+        "Gingivitis_Image_Captioning": 2,
+        "OralSDv1": 118,
+        "synthetic_prescription_dataset": 200
+      },
+      "by_class": {
+        "Calculus": 20,
+        "Caries": 20,
+        "Gingivitis": 22,
+        "Hypodontia": 20,
+        "Mouth_Ulcers": 20,
+        "Tooth_Discoloration": 18,
+        "prescription_blur": 61,
+        "prescription_clear": 139
+      }
+    },
+    "test": {
+      "file": "data/training/vision_v2/test.jsonl",
+      "samples": 320,
+      "unique_images": 320,
+      "by_source": {
+        "Gingivitis_Image_Captioning": 2,
+        "OralSDv1": 118,
+        "synthetic_prescription_dataset": 200
+      },
+      "by_class": {
+        "Calculus": 20,
+        "Caries": 20,
+        "Gingivitis": 22,
+        "Hypodontia": 20,
+        "Mouth_Ulcers": 20,
+        "Tooth_Discoloration": 18,
+        "prescription_blur": 61,
+        "prescription_clear": 139
+      }
+    }
+  }
+}
