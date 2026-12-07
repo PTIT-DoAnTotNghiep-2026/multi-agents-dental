@@ -13,7 +13,7 @@ from langgraph.graph import END, START, StateGraph
 from src.agents.supervisor import SupervisorAgent
 from src.agents.internal_rag_agent import ClosedDataRAGAgent
 from src.agents.public_rag_agent import OpenDataRAGAgent
-from src.agents.vision_agent import DentalVisionAgent
+from src.legacy.vision_agent import DentalVisionAgent
 from src.agents.drafting_agent import DraftingResponseAgent
 from src.core.llm import get_llm
 from src.core.logger import get_logger
