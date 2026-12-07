@@ -3,6 +3,8 @@ enforcing 100% deterministic parser, Qwen3-4B token length (<=6144 total, <=450 
 """
 from __future__ import annotations
 
+import os
+
 import json
 import re
 import sys
@@ -10,14 +12,13 @@ import threading
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
-import os
 from pathlib import Path
 from typing import Any
 
 from transformers import AutoTokenizer
 
 REPO = Path(__file__).resolve().parents[3]
-OUT = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a2_dataset_v4_parent_child"
+OUT = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a2_dataset_v4_parent_child")
 QWEN_DIR = REPO / "data/models/Qwen--Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c"
 sys.path.insert(0, str(REPO))
 

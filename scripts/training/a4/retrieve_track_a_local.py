@@ -4,18 +4,19 @@
 """
 from __future__ import annotations
 
+import os
+
 import argparse
 import gzip
 import json
 import sys
 import time
-import os
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
 
-TA_DIR = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a4_dataset_v2_2400/track_a_real_rag"
+TA_DIR = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a4_dataset_v2_2400/track_a_real_rag")
 IN_PATH = TA_DIR / "track_a_questions_1320.json"
 CAND_PATH = TA_DIR / "track_a_candidates_1320.json"
 OUT_PATH = TA_DIR / "track_a_retrieved_1320.json"

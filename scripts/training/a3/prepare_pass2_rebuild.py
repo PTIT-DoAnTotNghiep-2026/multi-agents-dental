@@ -1,13 +1,14 @@
 """Merge Pass 1 translations, create 100%-VI val/test suites, and shard 682 PubMed/hybrid train rows for Pass 2 rebuild."""
 from __future__ import annotations
 
+import os
+
 import hashlib
 import json
 import re
-import os
 from pathlib import Path
 
-OUT_DIR = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a3_dataset_v5_vi_2500"
+OUT_DIR = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a3_dataset_v5_vi_2500")
 P1_OUT = OUT_DIR / "pass1_translate/outputs"
 P2_SHARDS = OUT_DIR / "pass2_rebuild/shards"
 P2_OUT = OUT_DIR / "pass2_rebuild/outputs"
@@ -16,9 +17,9 @@ P2_SHARDS.mkdir(parents=True, exist_ok=True)
 P2_OUT.mkdir(parents=True, exist_ok=True)
 EVAL_DIR.mkdir(parents=True, exist_ok=True)
 
-TRAIN_V4 = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a3_dataset_v4_2500/train_ready/train_a3_thinking.jsonl"
-VAL_V4 = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a3_dataset_v4_2500/eval_suites/validation_inputs.json"
-TEST_V4 = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a3_dataset_v4_2500/eval_suites/test_inputs.json"
+TRAIN_V4 = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a3_dataset_v4_2500/train_ready/train_a3_thinking.jsonl")
+VAL_V4 = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a3_dataset_v4_2500/eval_suites/validation_inputs.json")
+TEST_V4 = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a3_dataset_v4_2500/eval_suites/test_inputs.json")
 
 
 def is_en_doc(chunk: str) -> bool:

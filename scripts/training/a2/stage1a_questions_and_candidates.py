@@ -3,6 +3,8 @@ E5 leakage/dedup filtering (cosine < 0.80 vs 30-conv eval suite), and Stage-1 hy
 """
 from __future__ import annotations
 
+import os
+
 import json
 import random
 import re
@@ -11,15 +13,14 @@ import threading
 import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
-import os
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[3]
-OUT = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a2_dataset_v4_parent_child"
-EVAL_SUITE_DIR = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a1_dataset_v5/scripts"
+OUT = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a2_dataset_v4_parent_child")
+EVAL_SUITE_DIR = Path(str(Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a1_dataset_v5/scripts"))
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(EVAL_SUITE_DIR))
 

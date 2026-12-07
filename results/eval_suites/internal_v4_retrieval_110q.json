@@ -1,0 +1,882 @@
+[
+  {
+    "sample_id": "val_0035",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "YDS1_C3_B03:p01",
+    "seed_book": "YDS1",
+    "query": "Xin bác sĩ giải thích rõ cơ chế thiếu máu nuôi dưỡng cản trở quá trình lành thương mô mềm như thế nào, và trong phẫu thuật miệng những sai sót kỹ thuật nào của phẫu thuật viên thường dẫn đến tình trạng này?",
+    "raw_question": "Xin bác sĩ giải thích rõ cơ chế thiếu máu nuôi dưỡng cản trở quá trình lành thương mô mềm như thế nào, và trong phẫu thuật miệng những sai sót kỹ thuật nào của phẫu thuật viên thường dẫn đến tình trạng này?"
+  },
+  {
+    "sample_id": "val_0088",
+    "sample_group": "direct_long_parent_full",
+    "seed_parent_id": "YDS1_C2_B05:p11",
+    "seed_book": "YDS1",
+    "query": "Thưa bác sĩ, xin hướng dẫn chi tiết các mốc giải phẫu xác định điểm đâm kim, đích đến và thao tác bơm thuốc khi thực hiện kỹ thuật gây tê Gow-Gates?",
+    "raw_question": "Thưa bác sĩ, xin hướng dẫn chi tiết các mốc giải phẫu xác định điểm đâm kim, đích đến và thao tác bơm thuốc khi thực hiện kỹ thuật gây tê Gow-Gates?"
+  },
+  {
+    "sample_id": "val_0004",
+    "sample_group": "direct_long_parent_full",
+    "seed_parent_id": "HVQY_B02:p07",
+    "seed_book": "HVQY",
+    "query": "Thưa bác sĩ, về mặt mô học thì tủy răng được phân chia thành những lớp tế bào nào từ ngoài vào trong và đặc điểm cấu tạo cùng vai trò của từng lớp là gì?",
+    "raw_question": "Thưa bác sĩ, về mặt mô học thì tủy răng được phân chia thành những lớp tế bào nào từ ngoài vào trong và đặc điểm cấu tạo cùng vai trò của từng lớp là gì?"
+  },
+  {
+    "sample_id": "val_0123",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "TAP2_B02:p10",
+    "seed_book": "TAP2",
+    "query": "Khi thực hiện phương pháp trám bít ống tủy bằng cách bơm guttapercha nóng chảy, bác sĩ có thể gặp phải các sự cố nào liên quan đến trang thiết bị bơm rửa/nhồi và làm thế nào để hạn chế tình trạng guttapercha đông cứng trước khi lèn kín?",
+    "raw_question": "Khi thực hiện phương pháp trám bít ống tủy bằng cách bơm guttapercha nóng chảy, bác sĩ có thể gặp phải các sự cố nào liên quan đến trang thiết bị bơm rửa/nhồi và làm thế nào để hạn chế tình trạng guttapercha đông cứng trước khi lèn kín?"
+  },
+  {
+    "sample_id": "val_0151",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "TAP2_B02:p12",
+    "seed_book": "TAP2",
+    "query": "Khi sử dụng phương pháp trám bít ống tủy nhiệt cơ học, bác sĩ có thể gặp phải những tai nạn và nhược điểm gì, nguyên nhân do đâu và cần phòng ngừa như thế nào?",
+    "raw_question": "Khi sử dụng phương pháp trám bít ống tủy nhiệt cơ học, bác sĩ có thể gặp phải những tai nạn và nhược điểm gì, nguyên nhân do đâu và cần phòng ngừa như thế nào?"
+  },
+  {
+    "sample_id": "val_0076",
+    "sample_group": "synonym_and_uncertainty_anti_false_refusal",
+    "seed_parent_id": "HVQY_B05:p02",
+    "seed_book": "HVQY",
+    "query": "Bác sĩ cho tôi hỏi khi thực hiện trám ngà răng thì cần lưu ý yếu tố giải phẫu nào để bệnh nhân đỡ bị ê buốt và không làm ảnh hưởng đến tủy?",
+    "raw_question": "Bác sĩ cho tôi hỏi khi thực hiện trám ngà răng thì cần lưu ý yếu tố giải phẫu nào để bệnh nhân đỡ bị ê buốt và không làm ảnh hưởng đến tủy?"
+  },
+  {
+    "sample_id": "val_0002",
+    "sample_group": "direct_long_parent_full",
+    "seed_parent_id": "TAP2_B08:p04",
+    "seed_book": "TAP2",
+    "query": "Thưa bác sĩ, các vật liệu hàn răng và thuốc điều trị nội nha có thể gây biến đổi màu răng nội sinh thành những sắc thái màu cụ thể nào?",
+    "raw_question": "Thưa bác sĩ, các vật liệu hàn răng và thuốc điều trị nội nha có thể gây biến đổi màu răng nội sinh thành những sắc thái màu cụ thể nào?"
+  },
+  {
+    "sample_id": "val_0033",
+    "sample_group": "synonym_and_uncertainty_anti_false_refusal",
+    "seed_parent_id": "BVRHM_TWHCM_57ac7c35da_P01",
+    "seed_book": "BVRHM",
+    "query": "Sau khi đi diệt tủy răng về thì răng có bị giòn hay dễ vỡ hơn không thưa bác sĩ, và tại sao lại như vậy?",
+    "raw_question": "Sau khi đi diệt tủy răng về thì răng có bị giòn hay dễ vỡ hơn không thưa bác sĩ, và tại sao lại như vậy?"
+  },
+  {
+    "sample_id": "val_0117",
+    "sample_group": "cross_doc_entity_isolation",
+    "seed_parent_id": "YHUE_CH03:p04",
+    "seed_book": "YHUE",
+    "query": "Xét riêng nhóm thực phẩm chứa carbohydrat, tại sao đường sucrose lại có nguy cơ gây sâu răng vượt trội so với các loại đường tự nhiên trong rau quả hay tinh bột?",
+    "raw_question": "Xét riêng nhóm thực phẩm chứa carbohydrat, tại sao đường sucrose lại có nguy cơ gây sâu răng vượt trội so với các loại đường tự nhiên trong rau quả hay tinh bột?"
+  },
+  {
+    "sample_id": "val_topup_0382",
+    "sample_group": "direct_long_parent_full",
+    "seed_parent_id": "TAP1_B01:p05",
+    "seed_book": "TAP1",
+    "query": "Nước bọt đóng vai trò bảo vệ men răng chống lại bệnh sâu răng thông qua những cơ chế nào và đặc tính của nó thay đổi ra sao khi có kích thích?",
+    "raw_question": "Nước bọt đóng vai trò bảo vệ men răng chống lại bệnh sâu răng thông qua những cơ chế nào và đặc tính của nó thay đổi ra sao khi có kích thích?"
+  },
+  {
+    "sample_id": "val_0034",
+    "sample_group": "cross_doc_entity_isolation",
+    "seed_parent_id": "BVRHM_BVRHMHCM_8d31c0a3ab",
+    "seed_book": "BVRHM",
+    "query": "Những trường hợp đã từng can thiệp phục hồi răng như trồng răng, làm cầu răng hay niềng răng thì việc tái khám răng miệng định kỳ có vai trò cụ thể là gì?",
+    "raw_question": "Những trường hợp đã từng can thiệp phục hồi răng như trồng răng, làm cầu răng hay niềng răng thì việc tái khám răng miệng định kỳ có vai trò cụ thể là gì?"
+  },
+  {
+    "sample_id": "val_0122",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "HVQY_B02:p07",
+    "seed_book": "HVQY",
+    "query": "Bác sĩ có thể giải thích chi tiết cấu tạo giải phẫu và mô học của tủy răng, đồng thời cho biết vì sao khi bị viêm tủy răng người bệnh lại trải qua cơn đau nhức dữ dội và quy trình điều trị tủy diễn ra như thế nào?",
+    "raw_question": "Bác sĩ có thể giải thích chi tiết cấu tạo giải phẫu và mô học của tủy răng, đồng thời cho biết vì sao khi bị viêm tủy răng người bệnh lại trải qua cơn đau nhức dữ dội và quy trình điều trị tủy diễn ra như thế nào?"
+  },
+  {
+    "sample_id": "val_0056",
+    "sample_group": "synonym_and_uncertainty_anti_false_refusal",
+    "seed_parent_id": "BVRHM_BVRHMDN_305fe5616b_P02",
+    "seed_book": "BVRHM",
+    "query": "Bác sĩ cho tôi hỏi người hay bị ê buốt răng và viêm lợi thì có nên dùng loại kem đánh răng chứa hoạt chất ngừa vôi răng và làm trắng như titania không?",
+    "raw_question": "Bác sĩ cho tôi hỏi người hay bị ê buốt răng và viêm lợi thì có nên dùng loại kem đánh răng chứa hoạt chất ngừa vôi răng và làm trắng như titania không?"
+  },
+  {
+    "sample_id": "val_0102",
+    "sample_group": "partial_two_part_answer",
+    "seed_parent_id": "RHM1_CH08:p01",
+    "seed_book": "RHM1",
+    "query": "Khi khám trong miệng trước lúc đánh giá khớp cắn thì cần kiểm tra những gì ở mô mềm, và chi phí chụp phim CT Cone Beam để khảo sát khớp thái dương hàm hiện nay là bao nhiêu?",
+    "raw_question": "Khi khám trong miệng trước lúc đánh giá khớp cắn thì cần kiểm tra những gì ở mô mềm, và chi phí chụp phim CT Cone Beam để khảo sát khớp thái dương hàm hiện nay là bao nhiêu?"
+  },
+  {
+    "sample_id": "val_0086",
+    "sample_group": "conversational_followup_resolved",
+    "seed_parent_id": "BVRHM_BVRHMDN_a310cf1f30",
+    "seed_book": "BVRHM",
+    "query": "Những nguyên nhân dẫn đến viêm tủy răng ở trẻ nhỏ và các biểu hiện đau nhức khi trẻ bị viêm tủy răng là gì?",
+    "raw_question": "Vậy những nguyên nhân nào thường dẫn đến tình trạng này và khi bị bệnh trẻ sẽ có những biểu hiện đau nhức ra sao thưa bác sĩ?"
+  },
+  {
+    "sample_id": "val_0137",
+    "sample_group": "direct_long_parent_full",
+    "seed_parent_id": "RHM1_CH03:p02",
+    "seed_book": "RHM1",
+    "query": "Bác sĩ có thể giải thích cơ chế nón - phễu và sự dịch chuyển điều chỉnh vị trí giữa răng cối sữa thứ nhất hàm trên và hàm dưới để thiết lập khớp cắn sơ khởi và kích thước dọc đầu tiên diễn ra như thế nào?",
+    "raw_question": "Bác sĩ có thể giải thích cơ chế nón - phễu và sự dịch chuyển điều chỉnh vị trí giữa răng cối sữa thứ nhất hàm trên và hàm dưới để thiết lập khớp cắn sơ khởi và kích thước dọc đầu tiên diễn ra như thế nào?"
+  },
+  {
+    "sample_id": "val_0075",
+    "sample_group": "cross_doc_entity_isolation",
+    "seed_parent_id": "YDS1_C3_B03:p02",
+    "seed_book": "YDS1",
+    "query": "Trong giai đoạn tổ chức hóa mô liên kết mạch máu tại ổ răng sau nhổ, sự biến đổi của cốt lưới fibrine, nguyên bào sợi và mao mạch diễn ra từ vùng nào đến vùng nào?",
+    "raw_question": "Trong giai đoạn tổ chức hóa mô liên kết mạch máu tại ổ răng sau nhổ, sự biến đổi của cốt lưới fibrine, nguyên bào sợi và mao mạch diễn ra từ vùng nào đến vùng nào?"
+  },
+  {
+    "sample_id": "val_0134",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "BVRHM_BVRHMDN_d311795dc3_P01",
+    "seed_book": "BVRHM",
+    "query": "Khi trẻ bước vào độ tuổi mọc răng sữa thường xuất hiện những dấu hiệu khó chịu gì tại chỗ và toàn thân, cách làm dịu nướu tại nhà được khuyến cáo gồm những biện pháp nào và trường hợp nào cần dùng thuốc hạ sốt hoặc đưa đi khám chuyên khoa Răng Hàm Mặt?",
+    "raw_question": "Khi trẻ bước vào độ tuổi mọc răng sữa thường xuất hiện những dấu hiệu khó chịu gì tại chỗ và toàn thân, cách làm dịu nướu tại nhà được khuyến cáo gồm những biện pháp nào và trường hợp nào cần dùng thuốc hạ sốt hoặc đưa đi khám chuyên khoa Răng Hàm Mặt?"
+  },
+  {
+    "sample_id": "val_0018",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "RHM1_CH03:p02",
+    "seed_book": "RHM1",
+    "query": "Quá trình thành lập khớp cắn ở bộ răng sữa diễn ra qua những mốc thời điểm quan trọng nào từ khi bắt đầu mọc răng cối sữa thứ nhất cho đến khi thiết lập hoàn chỉnh, và khớp cắn này có vai trò nền tảng như thế nào đối với bộ răng vĩnh viễn sau này?",
+    "raw_question": "Quá trình thành lập khớp cắn ở bộ răng sữa diễn ra qua những mốc thời điểm quan trọng nào từ khi bắt đầu mọc răng cối sữa thứ nhất cho đến khi thiết lập hoàn chỉnh, và khớp cắn này có vai trò nền tảng như thế nào đối với bộ răng vĩnh viễn sau này?"
+  },
+  {
+    "sample_id": "val_0071",
+    "sample_group": "cross_doc_entity_isolation",
+    "seed_parent_id": "TAP2_B02:p12",
+    "seed_book": "TAP2",
+    "query": "Trong phương pháp làm mềm guttapercha bằng dung môi chloropercha để tạo hình côn chính khít sát vùng chóp, tại sao ống tủy bắt buộc phải luôn ở trạng thái ẩm ướt khi thao tác?",
+    "raw_question": "Trong phương pháp làm mềm guttapercha bằng dung môi chloropercha để tạo hình côn chính khít sát vùng chóp, tại sao ống tủy bắt buộc phải luôn ở trạng thái ẩm ướt khi thao tác?"
+  },
+  {
+    "sample_id": "val_0169",
+    "sample_group": "direct_long_parent_full",
+    "seed_parent_id": "TAP1_B01:p11",
+    "seed_book": "TAP1",
+    "query": "Phương pháp phát hiện sâu răng dựa trên khả năng phát huỳnh quang tự nhiên của mô răng có cơ chế hoạt động, độ nhạy, độ đặc hiệu ra sao và có những ưu thế cũng như hạn chế lâm sàng nào khi chẩn đoán tổn thương?",
+    "raw_question": "Phương pháp phát hiện sâu răng dựa trên khả năng phát huỳnh quang tự nhiên của mô răng có cơ chế hoạt động, độ nhạy, độ đặc hiệu ra sao và có những ưu thế cũng như hạn chế lâm sàng nào khi chẩn đoán tổn thương?"
+  },
+  {
+    "sample_id": "val_0026",
+    "sample_group": "cross_doc_entity_isolation",
+    "seed_parent_id": "RHM1_CH07:p04",
+    "seed_book": "RHM1",
+    "query": "Khi khai thác bệnh sử ở bệnh nhân nghi ngờ rối loạn chức năng hệ thống nhai, bác sĩ cần ghi nhận những triệu chứng và dấu hiệu loạn năng nào ở vùng hàm mặt và các vùng lân cận?",
+    "raw_question": "Khi khai thác bệnh sử ở bệnh nhân nghi ngờ rối loạn chức năng hệ thống nhai, bác sĩ cần ghi nhận những triệu chứng và dấu hiệu loạn năng nào ở vùng hàm mặt và các vùng lân cận?"
+  },
+  {
+    "sample_id": "val_0059",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "HVQY_B02:p04",
+    "seed_book": "HVQY",
+    "query": "Các bệnh viêm nhiễm vùng lân cận và bệnh toàn thân ảnh hưởng đến răng hàm mặt như thế nào, cơ chế dẫn đến viêm tủy ngược dòng và biến chứng hoại tử cam tẩu mã diễn biến ra sao?",
+    "raw_question": "Các bệnh viêm nhiễm vùng lân cận và bệnh toàn thân ảnh hưởng đến răng hàm mặt như thế nào, cơ chế dẫn đến viêm tủy ngược dòng và biến chứng hoại tử cam tẩu mã diễn biến ra sao?"
+  },
+  {
+    "sample_id": "val_0135",
+    "sample_group": "synonym_and_uncertainty_anti_false_refusal",
+    "seed_parent_id": "RHM1_CH08:p05",
+    "seed_book": "RHM1",
+    "query": "Khi bác sĩ cầm cằm hướng dẫn bệnh nhân há miệng theo kiểu bản lề thì lồi cầu xương hàm dưới hoạt động như thế nào và cấu trúc nào giới hạn biên độ há này?",
+    "raw_question": "Khi bác sĩ cầm cằm hướng dẫn bệnh nhân há miệng theo kiểu bản lề thì lồi cầu xương hàm dưới hoạt động như thế nào và cấu trúc nào giới hạn biên độ há này?"
+  },
+  {
+    "sample_id": "val_0136",
+    "sample_group": "partial_two_part_answer",
+    "seed_parent_id": "TAP1_B04:p01",
+    "seed_book": "TAP1",
+    "query": "Chất căn bản của mô tủy răng được cấu tạo từ những thành phần chủ yếu nào và đóng vai trò gì trong phản ứng viêm, đồng thời chi phí điều trị nội nha cho răng cối lớn hiện nay khoảng bao nhiêu tiền?",
+    "raw_question": "Chất căn bản của mô tủy răng được cấu tạo từ những thành phần chủ yếu nào và đóng vai trò gì trong phản ứng viêm, đồng thời chi phí điều trị nội nha cho răng cối lớn hiện nay khoảng bao nhiêu tiền?"
+  },
+  {
+    "sample_id": "val_0143",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "YDS1_C3_B04:p36",
+    "seed_book": "YDS1",
+    "query": "Vị trí giải phẫu thường gặp, biểu hiện lâm sàng tiềm ẩn và quy trình kiểm soát khi răng khôn hàm trên bị dời chỗ vào hố dưới thái dương gồm những bước nào?",
+    "raw_question": "Vị trí giải phẫu thường gặp, biểu hiện lâm sàng tiềm ẩn và quy trình kiểm soát khi răng khôn hàm trên bị dời chỗ vào hố dưới thái dương gồm những bước nào?"
+  },
+  {
+    "sample_id": "val_0025",
+    "sample_group": "cross_doc_entity_isolation",
+    "seed_parent_id": "TAP2_B02:p10",
+    "seed_book": "TAP2",
+    "query": "Trong kỹ thuật bơm guttapercha dạng nóng chảy vào ống tủy, hình thái ống tủy như thế nào là chỉ định phù hợp nhất và tại sao không nên áp dụng kỹ thuật này cho các ống tủy mảnh hoặc có tổn thương thủng chóp?",
+    "raw_question": "Trong kỹ thuật bơm guttapercha dạng nóng chảy vào ống tủy, hình thái ống tủy như thế nào là chỉ định phù hợp nhất và tại sao không nên áp dụng kỹ thuật này cho các ống tủy mảnh hoặc có tổn thương thủng chóp?"
+  },
+  {
+    "sample_id": "val_0165",
+    "sample_group": "cross_doc_entity_isolation",
+    "seed_parent_id": "BVRHM_BVRHMHCM_53b9273156",
+    "seed_book": "BVRHM",
+    "query": "Kỹ thuật Protaper trong điều trị nội nha có ưu điểm gì nổi bật hơn so với cách chữa tủy truyền thống thông thường?",
+    "raw_question": "Kỹ thuật Protaper trong điều trị nội nha có ưu điểm gì nổi bật hơn so với cách chữa tủy truyền thống thông thường?"
+  },
+  {
+    "sample_id": "val_0147",
+    "sample_group": "direct_long_parent_full",
+    "seed_parent_id": "TAP1_B01:p15",
+    "seed_book": "TAP1",
+    "query": "Xin bác sĩ so sánh giúp ưu điểm và nhược điểm của hai loại vật liệu trám phục hồi phổ biến hiện nay là composite và glass-ionomer cement (GIC)?",
+    "raw_question": "Xin bác sĩ so sánh giúp ưu điểm và nhược điểm của hai loại vật liệu trám phục hồi phổ biến hiện nay là composite và glass-ionomer cement (GIC)?"
+  },
+  {
+    "sample_id": "val_0049",
+    "sample_group": "direct_long_parent_full",
+    "seed_parent_id": "RHM1_CH09:p05",
+    "seed_book": "RHM1",
+    "query": "Thưa bác sĩ, sự khác nhau giữa tương quan trung tâm và khớp cắn trung tâm thể hiện như thế nào trong chức năng nhai nuốt, và vì sao sự trượt lệch sang bên từ tương quan trung tâm sang khớp cắn trung tâm lại gây nguy cơ rối loạn thần kinh - cơ cao hơn trượt thẳng?",
+    "raw_question": "Thưa bác sĩ, sự khác nhau giữa tương quan trung tâm và khớp cắn trung tâm thể hiện như thế nào trong chức năng nhai nuốt, và vì sao sự trượt lệch sang bên từ tương quan trung tâm sang khớp cắn trung tâm lại gây nguy cơ rối loạn thần kinh - cơ cao hơn trượt thẳng?"
+  },
+  {
+    "sample_id": "val_0047",
+    "sample_group": "partial_two_part_answer",
+    "seed_parent_id": "YHUE_CH02:p02",
+    "seed_book": "YHUE",
+    "query": "Dựa trên hình ảnh X-quang, làm thế nào để phân biệt sinh men bất toàn với sinh ngà bất toàn, và chi phí chụp phim Cone Beam CT khảo sát dị tật này hiện nay khoảng bao nhiêu tiền?",
+    "raw_question": "Dựa trên hình ảnh X-quang, làm thế nào để phân biệt sinh men bất toàn với sinh ngà bất toàn, và chi phí chụp phim Cone Beam CT khảo sát dị tật này hiện nay khoảng bao nhiêu tiền?"
+  },
+  {
+    "sample_id": "val_0054",
+    "sample_group": "partial_two_part_answer",
+    "seed_parent_id": "BVRHM_BVRHMDN_a310cf1f30",
+    "seed_book": "BVRHM",
+    "query": "Bác sĩ cho tôi hỏi viêm tủy răng ở trẻ nhỏ nếu để kéo dài không chữa thì có thể dẫn đến những biến chứng nguy hiểm nào, và chi phí chữa tủy một răng sữa tại bệnh viện hiện nay hết khoảng bao nhiêu tiền?",
+    "raw_question": "Bác sĩ cho tôi hỏi viêm tủy răng ở trẻ nhỏ nếu để kéo dài không chữa thì có thể dẫn đến những biến chứng nguy hiểm nào, và chi phí chữa tủy một răng sữa tại bệnh viện hiện nay hết khoảng bao nhiêu tiền?"
+  },
+  {
+    "sample_id": "val_0079",
+    "sample_group": "cross_doc_entity_isolation",
+    "seed_parent_id": "RHM1_CH09:p08",
+    "seed_book": "RHM1",
+    "query": "Trong trường hợp bệnh nhân có răng bị trồi rất nhiều gây cản trở khớp cắn nghiêm trọng, chỉ định can thiệp tủy răng trước khi mài chỉnh được đặt ra khi nào và tại sao?",
+    "raw_question": "Trong trường hợp bệnh nhân có răng bị trồi rất nhiều gây cản trở khớp cắn nghiêm trọng, chỉ định can thiệp tủy răng trước khi mài chỉnh được đặt ra khi nào và tại sao?"
+  },
+  {
+    "sample_id": "val_topup_0362",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "HVQY_B02:p07",
+    "seed_book": "HVQY",
+    "query": "Dựa trên đặc điểm giải phẫu buồng tủy là một khoang kín và cấu trúc vi mạch thần kinh tủy, hãy phân tích cơ chế gây đau dữ dội trong viêm tủy cấp, các biểu hiện lâm sàng điển hình và hướng xử trí cấp cứu giải áp tủy răng?",
+    "raw_question": "Dựa trên đặc điểm giải phẫu buồng tủy là một khoang kín và cấu trúc vi mạch thần kinh tủy, hãy phân tích cơ chế gây đau dữ dội trong viêm tủy cấp, các biểu hiện lâm sàng điển hình và hướng xử trí cấp cứu giải áp tủy răng?"
+  },
+  {
+    "sample_id": "val_0115",
+    "sample_group": "synonym_and_uncertainty_anti_false_refusal",
+    "seed_parent_id": "RHM1_CH13:p02",
+    "seed_book": "RHM1",
+    "query": "Khi làm máng thư giãn cơ bằng sáp, hướng dẫn trượt ra trước phải diễn ra ở vị trí nào của răng nanh hàm dưới và có được đè lên răng tiền hàm thứ nhất không?",
+    "raw_question": "Khi làm máng thư giãn cơ bằng sáp, hướng dẫn trượt ra trước phải diễn ra ở vị trí nào của răng nanh hàm dưới và có được đè lên răng tiền hàm thứ nhất không?"
+  },
+  {
+    "sample_id": "val_0119",
+    "sample_group": "direct_long_parent_full",
+    "seed_parent_id": "YDS1_C4_B07:p10",
+    "seed_book": "YDS1",
+    "query": "Bác sĩ cho tôi hỏi ngưỡng số lượng bạch cầu và tiểu cầu tối thiểu là bao nhiêu để có thể thực hiện can thiệp nha khoa thông thường trên bệnh nhân đang hóa trị, và trong giai đoạn chỉ số này giảm thấp thì cần hướng dẫn bệnh nhân chăm sóc, vệ sinh răng miệng thế nào để tránh biến chứng?",
+    "raw_question": "Bác sĩ cho tôi hỏi ngưỡng số lượng bạch cầu và tiểu cầu tối thiểu là bao nhiêu để có thể thực hiện can thiệp nha khoa thông thường trên bệnh nhân đang hóa trị, và trong giai đoạn chỉ số này giảm thấp thì cần hướng dẫn bệnh nhân chăm sóc, vệ sinh răng miệng thế nào để tránh biến chứng?"
+  },
+  {
+    "sample_id": "val_0112",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "RHM1_CH07:p09",
+    "seed_book": "RHM1",
+    "query": "Quy trình đo biên độ vận động đưa hàm sang bên và đưa hàm ra trước được thực hiện như thế nào trên lâm sàng, biên độ bình thường là bao nhiêu và khi kết quả đo cho thấy biên độ đưa sang bên bị giới hạn rõ rệt thì bác sĩ cần định hướng đến những nhóm nguyên nhân nào?",
+    "raw_question": "Quy trình đo biên độ vận động đưa hàm sang bên và đưa hàm ra trước được thực hiện như thế nào trên lâm sàng, biên độ bình thường là bao nhiêu và khi kết quả đo cho thấy biên độ đưa sang bên bị giới hạn rõ rệt thì bác sĩ cần định hướng đến những nhóm nguyên nhân nào?"
+  },
+  {
+    "sample_id": "val_0012",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "HVQY_B02:p09",
+    "seed_book": "HVQY",
+    "query": "Dây chằng quanh răng được cấu tạo từ những nhóm bó sợi nào và khi các cấu trúc nâng đỡ này bị viêm phá hủy thì nguyên nhân cùng cơ chế gây tiêu xương ổ răng diễn ra như thế nào?",
+    "raw_question": "Dây chằng quanh răng được cấu tạo từ những nhóm bó sợi nào và khi các cấu trúc nâng đỡ này bị viêm phá hủy thì nguyên nhân cùng cơ chế gây tiêu xương ổ răng diễn ra như thế nào?"
+  },
+  {
+    "sample_id": "val_0129",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "BVRHM_TWHCM_57ac7c35da_P01",
+    "seed_book": "BVRHM",
+    "query": "Những nguyên nhân nào dẫn đến việc phải can thiệp chữa tủy răng, và tại sao sau khi chữa tủy xong răng lại yếu đi rõ rệt cũng như cần phải làm gì để bảo tồn răng lâu dài?",
+    "raw_question": "Những nguyên nhân nào dẫn đến việc phải can thiệp chữa tủy răng, và tại sao sau khi chữa tủy xong răng lại yếu đi rõ rệt cũng như cần phải làm gì để bảo tồn răng lâu dài?"
+  },
+  {
+    "sample_id": "val_topup_0375",
+    "sample_group": "direct_long_parent_full",
+    "seed_parent_id": "HVQY_B01:p06",
+    "seed_book": "HVQY",
+    "query": "Quy trình khám xét khách quan vùng răng hàm mặt gồm những nguyên tắc, các bước khám ngoài mặt và khám trong miệng cụ thể như thế nào?",
+    "raw_question": "Quy trình khám xét khách quan vùng răng hàm mặt gồm những nguyên tắc, các bước khám ngoài mặt và khám trong miệng cụ thể như thế nào?"
+  },
+  {
+    "sample_id": "val_topup_0357",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "BVRHM_TWHN_7737f12498",
+    "seed_book": "BVRHM",
+    "query": "Bác sĩ cho tôi hỏi nguyên nhân nào khiến răng đã điều trị tủy vẫn bị viêm quanh chóp, chỉ định khi nào cần phẫu thuật cắt chóp trám ngược và quy trình theo dõi lành thương xương sau mổ diễn ra như thế nào?",
+    "raw_question": "Bác sĩ cho tôi hỏi nguyên nhân nào khiến răng đã điều trị tủy vẫn bị viêm quanh chóp, chỉ định khi nào cần phẫu thuật cắt chóp trám ngược và quy trình theo dõi lành thương xương sau mổ diễn ra như thế nào?"
+  },
+  {
+    "sample_id": "val_0011",
+    "sample_group": "conversational_followup_resolved",
+    "seed_parent_id": "TAP2_B08:p04",
+    "seed_book": "TAP2",
+    "query": "Răng bị đổi màu do tăng calci hóa ngà răng thường biểu hiện màu sắc ra sao và tẩy trắng răng có hiệu quả không?",
+    "raw_question": "Vậy tình trạng này thường biểu hiện màu sắc ra sao và tẩy trắng răng có hiệu quả không?"
+  },
+  {
+    "sample_id": "val_0038",
+    "sample_group": "cross_doc_entity_isolation",
+    "seed_parent_id": "HVQY_B02:p09",
+    "seed_book": "HVQY",
+    "query": "Trong số các nhóm bó sợi của hệ thống dây chằng nha chu, nhóm dây chằng kẽ các chân răng có vị trí bám và đặc điểm phân bố cụ thể ra sao để phân biệt với các nhóm dây chằng còn lại?",
+    "raw_question": "Trong số các nhóm bó sợi của hệ thống dây chằng nha chu, nhóm dây chằng kẽ các chân răng có vị trí bám và đặc điểm phân bố cụ thể ra sao để phân biệt với các nhóm dây chằng còn lại?"
+  },
+  {
+    "sample_id": "val_0037",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "TAP2_B02:p12",
+    "seed_book": "TAP2",
+    "query": "Kỹ thuật trám bít ống tủy nhiệt cơ học bằng cây nhồi McSpadden được chỉ định và chống chỉ định trong những trường hợp nào, đồng thời quy trình thực hiện gồm các bước ra sao để hạn chế biến chứng?",
+    "raw_question": "Kỹ thuật trám bít ống tủy nhiệt cơ học bằng cây nhồi McSpadden được chỉ định và chống chỉ định trong những trường hợp nào, đồng thời quy trình thực hiện gồm các bước ra sao để hạn chế biến chứng?"
+  },
+  {
+    "sample_id": "val_topup_0360",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "YDS1_C2_B05:p11",
+    "seed_book": "YDS1",
+    "query": "Bác sĩ cho tôi hỏi kỹ thuật gây tê Gow-Gates phong bế những nhánh thần kinh nào, mốc giải phẫu xác định điểm đâm kim ra sao và các biến chứng nghiêm trọng có thể gặp phải khi thực hiện sai thao tác?",
+    "raw_question": "Bác sĩ cho tôi hỏi kỹ thuật gây tê Gow-Gates phong bế những nhánh thần kinh nào, mốc giải phẫu xác định điểm đâm kim ra sao và các biến chứng nghiêm trọng có thể gặp phải khi thực hiện sai thao tác?"
+  },
+  {
+    "sample_id": "val_0042",
+    "sample_group": "direct_long_parent_full",
+    "seed_parent_id": "YDS1_C3_B03:p02",
+    "seed_book": "YDS1",
+    "query": "Bác sĩ cho tôi hỏi quá trình lành thương thứ phát của ổ răng sau khi nhổ diễn tiến qua những giai đoạn sinh lý cụ thể nào và tại mỗi giai đoạn các tế bào thay đổi ra sao?",
+    "raw_question": "Bác sĩ cho tôi hỏi quá trình lành thương thứ phát của ổ răng sau khi nhổ diễn tiến qua những giai đoạn sinh lý cụ thể nào và tại mỗi giai đoạn các tế bào thay đổi ra sao?"
+  },
+  {
+    "sample_id": "val_0092",
+    "sample_group": "conversational_followup_resolved",
+    "seed_parent_id": "HVQY_B02:p04",
+    "seed_book": "HVQY",
+    "query": "Bệnh về máu ác tính có triệu chứng gì điển hình ở vùng miệng và niêm mạc lợi?",
+    "raw_question": "Bệnh này có triệu chứng gì điển hình ở vùng miệng và niêm mạc lợi không bác sĩ?"
+  },
+  {
+    "sample_id": "val_0063",
+    "sample_group": "direct_long_parent_full",
+    "seed_parent_id": "HVQY_B01:p06",
+    "seed_book": "HVQY",
+    "query": "Thưa bác sĩ, khi thực hiện khám khách quan vùng răng hàm mặt thì trình tự các bước từ ngoài mặt vào trong miệng cần tuân thủ theo nguyên tắc nào và các thao tác nhìn, sờ nắn thăm dò, gõ nghe trong miệng được tiến hành cụ thể ra sao?",
+    "raw_question": "Thưa bác sĩ, khi thực hiện khám khách quan vùng răng hàm mặt thì trình tự các bước từ ngoài mặt vào trong miệng cần tuân thủ theo nguyên tắc nào và các thao tác nhìn, sờ nắn thăm dò, gõ nghe trong miệng được tiến hành cụ thể ra sao?"
+  },
+  {
+    "sample_id": "val_0095",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "YHUE_CH12:p03",
+    "seed_book": "YHUE",
+    "query": "Bác sĩ cho tôi hỏi các dấu hiệu lâm sàng sớm giúp nhận biết bệnh răng miệng và ung thư niêm mạc miệng là gì, đồng thời kỹ thuật chải răng theo phương pháp Bass cần thực hiện như thế nào để làm sạch hiệu quả mảng bám?",
+    "raw_question": "Bác sĩ cho tôi hỏi các dấu hiệu lâm sàng sớm giúp nhận biết bệnh răng miệng và ung thư niêm mạc miệng là gì, đồng thời kỹ thuật chải răng theo phương pháp Bass cần thực hiện như thế nào để làm sạch hiệu quả mảng bám?"
+  },
+  {
+    "sample_id": "val_0019",
+    "sample_group": "partial_two_part_answer",
+    "seed_parent_id": "TAP1_B08:p06",
+    "seed_book": "TAP1",
+    "query": "Quy trình làm mặt dán sứ veneer cho răng thiểu sản men gồm những bước nào trên lâm sàng và thời gian bảo hành trung bình của miếng dán sứ là bao nhiêu năm?",
+    "raw_question": "Quy trình làm mặt dán sứ veneer cho răng thiểu sản men gồm những bước nào trên lâm sàng và thời gian bảo hành trung bình của miếng dán sứ là bao nhiêu năm?"
+  },
+  {
+    "sample_id": "val_0098",
+    "sample_group": "partial_two_part_answer",
+    "seed_parent_id": "RHM1_CH03:p18",
+    "seed_book": "RHM1",
+    "query": "Thưa bác sĩ, khớp cắn thăng bằng được định nghĩa như thế nào trong cắn khớp học, và hiện nay chi phí cho một ca chỉnh hình khớp cắn thăng bằng tại phòng khám là bao nhiêu?",
+    "raw_question": "Thưa bác sĩ, khớp cắn thăng bằng được định nghĩa như thế nào trong cắn khớp học, và hiện nay chi phí cho một ca chỉnh hình khớp cắn thăng bằng tại phòng khám là bao nhiêu?"
+  },
+  {
+    "sample_id": "val_0003",
+    "sample_group": "partial_two_part_answer",
+    "seed_parent_id": "YDS1_C2_B05:p10",
+    "seed_book": "YDS1",
+    "query": "Bác sĩ cho tôi hỏi khi gây tê dây thần kinh khẩu cái lớn thì vùng mô nào sẽ mất cảm giác đau, và chi phí thực hiện một mũi tiêm này tại phòng khám tư hiện nay là bao nhiêu?",
+    "raw_question": "Bác sĩ cho tôi hỏi khi gây tê dây thần kinh khẩu cái lớn thì vùng mô nào sẽ mất cảm giác đau, và chi phí thực hiện một mũi tiêm này tại phòng khám tư hiện nay là bao nhiêu?"
+  },
+  {
+    "sample_id": "val_0109",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "HVQY_B03:p10",
+    "seed_book": "HVQY",
+    "query": "Bác sĩ cho tôi hỏi nguồn gốc phôi thai học và quá trình biệt hóa của dây chằng quanh răng diễn ra như thế nào, đồng thời cấu trúc giải phẫu của xương ổ răng ở người trưởng thành được phân chia ra sao?",
+    "raw_question": "Bác sĩ cho tôi hỏi nguồn gốc phôi thai học và quá trình biệt hóa của dây chằng quanh răng diễn ra như thế nào, đồng thời cấu trúc giải phẫu của xương ổ răng ở người trưởng thành được phân chia ra sao?"
+  },
+  {
+    "sample_id": "val_0009",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "BVRHM_TWHCM_57ac7c35da_P01",
+    "seed_book": "BVRHM",
+    "query": "Bác sĩ cho tôi hỏi cấu tạo bên trong của răng gồm những gì, khi bị viêm tủy thì có những dấu hiệu nhận biết nào và nếu không chữa trị kịp thời thì có nguy cơ gặp biến chứng gì?",
+    "raw_question": "Bác sĩ cho tôi hỏi cấu tạo bên trong của răng gồm những gì, khi bị viêm tủy thì có những dấu hiệu nhận biết nào và nếu không chữa trị kịp thời thì có nguy cơ gặp biến chứng gì?"
+  },
+  {
+    "sample_id": "val_0028",
+    "sample_group": "synonym_and_uncertainty_anti_false_refusal",
+    "seed_parent_id": "YHUE_CH12:p01",
+    "seed_book": "YHUE",
+    "query": "Tôi thấy người lớn tuổi xung quanh hay bị chảy máu chân răng và lung lay răng, không biết tình hình mắc bệnh viêm chân răng hay viêm quanh răng ở nước ta có phổ biến không và tỷ lệ người có túi mủ quanh chân răng chiếm khoảng bao nhiêu?",
+    "raw_question": "Tôi thấy người lớn tuổi xung quanh hay bị chảy máu chân răng và lung lay răng, không biết tình hình mắc bệnh viêm chân răng hay viêm quanh răng ở nước ta có phổ biến không và tỷ lệ người có túi mủ quanh chân răng chiếm khoảng bao nhiêu?"
+  },
+  {
+    "sample_id": "val_0073",
+    "sample_group": "direct_long_parent_full",
+    "seed_parent_id": "RHM1_CH13:p02",
+    "seed_book": "RHM1",
+    "query": "Quy trình đắp và điêu khắc sáp để tạo nhô hướng dẫn răng nanh trên máng nhai cần tuân thủ những yêu cầu kỹ thuật nào nhằm tránh cản trở khớp cắn ở các răng sau?",
+    "raw_question": "Quy trình đắp và điêu khắc sáp để tạo nhô hướng dẫn răng nanh trên máng nhai cần tuân thủ những yêu cầu kỹ thuật nào nhằm tránh cản trở khớp cắn ở các răng sau?"
+  },
+  {
+    "sample_id": "val_0068",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "YDS1_C3_B02:p10",
+    "seed_book": "YDS1",
+    "query": "Trong thủ thuật nhổ chân răng bằng kềm hoặc nạy, bác sĩ cần chuẩn bị bộc lộ phẫu trường như thế nào trước khi can thiệp và đặc điểm của các loại kềm chuyên dụng cho từng hàm ra sao?",
+    "raw_question": "Trong thủ thuật nhổ chân răng bằng kềm hoặc nạy, bác sĩ cần chuẩn bị bộc lộ phẫu trường như thế nào trước khi can thiệp và đặc điểm của các loại kềm chuyên dụng cho từng hàm ra sao?"
+  },
+  {
+    "sample_id": "val_0017",
+    "sample_group": "cross_doc_entity_isolation",
+    "seed_parent_id": "YDS1_C2_B05:p10",
+    "seed_book": "YDS1",
+    "query": "Vì sao khi thực hiện kỹ thuật chích ở lỗ khẩu cái sau lại ít gây chấn thương và đỡ đau cho bệnh nhân hơn so với khi chích tại lỗ khẩu cái trước?",
+    "raw_question": "Vì sao khi thực hiện kỹ thuật chích ở lỗ khẩu cái sau lại ít gây chấn thương và đỡ đau cho bệnh nhân hơn so với khi chích tại lỗ khẩu cái trước?"
+  },
+  {
+    "sample_id": "val_0120",
+    "sample_group": "partial_two_part_answer",
+    "seed_parent_id": "TAP2_B08:p04",
+    "seed_book": "TAP2",
+    "query": "Những yếu tố nào khiến răng của người cao tuổi bị sẫm màu theo thời gian và chi phí bọc răng sứ để cải thiện thẩm mỹ cho người già hiện nay là bao nhiêu?",
+    "raw_question": "Những yếu tố nào khiến răng của người cao tuổi bị sẫm màu theo thời gian và chi phí bọc răng sứ để cải thiện thẩm mỹ cho người già hiện nay là bao nhiêu?"
+  },
+  {
+    "sample_id": "val_0139",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "TAP1_B08:p06",
+    "seed_book": "TAP1",
+    "query": "Bác sĩ hãy phân tích các phương án can thiệp thẩm mỹ cho răng cửa bị tạo men không hoàn chỉnh, đồng thời so sánh ưu nhược điểm và chỉ định giữa đắp composite trực tiếp với làm mặt dán sứ veneer?",
+    "raw_question": "Bác sĩ hãy phân tích các phương án can thiệp thẩm mỹ cho răng cửa bị tạo men không hoàn chỉnh, đồng thời so sánh ưu nhược điểm và chỉ định giữa đắp composite trực tiếp với làm mặt dán sứ veneer?"
+  },
+  {
+    "sample_id": "val_0116",
+    "sample_group": "partial_two_part_answer",
+    "seed_parent_id": "RHM1_CH13:p05",
+    "seed_book": "RHM1",
+    "query": "Bác sĩ cho tôi hỏi khi điều chỉnh máng nhai lần đầu thì cần thực hiện những bước nào để kiểm soát các điểm chạm cắn, và chi phí làm máng nhai trọn gói tại phòng khám hiện nay là bao nhiêu?",
+    "raw_question": "Bác sĩ cho tôi hỏi khi điều chỉnh máng nhai lần đầu thì cần thực hiện những bước nào để kiểm soát các điểm chạm cắn, và chi phí làm máng nhai trọn gói tại phòng khám hiện nay là bao nhiêu?"
+  },
+  {
+    "sample_id": "val_0058",
+    "sample_group": "cross_doc_entity_isolation",
+    "seed_parent_id": "YDS1_C3_B04:p36",
+    "seed_book": "YDS1",
+    "query": "Khi nhổ răng khôn hàm trên ngầm bị đẩy trật vào hố dưới thái dương mà không gắp ra được ngay, vì sao bác sĩ cần trì hoãn phẫu thuật từ 4 đến 6 tuần trước khi can thiệp lấy răng ra?",
+    "raw_question": "Khi nhổ răng khôn hàm trên ngầm bị đẩy trật vào hố dưới thái dương mà không gắp ra được ngay, vì sao bác sĩ cần trì hoãn phẫu thuật từ 4 đến 6 tuần trước khi can thiệp lấy răng ra?"
+  },
+  {
+    "sample_id": "val_0066",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "TAP1_B01:p05",
+    "seed_book": "TAP1",
+    "query": "Bác sĩ cho tôi hỏi các yếu tố bệnh nguyên như đặc điểm nước bọt và thói quen ăn uống ảnh hưởng thế nào đến nguy cơ sâu răng, đồng thời dấu hiệu nhận biết sâu răng sớm và cách điều trị phục hồi men răng hiện nay ra sao?",
+    "raw_question": "Bác sĩ cho tôi hỏi các yếu tố bệnh nguyên như đặc điểm nước bọt và thói quen ăn uống ảnh hưởng thế nào đến nguy cơ sâu răng, đồng thời dấu hiệu nhận biết sâu răng sớm và cách điều trị phục hồi men răng hiện nay ra sao?"
+  },
+  {
+    "sample_id": "val_0001",
+    "sample_group": "partial_two_part_answer",
+    "seed_parent_id": "YDS1_C4_B07:p10",
+    "seed_book": "YDS1",
+    "query": "Bác sĩ cho tôi hỏi khi điều trị nấm miệng bằng Nystatin thì cần dùng với liều lượng và thời gian như thế nào, và chi phí mua một liệu trình thuốc này tại bệnh viện hiện nay là bao nhiêu?",
+    "raw_question": "Bác sĩ cho tôi hỏi khi điều trị nấm miệng bằng Nystatin thì cần dùng với liều lượng và thời gian như thế nào, và chi phí mua một liệu trình thuốc này tại bệnh viện hiện nay là bao nhiêu?"
+  },
+  {
+    "sample_id": "val_0077",
+    "sample_group": "direct_long_parent_full",
+    "seed_parent_id": "YHUE_CH03:p04",
+    "seed_book": "YHUE",
+    "query": "Nước bọt đóng vai trò phòng ngừa và bảo vệ răng khỏi quá trình sâu răng thông qua những cơ chế nào, đồng thời lưu lượng và độ quánh của nước bọt ảnh hưởng ra sao đến nguy cơ này?",
+    "raw_question": "Nước bọt đóng vai trò phòng ngừa và bảo vệ răng khỏi quá trình sâu răng thông qua những cơ chế nào, đồng thời lưu lượng và độ quánh của nước bọt ảnh hưởng ra sao đến nguy cơ này?"
+  },
+  {
+    "sample_id": "val_0161",
+    "sample_group": "synonym_and_uncertainty_anti_false_refusal",
+    "seed_parent_id": "BVRHM_BVRHMHCM_6b526dbcd2",
+    "seed_book": "BVRHM",
+    "query": "Bác sĩ cho tôi hỏi vì sao nhiều người lại mắc chứng sợ nha sĩ, cứ nghe tiếng máy mài răng rè rè hay nhìn thấy kìm, kim chích là bủn rủn tay chân không dám đi khám?",
+    "raw_question": "Bác sĩ cho tôi hỏi vì sao nhiều người lại mắc chứng sợ nha sĩ, cứ nghe tiếng máy mài răng rè rè hay nhìn thấy kìm, kim chích là bủn rủn tay chân không dám đi khám?"
+  },
+  {
+    "sample_id": "val_0057",
+    "sample_group": "synonym_and_uncertainty_anti_false_refusal",
+    "seed_parent_id": "YDS1_C2_B05:p12",
+    "seed_book": "YDS1",
+    "query": "Khi thực hiện phương pháp chích tê Vazirani-Akinosi thì mốc đâm kim được xác định ngang mức ranh giới niêm mạc và lợi của răng số 8 hàm trên như thế nào, và mặt vát của đầu kim phải quay về hướng nào?",
+    "raw_question": "Khi thực hiện phương pháp chích tê Vazirani-Akinosi thì mốc đâm kim được xác định ngang mức ranh giới niêm mạc và lợi của răng số 8 hàm trên như thế nào, và mặt vát của đầu kim phải quay về hướng nào?"
+  },
+  {
+    "sample_id": "val_0162",
+    "sample_group": "direct_long_parent_full",
+    "seed_parent_id": "RHM1_CH03:p01",
+    "seed_book": "RHM1",
+    "query": "Cơ chế tăng trưởng theo chiều ngang của xương hàm trên và xương hàm dưới diễn ra khác nhau như thế nào trong giai đoạn hình thành bộ răng sữa?",
+    "raw_question": "Cơ chế tăng trưởng theo chiều ngang của xương hàm trên và xương hàm dưới diễn ra khác nhau như thế nào trong giai đoạn hình thành bộ răng sữa?"
+  },
+  {
+    "sample_id": "val_topup_0381",
+    "sample_group": "direct_long_parent_full",
+    "seed_parent_id": "RHM1_CH13:p05",
+    "seed_book": "RHM1",
+    "query": "Bác sĩ cho tôi hỏi quy trình điều chỉnh máng nhai được thực hiện như thế nào trong lần lắp đầu tiên và các lần theo dõi tiếp theo, đồng thời thời gian mang máng cho từng trường hợp bệnh lý được quy định ra sao?",
+    "raw_question": "Bác sĩ cho tôi hỏi quy trình điều chỉnh máng nhai được thực hiện như thế nào trong lần lắp đầu tiên và các lần theo dõi tiếp theo, đồng thời thời gian mang máng cho từng trường hợp bệnh lý được quy định ra sao?"
+  },
+  {
+    "sample_id": "val_0050",
+    "sample_group": "cross_doc_entity_isolation",
+    "seed_parent_id": "RHM1_CH03:p02",
+    "seed_book": "RHM1",
+    "query": "Ở bộ răng sữa giai đoạn 3 đến 5 tuổi, khớp cắn có những đặc điểm sinh lý về tính ổn định như thế nào trước khi các răng vĩnh viễn đầu tiên bắt đầu mọc thay thế?",
+    "raw_question": "Ở bộ răng sữa giai đoạn 3 đến 5 tuổi, khớp cắn có những đặc điểm sinh lý về tính ổn định như thế nào trước khi các răng vĩnh viễn đầu tiên bắt đầu mọc thay thế?"
+  },
+  {
+    "sample_id": "val_0125",
+    "sample_group": "partial_two_part_answer",
+    "seed_parent_id": "YHUE_CH12:p01",
+    "seed_book": "YHUE",
+    "query": "Kết quả điều tra dịch tễ răng miệng toàn quốc năm 2000 cho thấy tỷ lệ sâu răng và chỉ số SMT ở lứa tuổi 12 là bao nhiêu, và hiện nay chi phí trám một chiếc răng sâu tại các bệnh viện công lập là bao nhiêu tiền?",
+    "raw_question": "Kết quả điều tra dịch tễ răng miệng toàn quốc năm 2000 cho thấy tỷ lệ sâu răng và chỉ số SMT ở lứa tuổi 12 là bao nhiêu, và hiện nay chi phí trám một chiếc răng sâu tại các bệnh viện công lập là bao nhiêu tiền?"
+  },
+  {
+    "sample_id": "val_0090",
+    "sample_group": "partial_two_part_answer",
+    "seed_parent_id": "RHM1_CH08:p05",
+    "seed_book": "RHM1",
+    "query": "Vì sao tương quan trung tâm được xem là chìa khóa chính để phục hồi chức năng hệ thống nhai, và chi phí làm máng nhai định vị lại tương quan trung tâm hiện nay khoảng bao nhiêu tiền?",
+    "raw_question": "Vì sao tương quan trung tâm được xem là chìa khóa chính để phục hồi chức năng hệ thống nhai, và chi phí làm máng nhai định vị lại tương quan trung tâm hiện nay khoảng bao nhiêu tiền?"
+  },
+  {
+    "sample_id": "val_0097",
+    "sample_group": "cross_doc_entity_isolation",
+    "seed_parent_id": "TAP1_B01:p11",
+    "seed_book": "TAP1",
+    "query": "Công nghệ ánh sáng xuyên sợi DIFOTI có nguyên tắc hoạt động như thế nào và vì sao phương pháp này được xem là tối ưu để thay thế phim cánh cắn trong chẩn đoán sâu kẽ mặt bên?",
+    "raw_question": "Công nghệ ánh sáng xuyên sợi DIFOTI có nguyên tắc hoạt động như thế nào và vì sao phương pháp này được xem là tối ưu để thay thế phim cánh cắn trong chẩn đoán sâu kẽ mặt bên?"
+  },
+  {
+    "sample_id": "val_0150",
+    "sample_group": "synonym_and_uncertainty_anti_false_refusal",
+    "seed_parent_id": "YHUE_CH12:p03",
+    "seed_book": "YHUE",
+    "query": "Thưa bác sĩ, răng sữa có tầm quan trọng như thế nào đối với sự phát triển của trẻ nhỏ và khi gặp tình trạng chảy máu chân răng hay có các đốm đen trên bề mặt răng thì cảnh báo bệnh lý gì?",
+    "raw_question": "Thưa bác sĩ, răng sữa có tầm quan trọng như thế nào đối với sự phát triển của trẻ nhỏ và khi gặp tình trạng chảy máu chân răng hay có các đốm đen trên bề mặt răng thì cảnh báo bệnh lý gì?"
+  },
+  {
+    "sample_id": "val_0032",
+    "sample_group": "cross_doc_entity_isolation",
+    "seed_parent_id": "RHM1_CH08:p03",
+    "seed_book": "RHM1",
+    "query": "Về mặt giải phẫu và chức năng cơ sinh học, đường cong Wilson được xác định như thế nào trên mặt phẳng đứng ngang và có vai trò gì đối với sự dẫn truyền lực nhai của các răng sau?",
+    "raw_question": "Về mặt giải phẫu và chức năng cơ sinh học, đường cong Wilson được xác định như thế nào trên mặt phẳng đứng ngang và có vai trò gì đối với sự dẫn truyền lực nhai của các răng sau?"
+  },
+  {
+    "sample_id": "val_0045",
+    "sample_group": "direct_long_parent_full",
+    "seed_parent_id": "RHM1_CH09:p08",
+    "seed_book": "RHM1",
+    "query": "Khi thực hiện mài điều chỉnh các tiếp xúc cắn khớp ở các tư thế chức năng, nha sĩ cần tuân thủ những nguyên tắc chìa khóa cụ thể nào đối với múi hướng dẫn, múi chịu và trũng đối diện?",
+    "raw_question": "Khi thực hiện mài điều chỉnh các tiếp xúc cắn khớp ở các tư thế chức năng, nha sĩ cần tuân thủ những nguyên tắc chìa khóa cụ thể nào đối với múi hướng dẫn, múi chịu và trũng đối diện?"
+  },
+  {
+    "sample_id": "val_0060",
+    "sample_group": "conversational_followup_resolved",
+    "seed_parent_id": "TAP2_B02:p02",
+    "seed_book": "TAP2",
+    "query": "Làm thế nào để kiểm tra độ quánh đặc đạt chuẩn của xi măng trám bít sealer trên lâm sàng trước khi đưa vào ống tủy?",
+    "raw_question": "Làm thế nào để kiểm tra độ quánh đặc đạt chuẩn của loại xi măng này trên lâm sàng trước khi đưa vào ống tủy?"
+  },
+  {
+    "sample_id": "val_0107",
+    "sample_group": "partial_two_part_answer",
+    "seed_parent_id": "YDS1_C4_B07:p07",
+    "seed_book": "YDS1",
+    "query": "Bệnh nhân đã xạ trị với liều lượng tia vượt quá bao nhiêu rads thì bắt buộc phải điều trị oxy cao áp hỗ trợ trước và sau phẫu thuật cấy implant, và chi phí cho một liệu trình oxy cao áp này hiện nay khoảng bao nhiêu tiền?",
+    "raw_question": "Bệnh nhân đã xạ trị với liều lượng tia vượt quá bao nhiêu rads thì bắt buộc phải điều trị oxy cao áp hỗ trợ trước và sau phẫu thuật cấy implant, và chi phí cho một liệu trình oxy cao áp này hiện nay khoảng bao nhiêu tiền?"
+  },
+  {
+    "sample_id": "val_0074",
+    "sample_group": "cross_doc_entity_isolation",
+    "seed_parent_id": "YDS1_C3_B03:p03",
+    "seed_book": "YDS1",
+    "query": "Trong trường hợp nhổ răng do nguyên nhân bệnh nha chu, tại sao bắt buộc phải nạo thật sạch mô hạt viêm ở viền nướu và xử lý mô mềm quanh ổ răng?",
+    "raw_question": "Trong trường hợp nhổ răng do nguyên nhân bệnh nha chu, tại sao bắt buộc phải nạo thật sạch mô hạt viêm ở viền nướu và xử lý mô mềm quanh ổ răng?"
+  },
+  {
+    "sample_id": "val_0048",
+    "sample_group": "cross_doc_entity_isolation",
+    "seed_parent_id": "HVQY_B13:p02",
+    "seed_book": "HVQY",
+    "query": "Những bệnh toàn thân nào được xếp vào nhóm chống chỉ định tuyệt đối khi có chỉ định nhổ răng và vì sao?",
+    "raw_question": "Những bệnh toàn thân nào được xếp vào nhóm chống chỉ định tuyệt đối khi có chỉ định nhổ răng và vì sao?"
+  },
+  {
+    "sample_id": "val_0127",
+    "sample_group": "cross_doc_entity_isolation",
+    "seed_parent_id": "YDS1_C3_B04:p23",
+    "seed_book": "YDS1",
+    "query": "Trong trường hợp bệnh nhân bị biến chứng liệt mặt tạm thời do thuốc tê khuếch tán vào tuyến mang tai, bác sĩ cần tiến hành các biện pháp cụ thể nào tại mắt để bảo vệ giác mạc cho người bệnh?",
+    "raw_question": "Trong trường hợp bệnh nhân bị biến chứng liệt mặt tạm thời do thuốc tê khuếch tán vào tuyến mang tai, bác sĩ cần tiến hành các biện pháp cụ thể nào tại mắt để bảo vệ giác mạc cho người bệnh?"
+  },
+  {
+    "sample_id": "val_0108",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "YHUE_CH02:p01",
+    "seed_book": "YHUE",
+    "query": "Xin bác sĩ cho biết quá trình phát triển mầm răng từ thời kỳ phôi thai diễn ra qua các giai đoạn hình thái nào, đặc điểm cấu trúc vi thể của từng giai đoạn và cơ chế hình thành bao Hertwig cùng tế bào sót Malassez ở chân răng?",
+    "raw_question": "Xin bác sĩ cho biết quá trình phát triển mầm răng từ thời kỳ phôi thai diễn ra qua các giai đoạn hình thái nào, đặc điểm cấu trúc vi thể của từng giai đoạn và cơ chế hình thành bao Hertwig cùng tế bào sót Malassez ở chân răng?"
+  },
+  {
+    "sample_id": "val_0008",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "RHM1_CH08:p03",
+    "seed_book": "RHM1",
+    "query": "Thế nào là đường đóng hàm bình thường từ tư thế nghỉ sinh lý đến lồng múi tối đa, và nguyên nhân nào gây sai lệch kèm theo các biện pháp lâm sàng giúp cơ thư giãn để xác định đúng tư thế này?",
+    "raw_question": "Thế nào là đường đóng hàm bình thường từ tư thế nghỉ sinh lý đến lồng múi tối đa, và nguyên nhân nào gây sai lệch kèm theo các biện pháp lâm sàng giúp cơ thư giãn để xác định đúng tư thế này?"
+  },
+  {
+    "sample_id": "val_0144",
+    "sample_group": "synonym_and_uncertainty_anti_false_refusal",
+    "seed_parent_id": "BVRHM_CANTHO_26fbad62a3_P04",
+    "seed_book": "BVRHM",
+    "query": "Miệng tôi hay bị khô và có mùi hôi khó chịu thì có mẹo nào giúp kích thích tiết nước miếng và cải thiện hơi thở đơn giản không bác sĩ?",
+    "raw_question": "Miệng tôi hay bị khô và có mùi hôi khó chịu thì có mẹo nào giúp kích thích tiết nước miếng và cải thiện hơi thở đơn giản không bác sĩ?"
+  },
+  {
+    "sample_id": "val_0118",
+    "sample_group": "synonym_and_uncertainty_anti_false_refusal",
+    "seed_parent_id": "HVQY_B03:p01",
+    "seed_book": "HVQY",
+    "query": "Bác sĩ cho tôi hỏi mầm răng số 8 thường bắt đầu hình thành từ mấy tuổi và quy luật phát triển của nó có gì khác so với các răng khác không?",
+    "raw_question": "Bác sĩ cho tôi hỏi mầm răng số 8 thường bắt đầu hình thành từ mấy tuổi và quy luật phát triển của nó có gì khác so với các răng khác không?"
+  },
+  {
+    "sample_id": "val_0010",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "YDS1_C3_B04:p06",
+    "seed_book": "YDS1",
+    "query": "Bác sĩ cho tôi hỏi khi bị ngộ độc quá liều thuốc tê Lidocaine trong nha khoa thì các dấu hiệu bệnh lý trên thần kinh trung ương và hệ tim mạch diễn tiến qua những mốc nồng độ huyết tương cụ thể nào, mức độ nguy hiểm tối đa có thể dẫn đến hậu quả gì?",
+    "raw_question": "Bác sĩ cho tôi hỏi khi bị ngộ độc quá liều thuốc tê Lidocaine trong nha khoa thì các dấu hiệu bệnh lý trên thần kinh trung ương và hệ tim mạch diễn tiến qua những mốc nồng độ huyết tương cụ thể nào, mức độ nguy hiểm tối đa có thể dẫn đến hậu quả gì?"
+  },
+  {
+    "sample_id": "val_0046",
+    "sample_group": "cross_doc_entity_isolation",
+    "seed_parent_id": "TAP1_B04:p01",
+    "seed_book": "TAP1",
+    "query": "Trong mô tủy răng, nguyên bào tạo ngà có nguồn gốc tổng hợp các chất gì phục vụ quá trình khoáng hóa ngoại bào và cấu trúc sợi tạo keo của mô tủy gồm những type collagen nào với tỷ lệ ra sao?",
+    "raw_question": "Trong mô tủy răng, nguyên bào tạo ngà có nguồn gốc tổng hợp các chất gì phục vụ quá trình khoáng hóa ngoại bào và cấu trúc sợi tạo keo của mô tủy gồm những type collagen nào với tỷ lệ ra sao?"
+  },
+  {
+    "sample_id": "val_0029",
+    "sample_group": "partial_two_part_answer",
+    "seed_parent_id": "BVRHM_CANTHO_26fbad62a3_P02",
+    "seed_book": "BVRHM",
+    "query": "Bác sĩ cho tôi hỏi bệnh trào ngược dạ dày thực quản và viêm xoang có thể làm hơi thở có mùi hôi như thế nào, và chi phí phẫu thuật nội soi mũi xoang hiện nay khoảng bao nhiêu tiền?",
+    "raw_question": "Bác sĩ cho tôi hỏi bệnh trào ngược dạ dày thực quản và viêm xoang có thể làm hơi thở có mùi hôi như thế nào, và chi phí phẫu thuật nội soi mũi xoang hiện nay khoảng bao nhiêu tiền?"
+  },
+  {
+    "sample_id": "val_0041",
+    "sample_group": "synonym_and_uncertainty_anti_false_refusal",
+    "seed_parent_id": "TAP1_B04:p05",
+    "seed_book": "TAP1",
+    "query": "Răng bị sâu thủng to làm chết tủy, thối tủy có mủ ở chóp thì theo phân loại lâm sàng của Baume được xếp vào nhóm nào và hướng trám bít ống tủy xử lý ra sao?",
+    "raw_question": "Răng bị sâu thủng to làm chết tủy, thối tủy có mủ ở chóp thì theo phân loại lâm sàng của Baume được xếp vào nhóm nào và hướng trám bít ống tủy xử lý ra sao?"
+  },
+  {
+    "sample_id": "val_0055",
+    "sample_group": "partial_two_part_answer",
+    "seed_parent_id": "RHM1_CH09:p12",
+    "seed_book": "RHM1",
+    "query": "Quy tắc MUDL được áp dụng mài chỉnh trong trường hợp hàm dưới trượt như thế nào từ vị trí lui sau về lồng múi tối đa, và chi phí trung bình cho một ca mài chỉnh khớp cắn toàn hàm hiện nay là bao nhiêu?",
+    "raw_question": "Quy tắc MUDL được áp dụng mài chỉnh trong trường hợp hàm dưới trượt như thế nào từ vị trí lui sau về lồng múi tối đa, và chi phí trung bình cho một ca mài chỉnh khớp cắn toàn hàm hiện nay là bao nhiêu?"
+  },
+  {
+    "sample_id": "val_0005",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "TAP2_B02:p10",
+    "seed_book": "TAP2",
+    "query": "Xin bác sĩ cho biết nguyên lý cơ bản của kỹ thuật bơm guttapercha nóng chảy trong điều trị nội nha, những trở ngại kỹ thuật thường gặp khi thực hiện và nguy cơ đối với các cấu trúc giải phẫu lân cận nếu vật liệu bị tràn qua chóp?",
+    "raw_question": "Xin bác sĩ cho biết nguyên lý cơ bản của kỹ thuật bơm guttapercha nóng chảy trong điều trị nội nha, những trở ngại kỹ thuật thường gặp khi thực hiện và nguy cơ đối với các cấu trúc giải phẫu lân cận nếu vật liệu bị tràn qua chóp?"
+  },
+  {
+    "sample_id": "val_0040",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "YDS1_C3_B03:p03",
+    "seed_book": "YDS1",
+    "query": "Quy trình kiểm tra, xử lý xương ổ răng và mô mềm liền ngay sau khi nhổ răng được thực hiện qua các bước nào để tối ưu hóa quá trình lành thương?",
+    "raw_question": "Quy trình kiểm tra, xử lý xương ổ răng và mô mềm liền ngay sau khi nhổ răng được thực hiện qua các bước nào để tối ưu hóa quá trình lành thương?"
+  },
+  {
+    "sample_id": "val_0128",
+    "sample_group": "synonym_and_uncertainty_anti_false_refusal",
+    "seed_parent_id": "YDS1_C2_B05:p11",
+    "seed_book": "YDS1",
+    "query": "Trong trường hợp bệnh nhân bị cứng hàm hay khít hàm hoàn toàn không mở miệng lớn được thì có thể dùng đường tiêm tê nào để phong bế dây thần kinh hàm dưới?",
+    "raw_question": "Trong trường hợp bệnh nhân bị cứng hàm hay khít hàm hoàn toàn không mở miệng lớn được thì có thể dùng đường tiêm tê nào để phong bế dây thần kinh hàm dưới?"
+  },
+  {
+    "sample_id": "val_0167",
+    "sample_group": "conversational_followup_resolved",
+    "seed_parent_id": "TAP2_B08:p02",
+    "seed_book": "TAP2",
+    "query": "Men răng và ngà răng đóng vai trò như thế nào trong việc quyết định tông màu và độ sáng tối của màu sắc tự nhiên của răng?",
+    "raw_question": "Vậy men và ngà răng đóng vai trò thế nào trong việc quyết định các đặc tính này?"
+  },
+  {
+    "sample_id": "val_0014",
+    "sample_group": "conversational_followup_resolved",
+    "seed_parent_id": "HVQY_B13:p01",
+    "seed_book": "HVQY",
+    "query": "Các chỉ định nhổ răng tổng quát liên quan đến bệnh nội khoa và điều trị tia xạ vùng hàm mặt là gì?",
+    "raw_question": "Thế còn những trường hợp nào bệnh nhân có bệnh toàn thân hoặc chuẩn bị điều trị chuyên khoa khác thì bắt buộc phải làm thủ thuật này?"
+  },
+  {
+    "sample_id": "val_0036",
+    "sample_group": "cross_doc_entity_isolation",
+    "seed_parent_id": "YDS1_C3_B04:p06",
+    "seed_book": "YDS1",
+    "query": "Đối với riêng hệ tuần hoàn, nồng độ Lidocaine trong máu ở các ngưỡng từ 5 đến 10 µg/ml và trên 10 µg/ml sẽ gây ra những tác động bệnh lý và rối loạn cụ thể nào trên tim và mạch máu?",
+    "raw_question": "Đối với riêng hệ tuần hoàn, nồng độ Lidocaine trong máu ở các ngưỡng từ 5 đến 10 µg/ml và trên 10 µg/ml sẽ gây ra những tác động bệnh lý và rối loạn cụ thể nào trên tim và mạch máu?"
+  },
+  {
+    "sample_id": "val_0141",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "YDS1_C2_B05:p12",
+    "seed_book": "YDS1",
+    "query": "Bác sĩ có thể phân tích chi tiết về phương pháp gây tê Vazirani-Akinosi: kỹ thuật này có ưu khuyết điểm gì, các mốc giải phẫu và hướng kim khi thực hiện ra sao, đồng thời những biến chứng nào có thể xảy ra nếu đâm kim sai vị trí?",
+    "raw_question": "Bác sĩ có thể phân tích chi tiết về phương pháp gây tê Vazirani-Akinosi: kỹ thuật này có ưu khuyết điểm gì, các mốc giải phẫu và hướng kim khi thực hiện ra sao, đồng thời những biến chứng nào có thể xảy ra nếu đâm kim sai vị trí?"
+  },
+  {
+    "sample_id": "val_0052",
+    "sample_group": "synonym_and_uncertainty_anti_false_refusal",
+    "seed_parent_id": "TAP1_B08:p06",
+    "seed_book": "TAP1",
+    "query": "Những trường hợp nào bị khiếm khuyết men răng thì không nên làm hàn răng thẩm mỹ bằng vật liệu composite?",
+    "raw_question": "Những trường hợp nào bị khiếm khuyết men răng thì không nên làm hàn răng thẩm mỹ bằng vật liệu composite?"
+  },
+  {
+    "sample_id": "val_0024",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "YDS1_C3_B04:p36",
+    "seed_book": "YDS1",
+    "query": "Nguyên nhân nào dẫn đến tai biến đẩy chân răng cối lớn vào xoang hàm trên và hướng xử trí được phân định cụ thể ra sao theo kích thước mảnh chóp cũng như tình trạng nhiễm trùng của xoang?",
+    "raw_question": "Nguyên nhân nào dẫn đến tai biến đẩy chân răng cối lớn vào xoang hàm trên và hướng xử trí được phân định cụ thể ra sao theo kích thước mảnh chóp cũng như tình trạng nhiễm trùng của xoang?"
+  },
+  {
+    "sample_id": "val_0100",
+    "sample_group": "direct_long_parent_full",
+    "seed_parent_id": "BVRHM_BVRHMHCM_6b526dbcd2",
+    "seed_book": "BVRHM",
+    "query": "Thưa bác sĩ, tôi rất sợ đau và luôn lo lắng mỗi khi phải đi khám răng, vậy tôi cần chuẩn bị những gì tại nhà cũng như cần phối hợp với bác sĩ như thế nào trong lúc khám để giảm bớt căng thẳng?",
+    "raw_question": "Thưa bác sĩ, tôi rất sợ đau và luôn lo lắng mỗi khi phải đi khám răng, vậy tôi cần chuẩn bị những gì tại nhà cũng như cần phối hợp với bác sĩ như thế nào trong lúc khám để giảm bớt căng thẳng?"
+  },
+  {
+    "sample_id": "val_0114",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "YHUE_CH03:p05",
+    "seed_book": "YHUE",
+    "query": "Bệnh sâu răng hình thành do những cơ chế và nguyên nhân nào, trong đó các yếu tố toàn thân như lứa tuổi, giới tính và bệnh lý nền ảnh hưởng ra sao đến nguy cơ mắc bệnh, đồng thời cần xử trí và phòng ngừa toàn diện như thế nào?",
+    "raw_question": "Bệnh sâu răng hình thành do những cơ chế và nguyên nhân nào, trong đó các yếu tố toàn thân như lứa tuổi, giới tính và bệnh lý nền ảnh hưởng ra sao đến nguy cơ mắc bệnh, đồng thời cần xử trí và phòng ngừa toàn diện như thế nào?"
+  },
+  {
+    "sample_id": "val_topup_0384",
+    "sample_group": "direct_long_parent_full",
+    "seed_parent_id": "YDS1_C3_B04:p36",
+    "seed_book": "YDS1",
+    "query": "Khi nhổ răng cối lớn và răng khôn hàm trên mà gặp tai biến dời chỗ chân răng vào xoang hàm hoặc hố dưới thái dương, phác đồ đánh giá và xử trí từng trường hợp cụ thể được thực hiện như thế nào?",
+    "raw_question": "Khi nhổ răng cối lớn và răng khôn hàm trên mà gặp tai biến dời chỗ chân răng vào xoang hàm hoặc hố dưới thái dương, phác đồ đánh giá và xử trí từng trường hợp cụ thể được thực hiện như thế nào?"
+  },
+  {
+    "sample_id": "val_topup_0376",
+    "sample_group": "direct_long_parent_full",
+    "seed_parent_id": "HVQY_B02:p04",
+    "seed_book": "HVQY",
+    "query": "Các bệnh toàn thân như viêm nhiễm, thiếu hụt dinh dưỡng - vitamin và bệnh lý ác tính về máu có những biểu hiện và ảnh hưởng lâm sàng cụ thể nào tại vùng răng hàm mặt?",
+    "raw_question": "Các bệnh toàn thân như viêm nhiễm, thiếu hụt dinh dưỡng - vitamin và bệnh lý ác tính về máu có những biểu hiện và ảnh hưởng lâm sàng cụ thể nào tại vùng răng hàm mặt?"
+  },
+  {
+    "sample_id": "val_0126",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "RHM1_CH08:p03",
+    "seed_book": "RHM1",
+    "query": "Đường cong Spee được định nghĩa như thế nào trên cung hàm dưới, ý nghĩa chức năng của nó đối với vận động trượt trước sau là gì và những biến đổi bất thường của đường cong này dẫn đến các cản trở cắn khớp ra sao?",
+    "raw_question": "Đường cong Spee được định nghĩa như thế nào trên cung hàm dưới, ý nghĩa chức năng của nó đối với vận động trượt trước sau là gì và những biến đổi bất thường của đường cong này dẫn đến các cản trở cắn khớp ra sao?"
+  },
+  {
+    "sample_id": "val_0081",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "BVRHM_TWHN_3a037dfa99",
+    "seed_book": "BVRHM",
+    "query": "Bác sĩ cho tôi hỏi viêm nha chu có thể gây ra những tác động tiêu cực nào lên sức khỏe toàn thân, đặc biệt là cơ chế ảnh hưởng qua lại với bệnh tiểu đường và rủi ro đối với phụ nữ mang thai?",
+    "raw_question": "Bác sĩ cho tôi hỏi viêm nha chu có thể gây ra những tác động tiêu cực nào lên sức khỏe toàn thân, đặc biệt là cơ chế ảnh hưởng qua lại với bệnh tiểu đường và rủi ro đối với phụ nữ mang thai?"
+  },
+  {
+    "sample_id": "val_0006",
+    "sample_group": "cross_doc_entity_isolation",
+    "seed_parent_id": "YDS1_C4_B07:p10",
+    "seed_book": "YDS1",
+    "query": "Đối với bệnh nhân đang được điều trị ung thư máu bằng thuốc, nguy cơ nhiễm trùng và chảy máu khi can thiệp nha khoa có điểm gì khác biệt so với bệnh nhân dùng hóa trị cho các ung thư khác ngoài tế bào tạo máu?",
+    "raw_question": "Đối với bệnh nhân đang được điều trị ung thư máu bằng thuốc, nguy cơ nhiễm trùng và chảy máu khi can thiệp nha khoa có điểm gì khác biệt so với bệnh nhân dùng hóa trị cho các ung thư khác ngoài tế bào tạo máu?"
+  },
+  {
+    "sample_id": "val_topup_0383",
+    "sample_group": "direct_long_parent_full",
+    "seed_parent_id": "YDS1_C4_B07:p10",
+    "seed_book": "YDS1",
+    "query": "Bác sĩ cần lưu ý những nguyên tắc xử trí và can thiệp nha khoa nào cho bệnh nhân trước và trong quá trình hóa trị ung thư, đặc biệt về chỉ số huyết học và điều trị nấm miệng?",
+    "raw_question": "Bác sĩ cần lưu ý những nguyên tắc xử trí và can thiệp nha khoa nào cho bệnh nhân trước và trong quá trình hóa trị ung thư, đặc biệt về chỉ số huyết học và điều trị nấm miệng?"
+  },
+  {
+    "sample_id": "val_0072",
+    "sample_group": "direct_long_parent_full",
+    "seed_parent_id": "TAP2_B03:p03",
+    "seed_book": "TAP2",
+    "query": "Bác sĩ cho tôi hỏi trong quá trình phẫu thuật nha chu hoặc điều trị nội nha, những thao tác sai sót kỹ thuật nào có thể gây ảnh hưởng xấu qua lại giữa tủy răng và các mô nha chu nâng đỡ?",
+    "raw_question": "Bác sĩ cho tôi hỏi trong quá trình phẫu thuật nha chu hoặc điều trị nội nha, những thao tác sai sót kỹ thuật nào có thể gây ảnh hưởng xấu qua lại giữa tủy răng và các mô nha chu nâng đỡ?"
+  },
+  {
+    "sample_id": "val_0153",
+    "sample_group": "partial_two_part_answer",
+    "seed_parent_id": "YDS1_C3_B03:p02",
+    "seed_book": "YDS1",
+    "query": "Sau khi nhổ răng thì mất bao lâu xương mới tân tạo để lấp kín ổ răng, và bệnh nhân có cần uống thêm canxi liều lượng bao nhiêu mỗi ngày để xương nhanh đầy không?",
+    "raw_question": "Sau khi nhổ răng thì mất bao lâu xương mới tân tạo để lấp kín ổ răng, và bệnh nhân có cần uống thêm canxi liều lượng bao nhiêu mỗi ngày để xương nhanh đầy không?"
+  },
+  {
+    "sample_id": "val_0096",
+    "sample_group": "multi_parent_deep_synthesis",
+    "seed_parent_id": "YDS1_C3_B02:p04",
+    "seed_book": "YDS1",
+    "query": "Bác sĩ có thể giải thích chi tiết về cơ chế tác động lực, đặc điểm cấu tạo từng phần của kềm nhổ răng và kỹ thuật cầm kềm chuẩn xác cho từng cung hàm để tránh gây chấn thương xương ổ răng không?",
+    "raw_question": "Bác sĩ có thể giải thích chi tiết về cơ chế tác động lực, đặc điểm cấu tạo từng phần của kềm nhổ răng và kỹ thuật cầm kềm chuẩn xác cho từng cung hàm để tránh gây chấn thương xương ổ răng không?"
+  }
+]

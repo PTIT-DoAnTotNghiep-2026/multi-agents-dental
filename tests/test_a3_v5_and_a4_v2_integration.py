@@ -116,9 +116,16 @@ def test_a3_v5_uses_translated_pubmed_in_prompt_while_preserving_original_eviden
     assert out["trace"]["pubmed_translation"]["translated"] == 1
 
 
-def _sample_knowledge(a2_text: str, a3_text: str, a2_status="partial", a3_status="added"):
+def _sample_knowledge(
+    a2_text: str,
+    a3_text: str,
+    a2_status="partial",
+    a3_status="added",
+    i1_content: str = "Dự phòng gồm làm sạch mảng bám định kỳ mỗi 6 tháng.",
+    p1_content: str = "Khám định kỳ mỗi 12 tháng, lấy cao răng, dùng chỉ tơ nha khoa và chải răng 2 lần mỗi ngày.",
+):
     e_i1 = evidence_bundle(
-        [DentalDocument(id="int-1", title="Giáo trình Nha chu", content="Nội dung nội bộ.", metadata={"warehouse": "internal", "document_id": "doc-i1"})],
+        [DentalDocument(id="int-1", title="Giáo trình Nha chu", content=i1_content, metadata={"warehouse": "internal", "document_id": "doc-i1"})],
         "I",
         "internal",
     )[0]
@@ -136,7 +143,7 @@ def _sample_knowledge(a2_text: str, a3_text: str, a2_status="partial", a3_status
                     "context_id": "P1",
                     "id": "pub-1",
                     "title": "Hướng dẫn Bộ Y tế",
-                    "content": "Nội dung công khai.",
+                    "content": p1_content,
                     "metadata": {"document_id": "doc-p1", "source_url": "https://kcb.vn/doc"},
                 }
             ],
@@ -211,6 +218,65 @@ def test_a4_v2_blocks_invented_number_and_bad_citation_safely():
     out_cite = SupplementSynthesisAgent(BadCiteModel(), protocol=A4_SYNTHESIS_V2_PROTOCOL).run(knowledge)
     assert out_cite["model_used"] is False
     assert "ngoài ngữ cảnh" in out_cite["rewrite_error"]
+
+
+def test_a4_v2_blocks_inherited_hallucinated_number_and_unit_swap_vs_source_catalog():
+    # A2 draft invents "T4 > 5 cm" even though [I1] only mentions "6 tháng"; unit swap "6 tuần" also blocked.
+    knowledge_fake_num = _sample_knowledge(
+        "Khám định kỳ mỗi 6 tháng và lưu ý giai đoạn T4 > 5 cm [I1].",
+        "Chải răng sau ăn bằng bàn chải mềm [P1].",
+    )
+
+    class InheritNumModel:
+        identity = {"type": "test-qwen3-4b"}
+
+        def invoke(self, messages):
+            return SimpleNamespace(
+                content="<think>So khớp.</think>\n\nKhám mỗi 6 tháng, tránh giai đoạn T4 > 5 cm [I1] và chải răng sau ăn [P1].",
+                response_metadata={},
+            )
+
+    out_fake = SupplementSynthesisAgent(InheritNumModel(), protocol=A4_SYNTHESIS_V2_PROTOCOL).run(knowledge_fake_num)
+    assert out_fake["model_used"] is False
+    assert "đoạn nguồn gốc" in out_fake["rewrite_error"]
+
+    knowledge_unit = _sample_knowledge(
+        "Khám định kỳ mỗi 6 tháng [I1].",
+        "Chải răng 2 lần mỗi ngày [P1].",
+    )
+
+    class UnitSwapModel:
+        identity = {"type": "test-qwen3-4b"}
+
+        def invoke(self, messages):
+            return SimpleNamespace(
+                content="<think>So khớp.</think>\n\nKhám định kỳ mỗi 6 tuần [I1] và chải răng 2 lần mỗi ngày [P1].",
+                response_metadata={},
+            )
+
+    out_swap = SupplementSynthesisAgent(UnitSwapModel(), protocol=A4_SYNTHESIS_V2_PROTOCOL).run(knowledge_unit)
+    assert out_swap["model_used"] is False
+    assert "số-đơn vị" in out_swap["rewrite_error"]
+
+    knowledge_dec = _sample_knowledge(
+        "Dung dịch chlorhexidine 0.12% dùng trong 14 ngày [I1].",
+        "Súc miệng sau ăn [P1].",
+        i1_content="Dùng dung dịch súc miệng chlorhexidine 0.12% tối đa 14 ngày.",
+        p1_content="Súc miệng sạch sau khi ăn.",
+    )
+
+    class DecimalVariantModel:
+        identity = {"type": "test-qwen3-4b"}
+
+        def invoke(self, messages):
+            return SimpleNamespace(
+                content="<think>So khớp.</think>\n\nDùng chlorhexidine 0,12% trong 14 ngày [I1] và súc miệng sau ăn [P1].",
+                response_metadata={},
+            )
+
+    out_dec = SupplementSynthesisAgent(DecimalVariantModel(), protocol=A4_SYNTHESIS_V2_PROTOCOL).run(knowledge_dec)
+    assert out_dec["model_used"] is True
+    assert out_dec["rewrite_error"] is None
 
 
 def test_dental_synonyms_and_title_dedup_helpers():

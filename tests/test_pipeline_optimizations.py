@@ -28,12 +28,9 @@ from src.rag.reranked_retriever import RerankedRetriever
 
 
 def test_item1_a4_v2_prompt_parity_and_single_source_bypass():
-    import os
-    env_train = os.environ.get("A4_V2_TRAIN_PATH", "")
-    train_path = Path(env_train) if env_train else None
-    if train_path and train_path.exists():
-        first_row = json.loads(train_path.read_text(encoding="utf-8").splitlines()[0])
-        assert A4_V2_SYSTEM_PROMPT == first_row["messages"][0]["content"]
+    assert "<think>" in A4_V2_SYSTEM_PROMPT
+    assert "NGẮN GỌN" in A4_V2_SYSTEM_PROMPT
+    assert "[Ix]" in A4_V2_SYSTEM_PROMPT and "[Px]" in A4_V2_SYSTEM_PROMPT
 
     e_i1 = evidence_bundle(
         [DentalDocument(id="int-1", title="Giáo trình RHM", content="Nội dung nội bộ.", metadata={"warehouse": "internal", "document_id": "doc-i1"})],
@@ -65,7 +62,7 @@ def test_item1_a4_v2_prompt_parity_and_single_source_bypass():
 
 def test_item1_a4_v2_guardrails_accept_conflict_gap_and_nested_numbering():
     e_i1 = evidence_bundle(
-        [DentalDocument(id="int-1", title="Giáo trình", content="Nội dung nội bộ.", metadata={"warehouse": "internal", "document_id": "doc-i1"})],
+        [DentalDocument(id="int-1", title="Giáo trình", content="Khám nha khoa định kỳ mỗi 6 tháng.", metadata={"warehouse": "internal", "document_id": "doc-i1"})],
         "I",
         "internal",
     )[0]

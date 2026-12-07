@@ -80,16 +80,6 @@
     "internal_max_evidence_tokens": 3000,
     "max_evidence_tokens": 3000
   },
-  "synthesis": {
-    "enabled": false,
-    "base_model": "Qwen/Qwen3-4B",
-    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
-    "model_dir": "data/models/Qwen--Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c",
-    "adapter_dir": "adapters/a4_qwen3_4b_v2",
-    "max_input_tokens": 5120,
-    "max_new_tokens": 3072,
-    "claims_only": true
-  },
   "vision": {
     "enabled": true,
     "base_model": "Qwen/Qwen2-VL-2B-Instruct",

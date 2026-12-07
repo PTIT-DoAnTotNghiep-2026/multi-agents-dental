@@ -1,17 +1,18 @@
 """Assemble, verify, and tokenize the final 2,500-row 100%-Vietnamese A3 v5 dataset."""
 from __future__ import annotations
 
+import os
+
 import gzip
 import hashlib
 import json
 import re
 from collections import Counter
-import os
 from pathlib import Path
 
 from transformers import AutoTokenizer
 
-OUT_DIR = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a3_dataset_v5_vi_2500"
+OUT_DIR = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a3_dataset_v5_vi_2500")
 TRAIN_READY = OUT_DIR / "train_ready"
 TRAIN_READY.mkdir(parents=True, exist_ok=True)
 

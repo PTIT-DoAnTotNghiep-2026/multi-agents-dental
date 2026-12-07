@@ -33,7 +33,7 @@ from src.data.a1_dataset import (
 )
 from src.training.coarena_client import CoarenaClient
 
-OUT = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a1_dataset_v5"
+OUT = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a1_dataset_v5")
 TR = OUT / "train_ready"
 DEEP_DIR = OUT / "deep_audit_v2"
 ENV_PATH = REPO / ".env"

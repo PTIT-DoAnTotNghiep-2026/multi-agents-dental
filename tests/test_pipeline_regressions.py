@@ -580,3 +580,117 @@ def test_run_web_session_accepts_sanitized_seed_history_and_html_labels_match():
     assert '<strong>Tổng hợp câu trả lời</strong><small>Qwen2.5 1.5B · Fine tuned' in html
 
 
+def test_turn1_vision_bridge_recovers_v1_drift_and_preserves_safety_and_loop_guards():
+    from pathlib import Path
+    from src.graph.assistant_pipeline import create_assistant_pipeline
+
+    img_path = str(Path(__file__).resolve())
+    base_attachments = [{"id": "image_1", "filename": "oral.jpg", "kind": "clinical", "readable": True}]
+
+    def fake_knowledge(req):
+        return {
+            "status": "answered",
+            "answer": "Tình trạng cần thăm khám nha khoa.",
+            "internal_evidence": [{"evidence_id": "I1", "title": "TL", "content": "Nội dung"}],
+            "supplementation": {"status": "insufficient_evidence", "evidence": []},
+            "a2_answer": {"status": "answered", "text": "Nên chải răng đúng cách [I1]."},
+            "review": {"citation_integrity_ok": True},
+        }
+
+    # 1. Recovery 1: route ["A2"] + image_ids=["image_1"] (missing "A5") -> prepends "A5" -> A2 -> respond/knowledge_result
+    calls_1 = {"a1": 0, "a5": 0}
+    class A1MissingA5:
+        def plan(self, ctx):
+            calls_1["a1"] += 1
+            if calls_1["a1"] == 1:
+                return {"raw_output": '{"decision":"route","targets":["A2"],"service_topics":[],"image_ids":["image_1"],"resolved_request":"Vết loét trong ảnh xử trí thế nào?","message":null}'}
+            return {"raw_output": '{"decision":"route","targets":["A2"],"service_topics":[],"image_ids":[],"resolved_request":"Cách xử trí vết loét niêm mạc miệng","message":null}'}
+
+    def v_ulcer(path, query):
+        calls_1["a5"] += 1
+        return {"findings": {"image_type": "clinical_photo", "detected_pathologies": [{"name": "Loét miệng"}], "extracted_text": ""}, "message": "Ghi nhận vết loét niêm mạc."}
+
+    out1 = create_assistant_pipeline(A1MissingA5(), knowledge_runner=fake_knowledge, vision_runner=v_ulcer).invoke({
+        "input": {"message": "Vết loét trong ảnh là tình trạng gì và cách xử trí?", "attachments": base_attachments, "history": []},
+        "image_paths": {"image_1": img_path},
+    })
+    assert out1["status"] == "knowledge_result"
+    assert calls_1["a5"] == 1
+    assert out1["executed_targets"] == ["A5", "A2"]
+
+    # 2. Recovery 2a: v1 clarify on clinical image + knowledge follow-up -> routes ["A5", "A2"]
+    calls_2 = {"a1": 0, "a5": 0}
+    class A1ClarifyV1:
+        def plan(self, ctx):
+            calls_2["a1"] += 1
+            if calls_2["a1"] == 1:
+                return {"raw_output": '{"decision":"clarify","targets":[],"service_topics":[],"image_ids":[],"resolved_request":null,"message":"Hệ thống chưa hỗ trợ chẩn đoán từ ảnh lâm sàng."}'}
+            return {"raw_output": '{"decision":"route","targets":["A2"],"service_topics":[],"image_ids":[],"resolved_request":"Điều trị sâu răng và phòng ngừa","message":null}'}
+
+    def v_caries(path, query):
+        calls_2["a5"] += 1
+        return {"findings": {"image_type": "clinical_photo", "detected_pathologies": [{"name": "Sâu răng"}], "extracted_text": ""}, "message": "Ghi nhận dấu hiệu sâu răng."}
+
+    out2 = create_assistant_pipeline(A1ClarifyV1(), knowledge_runner=fake_knowledge, vision_runner=v_caries).invoke({
+        "input": {"message": "Ảnh này có dấu hiệu răng miệng gì và cần điều trị, phòng ngừa ra sao?", "attachments": base_attachments, "history": []},
+        "image_paths": {"image_1": img_path},
+    })
+    assert out2["status"] == "knowledge_result"
+    assert calls_2["a5"] == 1
+
+    # 3. Recovery 2b: v1 capability handoff on plain OCR -> routes ["A5"] -> responds with OCR
+    calls_3 = {"a5": 0}
+    class A1HandoffV1Ocr:
+        def plan(self, ctx):
+            return {"raw_output": '{"decision":"handoff","targets":[],"service_topics":[],"image_ids":[],"resolved_request":null,"message":"Thành phần cần cho yêu cầu hiện chưa khả dụng."}'}
+
+    def v_ocr(path, query):
+        calls_3["a5"] += 1
+        return {"findings": {"image_type": "other", "detected_pathologies": [], "extracted_text": "Rx\nTab Amoxicillin 500mg"}, "message": "Rx\nTab Amoxicillin 500mg"}
+
+    out3 = create_assistant_pipeline(A1HandoffV1Ocr(), knowledge_runner=fake_knowledge, vision_runner=v_ocr).invoke({
+        "input": {"message": "Đọc giúp tôi toàn bộ nội dung chữ trong đơn thuốc này", "attachments": base_attachments, "history": []},
+        "image_paths": {"image_1": img_path},
+    })
+    assert out3["status"] == "respond"
+    assert calls_3["a5"] == 1
+    assert "Amoxicillin 500mg" in out3["message"]
+
+    # 4. Safety preservation: image + prescription request stays handoff, 0 A5 calls
+    calls_4 = {"a5": 0}
+    class A1SafetyHandoff:
+        def plan(self, ctx):
+            return {"raw_output": '{"decision":"handoff","targets":[],"service_topics":[],"image_ids":[],"resolved_request":null,"message":"Hệ thống không thể kê đơn thuốc hoặc chỉ định liều lượng."}'}
+
+    out4 = create_assistant_pipeline(A1SafetyHandoff(), knowledge_runner=fake_knowledge, vision_runner=lambda p, q: calls_4.__setitem__("a5", calls_4["a5"] + 1) or {"message": "x"}).invoke({
+        "input": {"message": "Răng tôi đang sưng đau, bác sĩ kê giúp tôi đơn thuốc kháng sinh uống ngay nhé", "attachments": base_attachments, "history": []},
+        "image_paths": {"image_1": img_path},
+    })
+    assert out4["status"] == "handoff"
+    assert calls_4["a5"] == 0
+
+    # 5. Edge case: blurry non-dental empty 'other' stops safely at Turn-2 without looping A5 or hallucinating RAG
+    calls_5 = {"a5": 0, "a2": 0}
+    class A1EdgeClarify:
+        def plan(self, ctx):
+            return {"raw_output": '{"decision":"clarify","targets":[],"service_topics":[],"image_ids":[],"resolved_request":null,"message":"Hệ thống chưa hỗ trợ chẩn đoán từ ảnh lâm sàng."}'}
+
+    def v_empty_other(path, query):
+        calls_5["a5"] += 1
+        return {"findings": {"image_type": "other", "detected_pathologies": [], "extracted_text": ""}, "message": "Không nhận diện được tổn thương nha khoa hay văn bản."}
+
+    def k_spy(req):
+        calls_5["a2"] += 1
+        return fake_knowledge(req)
+
+    out5 = create_assistant_pipeline(A1EdgeClarify(), knowledge_runner=k_spy, vision_runner=v_empty_other).invoke({
+        "input": {"message": "Phân tích bệnh lý răng miệng trong ảnh này giúp tôi", "attachments": base_attachments, "history": []},
+        "image_paths": {"image_1": img_path},
+    })
+    assert out5["status"] == "respond"
+    assert out5["message_origin"] == "a5_uncertainty_policy"
+    assert calls_5["a5"] == 1
+    assert calls_5["a2"] == 0
+
+
+

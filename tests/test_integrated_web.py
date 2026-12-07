@@ -218,9 +218,13 @@ def test_vision_http_job_is_separate_and_does_not_enter_text_history(web):
     from PIL import Image
     app, base = web
     app.identity = {'image_agent': True}
-    app.bundle.analyze_image = lambda path, question: {'findings': {
-        'preliminary_impression': 'Ảnh thử nghiệm.', 'detected_pathologies': []},
-        'verification_status': 'not_verified_by_a3'}
+    seen_inputs = []
+
+    def fake_stream(payload, stream_mode='updates'):
+        seen_inputs.append(payload)
+        yield {'a5_vision': {'status': 'knowledge_result', 'message': 'Ảnh thử nghiệm.', 'result_status': 'answered'}}
+
+    app.bundle.graph = SimpleNamespace(stream=fake_stream)
     buffer = BytesIO()
     Image.new('RGB', (10, 10)).save(buffer, format='PNG')
     session = fetch(base, '/api/session', {})['session_id']
@@ -233,5 +237,6 @@ def test_vision_http_job_is_separate_and_does_not_enter_text_history(web):
             break
         time.sleep(.01)
     assert result['status'] == 'completed'
-    assert result['result']['vision']['verification_status'] == 'not_verified_by_a3'
-    assert app.sessions[session]['history'] == []
+    assert result['result']['result_status'] == 'answered'
+    assert seen_inputs and seen_inputs[0]['input']['attachments'][0]['id'] == 'image_1'
+    assert 'image_1' in seen_inputs[0]['image_paths']

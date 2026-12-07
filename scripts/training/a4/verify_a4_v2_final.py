@@ -3,7 +3,7 @@ import json, re, sys
 import os
 from pathlib import Path
 
-P = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a4_dataset_v2_2400/train_ready/train_a4_v2_thinking.jsonl"
+P = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a4_dataset_v2_2400/train_ready/train_a4_v2_thinking.jsonl")
 CITE = re.compile(r"\[((?:I|P)\d+(?:\s*,\s*(?:I|P)\d+)*)\]")
 GAP = ("chưa đủ", "chưa có", "còn thiếu", "không đủ", "không có căn cứ", "không đề cập", "chưa đề cập", "không nêu", "chưa nêu", "không có thông tin", "chưa có thông tin")
 CONF = ("lưu ý xung đột", "xung đột giữa các nguồn", "mâu thuẫn giữa các nguồn")

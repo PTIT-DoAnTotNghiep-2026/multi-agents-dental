@@ -22,7 +22,7 @@
   ],
   "is_local": false,
   "local_files_only": false,
-  "max_pixels": 401408,
+  "max_pixels": 2560000,
   "min_pixels": 200704,
   "model_max_length": 32768,
   "pad_token": "<|endoftext|>",

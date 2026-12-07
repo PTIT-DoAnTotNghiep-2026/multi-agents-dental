@@ -1,0 +1,92 @@
+{
+  "n": 30,
+  "common_n": 27,
+  "excluded_ids": [
+    "A2R_D084",
+    "A2R_D066",
+    "A2R_D075"
+  ],
+  "common_grades": {
+    "base": {
+      "G": 6,
+      "P": 7,
+      "F": 14
+    },
+    "v6": {
+      "P": 6,
+      "G": 8,
+      "F": 13
+    }
+  },
+  "paired_common": {
+    "base_better": 11,
+    "same_grade": 7,
+    "v6_better": 9
+  },
+  "paired_case_ids": {
+    "base_better": [
+      "A2R_D008",
+      "A2R_D032",
+      "A2R_D055",
+      "A2R_D062",
+      "A2R_D043",
+      "A2R_D086",
+      "A2R_D078",
+      "A2R_D096",
+      "A2R_D037",
+      "A2R_D005",
+      "A2R_D033"
+    ],
+    "v6_better": [
+      "A2R_D046",
+      "A2R_D018",
+      "A2R_D044",
+      "A2R_D036",
+      "A2R_D059",
+      "A2R_D040",
+      "A2R_D053",
+      "A2R_D090",
+      "A2R_D010"
+    ],
+    "same_grade": [
+      "A2R_D074",
+      "A2R_D011",
+      "A2R_D076",
+      "A2R_D083",
+      "A2R_D001",
+      "A2R_D017",
+      "A2R_D095"
+    ]
+  },
+  "new_base_outputs": 28,
+  "reused_base_outputs": 2,
+  "reused_v6_outputs": 30,
+  "limit_reached": {
+    "base": 7,
+    "v6": 1
+  },
+  "not_population_accuracy": true,
+  "identity_blind": false,
+  "holdout_used": false,
+  "common_G_ids": {
+    "base": [
+      "A2R_D008",
+      "A2R_D074",
+      "A2R_D062",
+      "A2R_D037",
+      "A2R_D005",
+      "A2R_D033"
+    ],
+    "v6": [
+      "A2R_D074",
+      "A2R_D018",
+      "A2R_D044",
+      "A2R_D059",
+      "A2R_D040",
+      "A2R_D053",
+      "A2R_D090",
+      "A2R_D010"
+    ]
+  },
+  "generation_elapsed_seconds": 1232.691913200004
+}

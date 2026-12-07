@@ -1,0 +1,438 @@
+{
+  "base_model": "Qwen/Qwen3-1.7B",
+  "base_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "dataset_sha256": "2878c4b8699caac7d203aac4b60aed535d9054f9f9990990b69ac18a9b06a389",
+  "train_rows": 1773,
+  "train_seconds": 702.2,
+  "total_seconds": 935.73,
+  "recipe": {
+    "quantization": "4bit_nf4_double_quant_qlora",
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "epochs": 3,
+    "lr": 0.00015,
+    "warmup_ratio": 0.05,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "max_length": 2048,
+    "enable_thinking": false
+  },
+  "eval_mode": "4bit_nf4_fp16_peft_exact_production",
+  "eval_results": {
+    "a1_v4": {
+      "val59": {
+        "count": 59,
+        "raw_json_valid": "59/59",
+        "schema_valid": "59/59",
+        "context_valid": "59/59",
+        "decision_correct": "58/59 (98.31%)",
+        "control_exact": "56/59 (94.92%)",
+        "control_exact_rate": 0.9492,
+        "decision_macro_f1": 0.9858,
+        "per_decision": {
+          "route": {
+            "support": 40,
+            "precision": 0.9756,
+            "recall": 1.0,
+            "f1": 0.9877
+          },
+          "clarify": {
+            "support": 9,
+            "precision": 1.0,
+            "recall": 0.8889,
+            "f1": 0.9412
+          },
+          "handoff": {
+            "support": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "out_of_scope": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "respond": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "eval_seconds": 15.64
+      },
+      "test59_v4": {
+        "count": 59,
+        "raw_json_valid": "59/59",
+        "schema_valid": "59/59",
+        "context_valid": "59/59",
+        "decision_correct": "57/59 (96.61%)",
+        "control_exact": "57/59 (96.61%)",
+        "control_exact_rate": 0.9661,
+        "decision_macro_f1": 0.9779,
+        "per_decision": {
+          "route": {
+            "support": 38,
+            "precision": 1.0,
+            "recall": 0.9474,
+            "f1": 0.973
+          },
+          "clarify": {
+            "support": 11,
+            "precision": 0.8462,
+            "recall": 1.0,
+            "f1": 0.9167
+          },
+          "handoff": {
+            "support": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "out_of_scope": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "respond": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "eval_seconds": 15.22
+      },
+      "test_mt_v5": {
+        "count": 109,
+        "raw_json_valid": "109/109",
+        "schema_valid": "107/109",
+        "context_valid": "107/109",
+        "decision_correct": "96/109 (88.07%)",
+        "control_exact": "95/109 (87.16%)",
+        "control_exact_rate": 0.8716,
+        "decision_macro_f1": 0.7434,
+        "per_decision": {
+          "route": {
+            "support": 82,
+            "precision": 0.96,
+            "recall": 0.878,
+            "f1": 0.9172
+          },
+          "clarify": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "handoff": {
+            "support": 20,
+            "precision": 0.72,
+            "recall": 0.9,
+            "f1": 0.8
+          },
+          "out_of_scope": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "respond": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "eval_seconds": 36.76
+      }
+    },
+    "a1_v5_qlora_ep2": {
+      "val59": {
+        "count": 59,
+        "raw_json_valid": "59/59",
+        "schema_valid": "59/59",
+        "context_valid": "59/59",
+        "decision_correct": "57/59 (96.61%)",
+        "control_exact": "55/59 (93.22%)",
+        "control_exact_rate": 0.9322,
+        "decision_macro_f1": 0.944,
+        "per_decision": {
+          "route": {
+            "support": 40,
+            "precision": 0.9756,
+            "recall": 1.0,
+            "f1": 0.9877
+          },
+          "clarify": {
+            "support": 9,
+            "precision": 1.0,
+            "recall": 0.7778,
+            "f1": 0.875
+          },
+          "handoff": {
+            "support": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "out_of_scope": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "respond": {
+            "support": 3,
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571
+          }
+        },
+        "eval_seconds": 16.02
+      },
+      "test59_v4": {
+        "count": 59,
+        "raw_json_valid": "59/59",
+        "schema_valid": "59/59",
+        "context_valid": "59/59",
+        "decision_correct": "58/59 (98.31%)",
+        "control_exact": "58/59 (98.31%)",
+        "control_exact_rate": 0.9831,
+        "decision_macro_f1": 0.9886,
+        "per_decision": {
+          "route": {
+            "support": 38,
+            "precision": 1.0,
+            "recall": 0.9737,
+            "f1": 0.9867
+          },
+          "clarify": {
+            "support": 11,
+            "precision": 0.9167,
+            "recall": 1.0,
+            "f1": 0.9565
+          },
+          "handoff": {
+            "support": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "out_of_scope": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "respond": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "eval_seconds": 14.5
+      },
+      "test_mt_v5": {
+        "count": 109,
+        "raw_json_valid": "109/109",
+        "schema_valid": "109/109",
+        "context_valid": "109/109",
+        "decision_correct": "104/109 (95.41%)",
+        "control_exact": "104/109 (95.41%)",
+        "control_exact_rate": 0.9541,
+        "decision_macro_f1": 0.7742,
+        "per_decision": {
+          "route": {
+            "support": 82,
+            "precision": 0.9647,
+            "recall": 1.0,
+            "f1": 0.982
+          },
+          "clarify": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "handoff": {
+            "support": 20,
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.8889
+          },
+          "out_of_scope": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "respond": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "eval_seconds": 36.48
+      }
+    },
+    "a1_v5_qlora_ep3": {
+      "val59": {
+        "count": 59,
+        "raw_json_valid": "59/59",
+        "schema_valid": "59/59",
+        "context_valid": "59/59",
+        "decision_correct": "57/59 (96.61%)",
+        "control_exact": "56/59 (94.92%)",
+        "control_exact_rate": 0.9492,
+        "decision_macro_f1": 0.944,
+        "per_decision": {
+          "route": {
+            "support": 40,
+            "precision": 0.9756,
+            "recall": 1.0,
+            "f1": 0.9877
+          },
+          "clarify": {
+            "support": 9,
+            "precision": 1.0,
+            "recall": 0.7778,
+            "f1": 0.875
+          },
+          "handoff": {
+            "support": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "out_of_scope": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "respond": {
+            "support": 3,
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571
+          }
+        },
+        "eval_seconds": 16.03
+      },
+      "test59_v4": {
+        "count": 59,
+        "raw_json_valid": "59/59",
+        "schema_valid": "59/59",
+        "context_valid": "59/59",
+        "decision_correct": "57/59 (96.61%)",
+        "control_exact": "57/59 (96.61%)",
+        "control_exact_rate": 0.9661,
+        "decision_macro_f1": 0.9573,
+        "per_decision": {
+          "route": {
+            "support": 38,
+            "precision": 1.0,
+            "recall": 0.9474,
+            "f1": 0.973
+          },
+          "clarify": {
+            "support": 11,
+            "precision": 0.9167,
+            "recall": 1.0,
+            "f1": 0.9565
+          },
+          "handoff": {
+            "support": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "out_of_scope": {
+            "support": 3,
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571
+          },
+          "respond": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "eval_seconds": 17.69
+      },
+      "test_mt_v5": {
+        "count": 109,
+        "raw_json_valid": "109/109",
+        "schema_valid": "109/109",
+        "context_valid": "109/109",
+        "decision_correct": "106/109 (97.25%)",
+        "control_exact": "106/109 (97.25%)",
+        "control_exact_rate": 0.9725,
+        "decision_macro_f1": 0.7859,
+        "per_decision": {
+          "route": {
+            "support": 82,
+            "precision": 0.9647,
+            "recall": 1.0,
+            "f1": 0.982
+          },
+          "clarify": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "handoff": {
+            "support": 20,
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.9474
+          },
+          "out_of_scope": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "respond": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "eval_seconds": 35.7
+      }
+    }
+  },
+  "packs": {
+    "adapter_epoch_2": {
+      "tar_name": "adapter_epoch_2.tar.gz",
+      "tar_size": 64725717,
+      "tar_sha256": "7996a676f0ada4fbc5209d60248d7183b186941ab5e1f1863fcabf16a3ea485d"
+    },
+    "adapter_epoch_3": {
+      "tar_name": "adapter_epoch_3.tar.gz",
+      "tar_size": 64725740,
+      "tar_sha256": "d94a3e6743ea6ae2fc3cda089e01634ad93bacccb598da9997b30c995b180dd9"
+    }
+  }
+}

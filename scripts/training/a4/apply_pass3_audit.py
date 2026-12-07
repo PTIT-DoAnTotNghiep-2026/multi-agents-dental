@@ -1,11 +1,12 @@
 """Apply verified Pass 3 audit fixes (50 shards) back onto Track A outputs + Track B merged before final build."""
 from __future__ import annotations
 
-import json, re
 import os
+
+import json, re
 from pathlib import Path
 
-BASE = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a4_dataset_v2_2400"
+BASE = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a4_dataset_v2_2400")
 TA_OUT = BASE / "track_a_real_rag/outputs"
 TB_MERGED = BASE / "track_b_hard/track_b_merged_1080.json"
 AUD_OUT = BASE / "pass3_audit/outputs"

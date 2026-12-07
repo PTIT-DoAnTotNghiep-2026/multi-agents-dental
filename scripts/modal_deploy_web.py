@@ -13,7 +13,7 @@ Stack deployed (latest verified adapters & corpora):
 Deploy command:
   $env:PYTHONIOENCODING = "utf-8"
   $env:MODAL_PROFILE = "extra-account"
-  D:\\Project\\DATN\\.venv-modal\\Scripts\\modal.exe deploy D:\\Project\\DATN\\Multi-Agent-System-Using-Dental-Data-main\\scripts\\modal_deploy_web.py
+  modal deploy scripts/modal_deploy_web.py
 """
 import base64
 import binascii

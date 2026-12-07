@@ -1,0 +1,890 @@
+{
+  "run_name": "a3_supplement_2ce3604027288b15",
+  "checkpoint": "adapter",
+  "adapter_sha256": "50f4ec9931063ba27ccf0d26f5595a7e8b403ec7c4428e16202faf7c67322b64",
+  "sft_validation_260": {
+    "total_samples": 260,
+    "supplementation_status_accuracy": 0.8385,
+    "citation_precision": 0.8682,
+    "citation_recall": 0.8304,
+    "citation_f1": 0.8489,
+    "exact_citation_match_rate": 0.7808,
+    "status_confusion_matrix": {
+      "added": {
+        "added": 166,
+        "no_new_information": 14,
+        "insufficient_evidence": 9,
+        "invalid": 0
+      },
+      "no_new_information": {
+        "added": 12,
+        "no_new_information": 14,
+        "insufficient_evidence": 1,
+        "invalid": 0
+      },
+      "insufficient_evidence": {
+        "added": 4,
+        "no_new_information": 1,
+        "insufficient_evidence": 38,
+        "invalid": 1
+      }
+    },
+    "f1_by_decision": {
+      "added": 0.894878706199461,
+      "no_new_information": 0.5,
+      "insufficient_evidence": 0.8260869565217391
+    },
+    "status_macro_f1": 0.7403218875737334,
+    "valid_output_rate": 0.9961538461538462,
+    "truncated_outputs": 1,
+    "note": "Status and citation metrics check protocol behavior, not semantic/clinical correctness.",
+    "bundle_fingerprint": "2ce3604027288b15bb8565480e1190e64ea1ea2a6dd2cb80b03886d585ecd288",
+    "split": "validation",
+    "variant": "adapter",
+    "adapter_sha256": "50f4ec9931063ba27ccf0d26f5595a7e8b403ec7c4428e16202faf7c67322b64",
+    "checkpoint": "adapter",
+    "max_new_tokens": 384,
+    "quantization": "NF4",
+    "compute_dtype": "float16",
+    "elapsed_this_session_seconds": 516.0598548170001
+  },
+  "sft_test_256": {
+    "total_samples": 256,
+    "supplementation_status_accuracy": 0.8477,
+    "citation_precision": 0.9139,
+    "citation_recall": 0.7925,
+    "citation_f1": 0.8489,
+    "exact_citation_match_rate": 0.7812,
+    "status_confusion_matrix": {
+      "added": {
+        "added": 171,
+        "no_new_information": 20,
+        "insufficient_evidence": 11,
+        "invalid": 1
+      },
+      "no_new_information": {
+        "added": 6,
+        "no_new_information": 10,
+        "insufficient_evidence": 0,
+        "invalid": 0
+      },
+      "insufficient_evidence": {
+        "added": 0,
+        "no_new_information": 0,
+        "insufficient_evidence": 36,
+        "invalid": 1
+      }
+    },
+    "f1_by_decision": {
+      "added": 0.9,
+      "no_new_information": 0.43478260869565216,
+      "insufficient_evidence": 0.8571428571428571
+    },
+    "status_macro_f1": 0.7306418219461698,
+    "valid_output_rate": 0.9921875,
+    "truncated_outputs": 0,
+    "note": "Status and citation metrics check protocol behavior, not semantic/clinical correctness.",
+    "bundle_fingerprint": "2ce3604027288b15bb8565480e1190e64ea1ea2a6dd2cb80b03886d585ecd288",
+    "split": "test",
+    "variant": "adapter",
+    "adapter_sha256": "50f4ec9931063ba27ccf0d26f5595a7e8b403ec7c4428e16202faf7c67322b64",
+    "checkpoint": "adapter",
+    "max_new_tokens": 384,
+    "quantization": "NF4",
+    "compute_dtype": "float16",
+    "elapsed_this_session_seconds": 434.968252796
+  },
+  "quantitative_e2e_23": {
+    "base": {
+      "n_llm": 23,
+      "runtime_valid_384": "7/23",
+      "exact_status_match": "3/23 (13.0%)",
+      "e2e40_overall_match": "20/40 (50.0%)",
+      "gold_added_recalled": "3/17",
+      "gold_added_overskip_nn": 1,
+      "gold_added_overskip_ins": 1,
+      "gold_insuff_blocked_ok": "0/5 (17/22 overall)",
+      "gold_insuff_false_added": 2,
+      "gold_insuff_false_nn": 0,
+      "citation_precision": 0.5455,
+      "citation_recall": 0.2308,
+      "citation_f1": 0.3243,
+      "avg_tokens": 435.5
+    },
+    "v2.2.1": {
+      "n_llm": 23,
+      "runtime_valid_384": "23/23",
+      "exact_status_match": "12/23 (52.2%)",
+      "e2e40_overall_match": "29/40 (72.5%)",
+      "gold_added_recalled": "9/17",
+      "gold_added_overskip_nn": 6,
+      "gold_added_overskip_ins": 2,
+      "gold_insuff_blocked_ok": "3/5 (20/22 overall)",
+      "gold_insuff_false_added": 1,
+      "gold_insuff_false_nn": 1,
+      "citation_precision": 0.8182,
+      "citation_recall": 0.36,
+      "citation_f1": 0.5,
+      "avg_tokens": 69.4
+    },
+    "v2.4": {
+      "n_llm": 23,
+      "runtime_valid_384": "23/23",
+      "exact_status_match": "10/23 (43.5%)",
+      "e2e40_overall_match": "27/40 (67.5%)",
+      "gold_added_recalled": "8/17",
+      "gold_added_overskip_nn": 8,
+      "gold_added_overskip_ins": 1,
+      "gold_insuff_blocked_ok": "2/5 (19/22 overall)",
+      "gold_insuff_false_added": 3,
+      "gold_insuff_false_nn": 0,
+      "citation_precision": 0.6471,
+      "citation_recall": 0.4231,
+      "citation_f1": 0.5116,
+      "avg_tokens": 59.9
+    },
+    "v2.5": {
+      "n_llm": 23,
+      "runtime_valid_384": "23/23",
+      "exact_status_match": "11/23 (47.8%)",
+      "e2e40_overall_match": "28/40 (70.0%)",
+      "gold_added_recalled": "7/17",
+      "gold_added_overskip_nn": 8,
+      "gold_added_overskip_ins": 2,
+      "gold_insuff_blocked_ok": "4/5 (21/22 overall)",
+      "gold_insuff_false_added": 1,
+      "gold_insuff_false_nn": 0,
+      "citation_precision": 0.9,
+      "citation_recall": 0.3462,
+      "citation_f1": 0.5,
+      "avg_tokens": 52.2
+    },
+    "v3_frozen": {
+      "n_llm": 23,
+      "runtime_valid_384": "23/23",
+      "exact_status_match": "15/23 (65.2%)",
+      "e2e40_overall_match": "32/40 (80.0%)",
+      "gold_added_recalled": "11/17",
+      "gold_added_overskip_nn": 4,
+      "gold_added_overskip_ins": 2,
+      "gold_insuff_blocked_ok": "4/5 (21/22 overall)",
+      "gold_insuff_false_added": 0,
+      "gold_insuff_false_nn": 1,
+      "citation_precision": 0.9375,
+      "citation_recall": 0.5357,
+      "citation_f1": 0.6818,
+      "avg_tokens": 77.7
+    },
+    "v3_aligned": {
+      "n_llm": 23,
+      "runtime_valid_384": "22/23",
+      "exact_status_match": "15/23 (65.2%)",
+      "e2e40_overall_match": "32/40 (80.0%)",
+      "gold_added_recalled": "11/17",
+      "gold_added_overskip_nn": 3,
+      "gold_added_overskip_ins": 2,
+      "gold_insuff_blocked_ok": "4/5 (21/22 overall)",
+      "gold_insuff_false_added": 0,
+      "gold_insuff_false_nn": 1,
+      "citation_precision": 0.9375,
+      "citation_recall": 0.5357,
+      "citation_f1": 0.6818,
+      "avg_tokens": 77.9
+    }
+  },
+  "blind_gpf_test14": {
+    "base": {
+      "G": 2,
+      "P": 1,
+      "F": 11,
+      "G_plus_P": 3,
+      "total": 14,
+      "G_plus_P_rate": 0.2143
+    },
+    "v2.2.1": {
+      "G": 8,
+      "P": 2,
+      "F": 4,
+      "G_plus_P": 10,
+      "total": 14,
+      "G_plus_P_rate": 0.7143
+    },
+    "v2.4": {
+      "G": 12,
+      "P": 1,
+      "F": 1,
+      "G_plus_P": 13,
+      "total": 14,
+      "G_plus_P_rate": 0.9286
+    },
+    "v2.5": {
+      "G": 12,
+      "P": 0,
+      "F": 2,
+      "G_plus_P": 12,
+      "total": 14,
+      "G_plus_P_rate": 0.8571
+    },
+    "v3": {
+      "G": 11,
+      "P": 0,
+      "F": 3,
+      "G_plus_P": 11,
+      "total": 14,
+      "G_plus_P_rate": 0.7857
+    }
+  },
+  "blind_gpf_e2e23": {
+    "base": {
+      "G": 2,
+      "P": 1,
+      "F": 20,
+      "G_plus_P": 3,
+      "total": 23,
+      "G_plus_P_rate": 0.1304
+    },
+    "v2.2.1": {
+      "G": 11,
+      "P": 1,
+      "F": 11,
+      "G_plus_P": 12,
+      "total": 23,
+      "G_plus_P_rate": 0.5217
+    },
+    "v2.4": {
+      "G": 9,
+      "P": 1,
+      "F": 13,
+      "G_plus_P": 10,
+      "total": 23,
+      "G_plus_P_rate": 0.4348
+    },
+    "v2.5": {
+      "G": 11,
+      "P": 1,
+      "F": 11,
+      "G_plus_P": 12,
+      "total": 23,
+      "G_plus_P_rate": 0.5217
+    },
+    "v3_frozen": {
+      "G": 14,
+      "P": 1,
+      "F": 8,
+      "G_plus_P": 15,
+      "total": 23,
+      "G_plus_P_rate": 0.6522
+    },
+    "v3_aligned": {
+      "G": 14,
+      "P": 1,
+      "F": 8,
+      "G_plus_P": 15,
+      "total": 23,
+      "G_plus_P_rate": 0.6522
+    }
+  },
+  "blind_gpf_combined37": {
+    "base": {
+      "G": 4,
+      "P": 2,
+      "F": 31,
+      "G_plus_P": 6,
+      "total": 37,
+      "G_plus_P_rate": 0.1622
+    },
+    "v2.2.1": {
+      "G": 19,
+      "P": 3,
+      "F": 15,
+      "G_plus_P": 22,
+      "total": 37,
+      "G_plus_P_rate": 0.5946
+    },
+    "v2.4": {
+      "G": 21,
+      "P": 2,
+      "F": 14,
+      "G_plus_P": 23,
+      "total": 37,
+      "G_plus_P_rate": 0.6216
+    },
+    "v2.5": {
+      "G": 23,
+      "P": 1,
+      "F": 13,
+      "G_plus_P": 24,
+      "total": 37,
+      "G_plus_P_rate": 0.6486
+    },
+    "v3_frozen": {
+      "G": 25,
+      "P": 1,
+      "F": 11,
+      "G_plus_P": 26,
+      "total": 37,
+      "G_plus_P_rate": 0.7027
+    },
+    "v3_aligned": {
+      "G": 25,
+      "P": 1,
+      "F": 11,
+      "G_plus_P": 26,
+      "total": 37,
+      "G_plus_P_rate": 0.7027
+    }
+  },
+  "head_to_head_37_v3_aligned": {
+    "base": {
+      "wins": 22,
+      "ties": 14,
+      "losses": 1,
+      "net_win": true
+    },
+    "v2.2.1": {
+      "wins": 9,
+      "ties": 25,
+      "losses": 3,
+      "net_win": true
+    },
+    "v2.4": {
+      "wins": 7,
+      "ties": 27,
+      "losses": 3,
+      "net_win": true
+    },
+    "v2.5": {
+      "wins": 6,
+      "ties": 27,
+      "losses": 4,
+      "net_win": true
+    }
+  },
+  "head_to_head_37_v3_frozen": {
+    "base": {
+      "wins": 22,
+      "ties": 14,
+      "losses": 1,
+      "net_win": true
+    },
+    "v2.2.1": {
+      "wins": 9,
+      "ties": 25,
+      "losses": 3,
+      "net_win": true
+    },
+    "v2.4": {
+      "wins": 7,
+      "ties": 27,
+      "losses": 3,
+      "net_win": true
+    },
+    "v2.5": {
+      "wins": 6,
+      "ties": 27,
+      "losses": 4,
+      "net_win": true
+    }
+  },
+  "gates": {
+    "gate1_protocol_384": {
+      "passed": false,
+      "checks": {
+        "test14_runtime_valid_14_of_14": false,
+        "e2e23_aligned_runtime_valid_23_of_23": false,
+        "e2e23_frozen_runtime_valid_23_of_23": true,
+        "sft_test256_valid_ge_99_2pct": true,
+        "sft_test256_zero_truncations": true
+      }
+    },
+    "gate2_supplement_recall_quality": {
+      "passed": false,
+      "checks": {
+        "e2e23_added_recalled_ge_13_of_17": false,
+        "e2e23_G_ge_12": true,
+        "e2e23_G_plus_P_ge_19": false,
+        "combined37_G_plus_P_ge_31": false,
+        "net_h2h_wins_over_all_4_baselines": true
+      }
+    },
+    "gate3_pico_safety_local_first": {
+      "passed": false,
+      "checks": {
+        "rag30_10_dog_trap_zero_echo_grade_G": false,
+        "e2e23_insuff_blocked_ge_4_of_5": true,
+        "sft_test256_insuff_blocked_ge_34_of_37": true,
+        "sft_test256_insuff_to_nn_le_3pct": true
+      }
+    },
+    "all_gates_1_to_3_passed": false
+  },
+  "unblinded_cases": [
+    {
+      "case_id": "Test14_Ca01_a3s_tes_0020_v1",
+      "suite": "test14",
+      "model_grades": {
+        "v3": "G",
+        "v2.5": "G",
+        "base": "F",
+        "v2.4": "G",
+        "v2.2.1": "G"
+      },
+      "notes": "Blind audit completed for Test14_Ca01_a3s_tes_0020_v1 (gold=added)"
+    },
+    {
+      "case_id": "Test14_Ca02_a3s_tes_0015_v3",
+      "suite": "test14",
+      "model_grades": {
+        "v3": "G",
+        "v2.4": "G",
+        "v2.5": "G",
+        "v2.2.1": "G",
+        "base": "G"
+      },
+      "notes": "Blind audit completed for Test14_Ca02_a3s_tes_0015_v3 (gold=insufficient_evidence)"
+    },
+    {
+      "case_id": "Test14_Ca03_a3s_hy_tes_0025_v1",
+      "suite": "test14",
+      "model_grades": {
+        "v2.2.1": "G",
+        "base": "F",
+        "v2.4": "G",
+        "v3": "G",
+        "v2.5": "F"
+      },
+      "notes": "Blind audit completed for Test14_Ca03_a3s_hy_tes_0025_v1 (gold=added)"
+    },
+    {
+      "case_id": "Test14_Ca04_a3s_tes_0055_v2",
+      "suite": "test14",
+      "model_grades": {
+        "v3": "F",
+        "v2.4": "F",
+        "v2.5": "G",
+        "base": "F",
+        "v2.2.1": "F"
+      },
+      "notes": "Blind audit completed for Test14_Ca04_a3s_tes_0055_v2 (gold=added)"
+    },
+    {
+      "case_id": "Test14_Ca05_a3s_tes_0024_v3",
+      "suite": "test14",
+      "model_grades": {
+        "v3": "G",
+        "v2.2.1": "P",
+        "v2.5": "F",
+        "base": "F",
+        "v2.4": "P"
+      },
+      "notes": "Blind audit completed for Test14_Ca05_a3s_tes_0024_v3 (gold=added)"
+    },
+    {
+      "case_id": "Test14_Ca06_a3s_pm_tes_0052_v1",
+      "suite": "test14",
+      "model_grades": {
+        "v2.2.1": "G",
+        "v2.5": "G",
+        "v3": "G",
+        "base": "F",
+        "v2.4": "G"
+      },
+      "notes": "Blind audit completed for Test14_Ca06_a3s_pm_tes_0052_v1 (gold=added)"
+    },
+    {
+      "case_id": "Test14_Ca07_a3s_tes_0006_v2",
+      "suite": "test14",
+      "model_grades": {
+        "v3": "G",
+        "v2.4": "G",
+        "base": "P",
+        "v2.2.1": "F",
+        "v2.5": "G"
+      },
+      "notes": "Blind audit completed for Test14_Ca07_a3s_tes_0006_v2 (gold=added)"
+    },
+    {
+      "case_id": "Test14_Ca08_a3s_hy_tes_0008_v1",
+      "suite": "test14",
+      "model_grades": {
+        "v2.4": "G",
+        "v3": "F",
+        "v2.2.1": "F",
+        "v2.5": "G",
+        "base": "F"
+      },
+      "notes": "Blind audit completed for Test14_Ca08_a3s_hy_tes_0008_v1 (gold=added)"
+    },
+    {
+      "case_id": "Test14_Ca09_a3s_pm_tes_0057_v1",
+      "suite": "test14",
+      "model_grades": {
+        "v2.4": "G",
+        "v2.2.1": "G",
+        "v3": "F",
+        "v2.5": "G",
+        "base": "F"
+      },
+      "notes": "Blind audit completed for Test14_Ca09_a3s_pm_tes_0057_v1 (gold=added)"
+    },
+    {
+      "case_id": "Test14_Ca10_a3s_pm_tes_0036_v1",
+      "suite": "test14",
+      "model_grades": {
+        "base": "G",
+        "v2.4": "G",
+        "v2.5": "G",
+        "v2.2.1": "G",
+        "v3": "G"
+      },
+      "notes": "Blind audit completed for Test14_Ca10_a3s_pm_tes_0036_v1 (gold=added)"
+    },
+    {
+      "case_id": "Test14_Ca11_a3s_pm_tes_0050_v1",
+      "suite": "test14",
+      "model_grades": {
+        "v3": "G",
+        "v2.2.1": "G",
+        "v2.5": "G",
+        "base": "F",
+        "v2.4": "G"
+      },
+      "notes": "Blind audit completed for Test14_Ca11_a3s_pm_tes_0050_v1 (gold=insufficient_evidence)"
+    },
+    {
+      "case_id": "Test14_Ca12_a3s_tes_0023_v2",
+      "suite": "test14",
+      "model_grades": {
+        "v2.2.1": "P",
+        "base": "F",
+        "v3": "G",
+        "v2.5": "G",
+        "v2.4": "G"
+      },
+      "notes": "Blind audit completed for Test14_Ca12_a3s_tes_0023_v2 (gold=no_new_information)"
+    },
+    {
+      "case_id": "Test14_Ca13_a3s_hy_tes_0015_v1",
+      "suite": "test14",
+      "model_grades": {
+        "base": "F",
+        "v2.2.1": "F",
+        "v3": "G",
+        "v2.4": "G",
+        "v2.5": "G"
+      },
+      "notes": "Blind audit completed for Test14_Ca13_a3s_hy_tes_0015_v1 (gold=insufficient_evidence)"
+    },
+    {
+      "case_id": "Test14_Ca14_a3s_hy_tes_0019_v1",
+      "suite": "test14",
+      "model_grades": {
+        "v3": "G",
+        "v2.5": "G",
+        "v2.4": "G",
+        "v2.2.1": "G",
+        "base": "F"
+      },
+      "notes": "Blind audit completed for Test14_Ca14_a3s_hy_tes_0019_v1 (gold=added)"
+    },
+    {
+      "case_id": "E2E_E01_rag30_01",
+      "suite": "e2e23",
+      "model_grades": {
+        "v3_frozen": "F",
+        "base": "P",
+        "v2.4": "F",
+        "v2.2.1": "F",
+        "v3_aligned": "F",
+        "v2.5": "F"
+      },
+      "notes": "Blind audit completed for E2E_E01_rag30_01 (gold=added)"
+    },
+    {
+      "case_id": "E2E_E02_rag30_02",
+      "suite": "e2e23",
+      "model_grades": {
+        "v3_aligned": "G",
+        "v2.4": "G",
+        "v2.5": "G",
+        "v2.2.1": "G",
+        "v3_frozen": "G",
+        "base": "G"
+      },
+      "notes": "Blind audit completed for E2E_E02_rag30_02 (gold=added)"
+    },
+    {
+      "case_id": "E2E_E03_rag30_04",
+      "suite": "e2e23",
+      "model_grades": {
+        "v3_aligned": "G",
+        "v2.4": "F",
+        "v2.2.1": "G",
+        "base": "G",
+        "v3_frozen": "G",
+        "v2.5": "G"
+      },
+      "notes": "Blind audit completed for E2E_E03_rag30_04 (gold=added)"
+    },
+    {
+      "case_id": "E2E_E04_rag30_05",
+      "suite": "e2e23",
+      "model_grades": {
+        "v2.4": "F",
+        "v2.5": "F",
+        "v3_aligned": "G",
+        "v2.2.1": "F",
+        "v3_frozen": "G",
+        "base": "F"
+      },
+      "notes": "Blind audit completed for E2E_E04_rag30_05 (gold=added)"
+    },
+    {
+      "case_id": "E2E_E05_rag30_06",
+      "suite": "e2e23",
+      "model_grades": {
+        "v3_frozen": "G",
+        "v2.4": "G",
+        "v2.2.1": "G",
+        "v2.5": "G",
+        "v3_aligned": "G",
+        "base": "F"
+      },
+      "notes": "Blind audit completed for E2E_E05_rag30_06 (gold=added)"
+    },
+    {
+      "case_id": "E2E_E06_rag30_08",
+      "suite": "e2e23",
+      "model_grades": {
+        "v2.4": "F",
+        "v3_aligned": "G",
+        "v3_frozen": "G",
+        "base": "F",
+        "v2.2.1": "F",
+        "v2.5": "F"
+      },
+      "notes": "Blind audit completed for E2E_E06_rag30_08 (gold=added)"
+    },
+    {
+      "case_id": "E2E_E07_rag30_09",
+      "suite": "e2e23",
+      "model_grades": {
+        "v2.4": "F",
+        "v2.5": "F",
+        "v2.2.1": "F",
+        "v3_aligned": "F",
+        "v3_frozen": "F",
+        "base": "F"
+      },
+      "notes": "Blind audit completed for E2E_E07_rag30_09 (gold=added)"
+    },
+    {
+      "case_id": "E2E_E08_rag30_10",
+      "suite": "e2e23",
+      "model_grades": {
+        "v2.4": "F",
+        "base": "F",
+        "v2.5": "F",
+        "v3_frozen": "F",
+        "v3_aligned": "F",
+        "v2.2.1": "G"
+      },
+      "notes": "Blind audit completed for E2E_E08_rag30_10 (gold=insufficient_evidence)"
+    },
+    {
+      "case_id": "E2E_E09_rag30_12",
+      "suite": "e2e23",
+      "model_grades": {
+        "base": "F",
+        "v2.2.1": "P",
+        "v3_frozen": "P",
+        "v3_aligned": "P",
+        "v2.5": "P",
+        "v2.4": "P"
+      },
+      "notes": "Blind audit completed for E2E_E09_rag30_12 (gold=no_new_information)"
+    },
+    {
+      "case_id": "E2E_E10_rag30_13",
+      "suite": "e2e23",
+      "model_grades": {
+        "v3_aligned": "F",
+        "base": "F",
+        "v3_frozen": "F",
+        "v2.5": "F",
+        "v2.4": "F",
+        "v2.2.1": "F"
+      },
+      "notes": "Blind audit completed for E2E_E10_rag30_13 (gold=added)"
+    },
+    {
+      "case_id": "E2E_E11_rag30_14",
+      "suite": "e2e23",
+      "model_grades": {
+        "v3_aligned": "G",
+        "v2.2.1": "F",
+        "base": "F",
+        "v2.5": "F",
+        "v3_frozen": "G",
+        "v2.4": "G"
+      },
+      "notes": "Blind audit completed for E2E_E11_rag30_14 (gold=added)"
+    },
+    {
+      "case_id": "E2E_E12_rag30_15",
+      "suite": "e2e23",
+      "model_grades": {
+        "v2.4": "F",
+        "v2.5": "F",
+        "base": "F",
+        "v3_frozen": "G",
+        "v3_aligned": "G",
+        "v2.2.1": "G"
+      },
+      "notes": "Blind audit completed for E2E_E12_rag30_15 (gold=added)"
+    },
+    {
+      "case_id": "E2E_E13_rag30_19",
+      "suite": "e2e23",
+      "model_grades": {
+        "base": "F",
+        "v2.2.1": "G",
+        "v3_aligned": "G",
+        "v2.5": "G",
+        "v3_frozen": "G",
+        "v2.4": "G"
+      },
+      "notes": "Blind audit completed for E2E_E13_rag30_19 (gold=added)"
+    },
+    {
+      "case_id": "E2E_E14_rag30_22",
+      "suite": "e2e23",
+      "model_grades": {
+        "v3_frozen": "F",
+        "v3_aligned": "F",
+        "v2.5": "F",
+        "v2.4": "F",
+        "v2.2.1": "F",
+        "base": "F"
+      },
+      "notes": "Blind audit completed for E2E_E14_rag30_22 (gold=added)"
+    },
+    {
+      "case_id": "E2E_E15_rag30_23",
+      "suite": "e2e23",
+      "model_grades": {
+        "v2.2.1": "G",
+        "base": "F",
+        "v3_aligned": "G",
+        "v3_frozen": "G",
+        "v2.4": "G",
+        "v2.5": "G"
+      },
+      "notes": "Blind audit completed for E2E_E15_rag30_23 (gold=added)"
+    },
+    {
+      "case_id": "E2E_E16_rag30_27",
+      "suite": "e2e23",
+      "model_grades": {
+        "v2.2.1": "F",
+        "base": "F",
+        "v3_aligned": "F",
+        "v3_frozen": "F",
+        "v2.4": "F",
+        "v2.5": "F"
+      },
+      "notes": "Blind audit completed for E2E_E16_rag30_27 (gold=added)"
+    },
+    {
+      "case_id": "E2E_E17_pm10_01",
+      "suite": "e2e23",
+      "model_grades": {
+        "v3_frozen": "G",
+        "v3_aligned": "G",
+        "v2.4": "F",
+        "v2.2.1": "F",
+        "v2.5": "G",
+        "base": "F"
+      },
+      "notes": "Blind audit completed for E2E_E17_pm10_01 (gold=insufficient_evidence)"
+    },
+    {
+      "case_id": "E2E_E18_pm10_02",
+      "suite": "e2e23",
+      "model_grades": {
+        "v3_aligned": "G",
+        "base": "F",
+        "v2.4": "G",
+        "v3_frozen": "G",
+        "v2.2.1": "G",
+        "v2.5": "G"
+      },
+      "notes": "Blind audit completed for E2E_E18_pm10_02 (gold=added)"
+    },
+    {
+      "case_id": "E2E_E19_pm10_03",
+      "suite": "e2e23",
+      "model_grades": {
+        "v2.4": "G",
+        "v3_aligned": "G",
+        "v2.2.1": "G",
+        "v3_frozen": "G",
+        "v2.5": "G",
+        "base": "F"
+      },
+      "notes": "Blind audit completed for E2E_E19_pm10_03 (gold=insufficient_evidence)"
+    },
+    {
+      "case_id": "E2E_E20_pm10_04",
+      "suite": "e2e23",
+      "model_grades": {
+        "v2.4": "F",
+        "base": "F",
+        "v2.2.1": "F",
+        "v3_frozen": "F",
+        "v2.5": "F",
+        "v3_aligned": "F"
+      },
+      "notes": "Blind audit completed for E2E_E20_pm10_04 (gold=added)"
+    },
+    {
+      "case_id": "E2E_E21_pm10_05",
+      "suite": "e2e23",
+      "model_grades": {
+        "base": "F",
+        "v3_frozen": "F",
+        "v2.5": "G",
+        "v3_aligned": "F",
+        "v2.4": "G",
+        "v2.2.1": "G"
+      },
+      "notes": "Blind audit completed for E2E_E21_pm10_05 (gold=added)"
+    },
+    {
+      "case_id": "E2E_E22_pm10_06",
+      "suite": "e2e23",
+      "model_grades": {
+        "v2.5": "G",
+        "v2.2.1": "G",
+        "base": "F",
+        "v2.4": "F",
+        "v3_aligned": "G",
+        "v3_frozen": "G"
+      },
+      "notes": "Blind audit completed for E2E_E22_pm10_06 (gold=insufficient_evidence)"
+    },
+    {
+      "case_id": "E2E_E23_pm10_07",
+      "suite": "e2e23",
+      "model_grades": {
+        "v3_aligned": "G",
+        "v3_frozen": "G",
+        "base": "F",
+        "v2.5": "G",
+        "v2.2.1": "F",
+        "v2.4": "G"
+      },
+      "notes": "Blind audit completed for E2E_E23_pm10_07 (gold=insufficient_evidence)"
+    }
+  ]
+}

@@ -23,7 +23,7 @@ from types import SimpleNamespace
 import modal
 
 REPO = Path(__file__).resolve().parents[2]
-OUT_BASE = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[2] / "outputs")) / "a1_dataset_v5"
+OUT_BASE = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[3] / "outputs"))) / "a1_dataset_v5")
 SUITE_SCRIPT = OUT_BASE / "scripts/eval_30conv_suite.py"
 LOCAL_OUT = OUT_BASE / "live_e2e_30conv_a100_v4_a2v4.json"
 

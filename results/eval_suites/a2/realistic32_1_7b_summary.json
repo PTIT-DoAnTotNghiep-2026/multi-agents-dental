@@ -1,0 +1,228 @@
+{
+  "cases": 32,
+  "scored_cases": 31,
+  "total": {
+    "base": {
+      "grade": {
+        "P": 8,
+        "G": 9,
+        "F": 14
+      },
+      "group": {
+        "relation": {
+          "F": 8,
+          "P": 1,
+          "G": 2
+        },
+        "partial": {
+          "F": 4,
+          "P": 4
+        },
+        "direct": {
+          "P": 2,
+          "G": 3,
+          "F": 2
+        },
+        "insufficient": {
+          "G": 4,
+          "P": 1
+        }
+      },
+      "evidence": {
+        "sufficient": {
+          "P": 3,
+          "F": 7,
+          "G": 5
+        },
+        "partial": {
+          "F": 6,
+          "P": 4
+        },
+        "insufficient": {
+          "G": 4,
+          "F": 1,
+          "P": 1
+        }
+      },
+      "g_answers": 5,
+      "g_abstentions": 4,
+      "misses": 6,
+      "unsupported": 8,
+      "parser_valid": 15,
+      "limit_reached": 5,
+      "token_median": 272.0
+    },
+    "v6_060": {
+      "grade": {
+        "G": 18,
+        "F": 9,
+        "P": 4
+      },
+      "group": {
+        "relation": {
+          "G": 6,
+          "F": 4,
+          "P": 1
+        },
+        "partial": {
+          "F": 4,
+          "G": 2,
+          "P": 2
+        },
+        "direct": {
+          "G": 5,
+          "P": 1,
+          "F": 1
+        },
+        "insufficient": {
+          "G": 5
+        }
+      },
+      "evidence": {
+        "sufficient": {
+          "G": 10,
+          "P": 2,
+          "F": 3
+        },
+        "partial": {
+          "F": 6,
+          "G": 2,
+          "P": 2
+        },
+        "insufficient": {
+          "G": 6
+        }
+      },
+      "g_answers": 12,
+      "g_abstentions": 6,
+      "misses": 7,
+      "unsupported": 2,
+      "parser_valid": 32,
+      "limit_reached": 0,
+      "token_median": 38.0
+    },
+    "v6_100": {
+      "grade": {
+        "G": 15,
+        "F": 11,
+        "P": 5
+      },
+      "group": {
+        "relation": {
+          "P": 3,
+          "F": 4,
+          "G": 4
+        },
+        "partial": {
+          "F": 5,
+          "G": 2,
+          "P": 1
+        },
+        "direct": {
+          "G": 4,
+          "P": 1,
+          "F": 2
+        },
+        "insufficient": {
+          "G": 5
+        }
+      },
+      "evidence": {
+        "sufficient": {
+          "G": 7,
+          "P": 4,
+          "F": 4
+        },
+        "partial": {
+          "F": 7,
+          "G": 2,
+          "P": 1
+        },
+        "insufficient": {
+          "G": 6
+        }
+      },
+      "g_answers": 9,
+      "g_abstentions": 6,
+      "misses": 10,
+      "unsupported": 1,
+      "parser_valid": 32,
+      "limit_reached": 0,
+      "token_median": 37.5
+    },
+    "v9_ep2": {
+      "grade": {
+        "G": 16,
+        "F": 15
+      },
+      "group": {
+        "relation": {
+          "G": 5,
+          "F": 6
+        },
+        "partial": {
+          "F": 7,
+          "G": 1
+        },
+        "direct": {
+          "G": 5,
+          "F": 2
+        },
+        "insufficient": {
+          "G": 5
+        }
+      },
+      "evidence": {
+        "sufficient": {
+          "G": 9,
+          "F": 6
+        },
+        "partial": {
+          "F": 9,
+          "G": 1
+        },
+        "insufficient": {
+          "G": 6
+        }
+      },
+      "g_answers": 10,
+      "g_abstentions": 6,
+      "misses": 13,
+      "unsupported": 0,
+      "parser_valid": 32,
+      "limit_reached": 1,
+      "token_median": 32.0
+    }
+  },
+  "pairs": {
+    "base vs v6_060": {
+      "v6_060": 12,
+      "equal": 16,
+      "base": 3
+    },
+    "base vs v6_100": {
+      "v6_100": 12,
+      "equal": 14,
+      "base": 5
+    },
+    "base vs v9_ep2": {
+      "equal": 18,
+      "v9_ep2": 8,
+      "base": 5
+    },
+    "v6_060 vs v6_100": {
+      "equal": 25,
+      "v6_060": 4,
+      "v6_100": 2
+    },
+    "v6_060 vs v9_ep2": {
+      "v6_060": 6,
+      "equal": 25
+    },
+    "v6_100 vs v9_ep2": {
+      "v6_100": 5,
+      "equal": 24,
+      "v9_ep2": 2
+    }
+  }
+}

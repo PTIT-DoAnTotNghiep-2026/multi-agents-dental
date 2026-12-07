@@ -1,0 +1,78 @@
+{
+  "base_model": "Qwen/Qwen2-VL-2B-Instruct",
+  "adapter_sha256": "8ef4bf6a1226b7f327cb5e52b1bde7910d54756fe44b32f66b92937830d0799a",
+  "split": "test",
+  "max_new_tokens": 512,
+  "all_test": {
+    "total": 320,
+    "schema_valid": 320,
+    "image_type_correct": 320,
+    "clinical_photos": 120,
+    "pathology_name_exact": 88,
+    "pathology_by_class": {
+      "Tooth_Discoloration": {
+        "total": 18,
+        "exact": 13
+      },
+      "Gingivitis": {
+        "total": 22,
+        "exact": 14
+      },
+      "Calculus": {
+        "total": 20,
+        "exact": 12
+      },
+      "Caries": {
+        "total": 20,
+        "exact": 10
+      },
+      "Hypodontia": {
+        "total": 20,
+        "exact": 19
+      },
+      "Mouth_Ulcers": {
+        "total": 20,
+        "exact": 20
+      }
+    },
+    "ocr_rows": 200,
+    "ocr_exact": 200,
+    "ocr_cer": 0.0
+  },
+  "no_exact_image_overlap_and_deduplicated": {
+    "total": 289,
+    "schema_valid": 289,
+    "image_type_correct": 289,
+    "clinical_photos": 89,
+    "pathology_name_exact": 69,
+    "pathology_by_class": {
+      "Tooth_Discoloration": {
+        "total": 17,
+        "exact": 12
+      },
+      "Gingivitis": {
+        "total": 12,
+        "exact": 7
+      },
+      "Caries": {
+        "total": 11,
+        "exact": 7
+      },
+      "Hypodontia": {
+        "total": 20,
+        "exact": 19
+      },
+      "Mouth_Ulcers": {
+        "total": 18,
+        "exact": 18
+      },
+      "Calculus": {
+        "total": 11,
+        "exact": 6
+      }
+    },
+    "ocr_rows": 200,
+    "ocr_exact": 200,
+    "ocr_cer": 0.0
+  }
+}

@@ -1,11 +1,12 @@
 """Prepare Pass 3 audit shards (20 shards of 34-35 rebuilt PubMed rows) after Pass 2 finishes."""
 from __future__ import annotations
 
-import json
 import os
+
+import json
 from pathlib import Path
 
-OUT_DIR = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a3_dataset_v5_vi_2500"
+OUT_DIR = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a3_dataset_v5_vi_2500")
 P2_SHARDS = OUT_DIR / "pass2_rebuild/shards"
 P2_OUT = OUT_DIR / "pass2_rebuild/outputs"
 P3_SHARDS = OUT_DIR / "pass3_audit/shards"

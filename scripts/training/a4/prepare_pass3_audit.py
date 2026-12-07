@@ -1,11 +1,12 @@
 """Prepare 50 audit shards (40 rows each = 2,000 train rows) for 50-worker Pass 3 semantic audit."""
 from __future__ import annotations
 
-import json
 import os
+
+import json
 from pathlib import Path
 
-BASE = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a4_dataset_v2_2400"
+BASE = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a4_dataset_v2_2400")
 TA_OUT = BASE / "track_a_real_rag/outputs"
 TB_MERGED = BASE / "track_b_hard/track_b_merged_1080.json"
 AUD_SHARDS = BASE / "pass3_audit/shards"

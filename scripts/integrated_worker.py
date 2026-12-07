@@ -30,8 +30,14 @@ def verify_external(spec):
     config = read(adapter / 'adapter_config.json')
     if config['base_model_name_or_path'] != spec['base_model']:
         raise ValueError('Adapter khác model nền')
+    manifest_path = adapter / 'download_manifest.json'
     imp_path = ROOT / 'outputs/teammate_adapter_import_20261111/verification.json'
-    if imp_path.exists():
+    if manifest_path.is_file():
+        ad_manifest = read(manifest_path)
+        for name, sha in ad_manifest.get('sha256', {}).items():
+            if file_hash(adapter / name) != sha:
+                raise ValueError('Sai checksum adapter: ' + name)
+    elif imp_path.exists():
         imported = read(imp_path)
         expected = next((row for row in imported if Path(row['directory']).resolve() == adapter.resolve()), None)
         if expected:

@@ -23,7 +23,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 REPO = Path(__file__).resolve().parents[3]
-OUT = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a1_dataset_v5"
+OUT = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a1_dataset_v5")
 sys.path.insert(0, str(REPO))
 
 from src.data.a1_dataset import (

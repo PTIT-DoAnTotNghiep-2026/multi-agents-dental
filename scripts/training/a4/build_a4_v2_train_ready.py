@@ -1,6 +1,8 @@
 """Build final A4 v2 Hybrid train_ready JSONL (2,000 train) + frozen val (200) & test (200) suites with Qwen3-4B token check."""
 from __future__ import annotations
 
+import os
+
 import gzip
 import hashlib
 import json
@@ -8,14 +10,13 @@ import random
 import re
 import sys
 from collections import Counter
-import os
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
 from src.agents.supplement_synthesis import A4_V2_SYSTEM_PROMPT, make_a4_v2_messages
 
-BASE = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a4_dataset_v2_2400"
+BASE = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a4_dataset_v2_2400")
 TA_OUT = BASE / "track_a_real_rag/outputs"
 TA_VAL = BASE / "track_a_real_rag/track_a_val_110.json"
 TA_TEST = BASE / "track_a_real_rag/track_a_test_110.json"

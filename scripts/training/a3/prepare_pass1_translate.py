@@ -1,22 +1,23 @@
 """Prepare 188 unique EN abstracts (167 train + 21 val) into 20 shards for Swarm Pass 1 translation."""
 from __future__ import annotations
 
+import os
+
 import hashlib
 import json
 import re
-import os
 from pathlib import Path
 
-OUT_DIR = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a3_dataset_v5_vi_2500"
+OUT_DIR = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a3_dataset_v5_vi_2500")
 SHARD_DIR = OUT_DIR / "pass1_translate/shards"
 OUT_TRANS_DIR = OUT_DIR / "pass1_translate/outputs"
 SHARD_DIR.mkdir(parents=True, exist_ok=True)
 OUT_TRANS_DIR.mkdir(parents=True, exist_ok=True)
 
-TRAIN_V4 = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a3_dataset_v4_2500/train_ready/train_a3_thinking.jsonl"
-VAL_V4 = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a3_dataset_v4_2500/eval_suites/validation_inputs.json"
-TEST_V4 = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a3_dataset_v4_2500/eval_suites/test_inputs.json"
-TEST_20_GEM = Path(os.environ.get("A3_TEST_20_GEM", Path(__file__).resolve().parents[3] / "data/cache/online_20_translations.json"))
+TRAIN_V4 = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a3_dataset_v4_2500/train_ready/train_a3_thinking.jsonl")
+VAL_V4 = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a3_dataset_v4_2500/eval_suites/validation_inputs.json")
+TEST_V4 = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a3_dataset_v4_2500/eval_suites/test_inputs.json")
+TEST_20_GEM = Path(os.getenv("A3_PASS1_SEED_TRANSLATIONS", str(OUT_DIR / "pass1_translate/online_20_translations.json")))
 
 
 def is_en_doc(chunk: str) -> bool:

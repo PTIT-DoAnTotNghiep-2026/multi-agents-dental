@@ -1,0 +1,363 @@
+{
+  "a3_v4": {
+    "overall": {
+      "cases": 239,
+      "passes": 150,
+      "required_points": 749,
+      "covered": 648,
+      "partial": 67,
+      "missing": 34,
+      "gap_handled": 233,
+      "unsupported_cases": 79,
+      "citation_error_cases": 16,
+      "terminology_ok_cases": 197
+    },
+    "answerable": {
+      "cases": 204,
+      "passes": 126,
+      "required_points": 749,
+      "covered": 648,
+      "partial": 67,
+      "missing": 34,
+      "gap_handled": 198,
+      "unsupported_cases": 68,
+      "citation_error_cases": 15,
+      "terminology_ok_cases": 169
+    },
+    "insufficient": {
+      "cases": 35,
+      "passes": 24,
+      "required_points": 0,
+      "covered": 0,
+      "partial": 0,
+      "missing": 0,
+      "gap_handled": 35,
+      "unsupported_cases": 11,
+      "citation_error_cases": 1,
+      "terminology_ok_cases": 28
+    },
+    "answerable_by_lang": {
+      "vi_only": {
+        "cases": 144,
+        "passes": 117,
+        "required_points": 459,
+        "covered": 449,
+        "partial": 5,
+        "missing": 5,
+        "gap_handled": 144,
+        "unsupported_cases": 19,
+        "citation_error_cases": 4,
+        "terminology_ok_cases": 139
+      },
+      "vi_plus_en": {
+        "cases": 20,
+        "passes": 7,
+        "required_points": 105,
+        "covered": 86,
+        "partial": 15,
+        "missing": 4,
+        "gap_handled": 20,
+        "unsupported_cases": 13,
+        "citation_error_cases": 1,
+        "terminology_ok_cases": 11
+      },
+      "en_pubmed_only": {
+        "cases": 40,
+        "passes": 2,
+        "required_points": 185,
+        "covered": 113,
+        "partial": 47,
+        "missing": 25,
+        "gap_handled": 34,
+        "unsupported_cases": 36,
+        "citation_error_cases": 10,
+        "terminology_ok_cases": 19
+      }
+    }
+  },
+  "a3_v5_vi": {
+    "overall": {
+      "cases": 239,
+      "passes": 156,
+      "required_points": 749,
+      "covered": 664,
+      "partial": 52,
+      "missing": 33,
+      "gap_handled": 233,
+      "unsupported_cases": 48,
+      "citation_error_cases": 16,
+      "terminology_ok_cases": 219
+    },
+    "answerable": {
+      "cases": 204,
+      "passes": 131,
+      "required_points": 749,
+      "covered": 664,
+      "partial": 52,
+      "missing": 33,
+      "gap_handled": 198,
+      "unsupported_cases": 40,
+      "citation_error_cases": 13,
+      "terminology_ok_cases": 185
+    },
+    "insufficient": {
+      "cases": 35,
+      "passes": 25,
+      "required_points": 0,
+      "covered": 0,
+      "partial": 0,
+      "missing": 0,
+      "gap_handled": 35,
+      "unsupported_cases": 8,
+      "citation_error_cases": 3,
+      "terminology_ok_cases": 34
+    },
+    "answerable_by_lang": {
+      "vi_only": {
+        "cases": 144,
+        "passes": 112,
+        "required_points": 459,
+        "covered": 435,
+        "partial": 13,
+        "missing": 11,
+        "gap_handled": 142,
+        "unsupported_cases": 15,
+        "citation_error_cases": 4,
+        "terminology_ok_cases": 142
+      },
+      "vi_plus_en": {
+        "cases": 20,
+        "passes": 9,
+        "required_points": 105,
+        "covered": 92,
+        "partial": 7,
+        "missing": 6,
+        "gap_handled": 20,
+        "unsupported_cases": 5,
+        "citation_error_cases": 0,
+        "terminology_ok_cases": 15
+      },
+      "en_pubmed_only": {
+        "cases": 40,
+        "passes": 10,
+        "required_points": 185,
+        "covered": 137,
+        "partial": 32,
+        "missing": 16,
+        "gap_handled": 36,
+        "unsupported_cases": 20,
+        "citation_error_cases": 9,
+        "terminology_ok_cases": 28
+      }
+    }
+  },
+  "deterministic_v5": {
+    "truncated": 2,
+    "missing_think": 2,
+    "has_ix_leak": 0,
+    "bad_p_cites": 0
+  },
+  "sample_issues_v5": {
+    "en_pubmed_unsupported": [
+      {
+        "id": "a3s_pm_tes_0003_v1",
+        "issues": [
+          "Nói fluoride mảng bám ở nhóm véc-ni NaF đã trở về mức ban đầu sau 60 phút; tài liệu cho biết nhóm này trở về mức ban đầu sau 24 giờ.",
+          "Đặt lo âu nha khoa dưới mục “mức độ an toàn” có thể gây hiểu nhầm rằng đây là đánh giá an toàn; P1 chỉ báo cáo mức độ lo âu."
+        ]
+      },
+      {
+        "id": "a3s_pm_tes_0004_v1",
+        "issues": [
+          "Bổ sung rằng không có biến cố bất lợi nào được báo cáo; tài liệu không nêu thông tin này."
+        ]
+      },
+      {
+        "id": "a3s_pm_tes_0006_v1",
+        "issues": [
+          "Nêu fluoride nước bọt ở nhóm SDF và nhóm kết hợp trở về mức ban đầu sau 24 giờ, trong khi nhóm vecni sodium fluoride vẫn cao hơn; trái với các thời điểm được báo cáo trong phần kết quả.",
+          "Nêu fluoride nước bọt của tất cả các nhóm trở về mức ban đầu sau 48 giờ; tài liệu không báo cáo mốc này.",
+          "Nêu fluoride mảng bám ở 24 giờ nhóm SDF vẫn cao hơn mức ban đầu còn hai nhóm có vecni sodium fluoride đã trở về mức ban đầu; đảo ngược thời điểm trở về mức ban đầu trong nguồn."
+        ]
+      },
+      {
+        "id": "a3s_pm_tes_0007_v1",
+        "issues": [
+          "Gán các miền TDF phổ biến (như kiến thức, niềm tin về hệ quả, nguồn lực và ảnh hưởng xã hội) cụ thể vào từng nhóm người hành nghề, bệnh nhân, bằng chứng hoặc nhóm khác; tài liệu không nêu sự phân bổ này.",
+          "Nêu các yếu tố liên quan riêng đến trẻ em, người lớn và phụ huynh như nội dung của nhóm yếu tố bệnh nhân; tài liệu chỉ nêu các nhóm này trong thành phần mẫu nghiên cứu."
+        ]
+      },
+      {
+        "id": "a3s_pm_tes_0012_v1",
+        "issues": [
+          "Cụm “nồng độ trên lâm sàng” diễn đạt sai/không rõ ý “clinically used concentrations” (nồng độ được sử dụng trên lâm sàng)."
+        ]
+      },
+      {
+        "id": "a3s_pm_tes_0015_v1",
+        "issues": [
+          "Gán mức độ an toàn tốt và khả năng điều trị không xâm lấn cho cả hai nghiên cứu; P1 không báo cáo các kết luận này, còn tính không xâm lấn chỉ được nêu trong kết luận P2.",
+          "Diễn giải các tỷ lệ chênh lệch 38,7%, 31,5% và 32,8% thành KTC 99,9%; nguồn nêu đây là các mức chênh lệch, với các khoảng tin cậy lần lượt là 28,7–48,6%, 21,5–41,6% và 22,3–43,2%.",
+          "Tự giới hạn 4 biến cố nặng (0,6%) vào nhóm SDF; nguồn không xác định các biến cố nặng chỉ xảy ra ở nhóm này.",
+          "Gọi tỷ lệ biến cố bất lợi chung 47,3% và 43,3% là tương đương, trong khi nguồn chỉ báo cáo các tỷ lệ và không nêu kết luận so sánh thống kê cho chỉ số này."
+        ]
+      },
+      {
+        "id": "a3s_pm_tes_0016_v1",
+        "issues": [
+          "Đảo tỷ lệ SDF giữa mốc 3 tháng và 6 tháng: nguồn ghi lần lượt là 57,5% và 54,0%.",
+          "Nêu chênh lệch 35,2% ở mốc 3 tháng và 35,0% ở mốc 6 tháng; nguồn ghi lần lượt là 38,7% và 31,5%."
+        ]
+      },
+      {
+        "id": "a3s_pm_tes_0019_v1",
+        "issues": [
+          "Diễn đạt nghiên cứu được đánh giá trên 56 bệnh nhân có thể gây hiểu rằng cả 56 người đều được theo dõi; tài liệu cho biết 56 người được phân nhóm nhưng chỉ 36 người hoàn thành ít nhất một lần theo dõi."
+        ]
+      },
+      {
+        "id": "a3s_pm_tes_0024_v1",
+        "issues": [
+          "Từ “chứng minh” diễn đạt kết luận chắc chắn hơn mức “cho thấy hiệu quả cao hơn” trong nguồn."
+        ]
+      },
+      {
+        "id": "a3s_pm_tes_0027_v1",
+        "issues": [
+          "Gán xu hướng chấp nhận SDF ở răng sau cao hơn răng trước cho trẻ em; tài liệu chỉ nêu xu hướng này ở cha mẹ."
+        ]
+      },
+      {
+        "id": "a3s_pm_tes_0033_v1",
+        "issues": [
+          "Nêu cụ thể về mức độ an toàn toàn thân, trong khi tài liệu chỉ không báo cáo kết quả an toàn lâm sàng."
+        ]
+      },
+      {
+        "id": "a3s_pm_tes_0043_v1",
+        "issues": [
+          "Gán P < 0.001 cho so sánh giữa nhóm LLLT và nhóm chứng tại 1 và 6 tháng; nguồn chỉ nêu P < 0.001 cho cải thiện trong từng nhóm sau thủ thuật, không nêu trị số P cho so sánh giữa nhóm.",
+          "Khẳng định cả đau khi nghỉ và đau khi vận động sang bên đều có ý nghĩa thống kê P < 0.001; nguồn chỉ nêu chung nhóm LLLT có mức đau thấp hơn đáng kể so với nhóm chứng."
+        ]
+      },
+      {
+        "id": "a3s_pm_tes_0045_v1",
+        "issues": [
+          "Khẳng định cả hai nghiên cứu ghi nhận rửa khớp an toàn; tài liệu không cung cấp dữ liệu đủ để kết luận như vậy.",
+          "Khẳng định không ghi nhận biến chứng bất lợi trong các nghiên cứu; nguồn không báo cáo kết quả biến cố bất lợi.",
+          "Nói thủ thuật không yêu cầu phẫu thuật khớp mở; nguồn chỉ nêu đây là can thiệp xâm lấn tối thiểu có thể giảm nhu cầu phẫu thuật mở.",
+          "Gọi kỹ thuật một chọc và hai chọc là một kim và hai kim; nguồn mô tả số lần chọc, không xác định số kim.",
+          "Gắn kết quả về hướng dẫn siêu âm với phân tích gộp từ 3 thử nghiệm ngẫu nhiên; nguồn chỉ nói kết quả so sánh với máng nhai là từ phân tích gộp 3 RCT."
+        ]
+      },
+      {
+        "id": "a3s_pm_tes_0048_v1",
+        "issues": [
+          "Thêm rằng cải thiện MMO dưới hướng dẫn siêu âm là “so với đối chứng”; nguồn không nêu nhóm so sánh cụ thể.",
+          "Diễn giải single-puncture/double-puncture thành kỹ thuật dùng một kim/hai kim; nguồn chỉ nói một vị trí chọc và hai vị trí chọc.",
+          "Gọi kết luận là “hướng dẫn lâm sàng”; nguồn chỉ gợi ý chiến lược đa phương thức, không nêu đây là hướng dẫn lâm sàng."
+        ]
+      },
+      {
+        "id": "a3s_pm_tes_0051_v1",
+        "issues": [
+          "Khẳng định cả hai nghiên cứu không báo cáo biến chứng toàn thân nguy hiểm; tài liệu được cung cấp không nêu thông tin này."
+        ]
+      }
+    ],
+    "vi_only_unsupported": [
+      {
+        "id": "a3s_tes_0003_v1",
+        "issues": [
+          "Thêm mức độ “tốt” khi nói bệnh mạn tính đã được kiểm soát; nguồn chỉ ghi “đã được kiểm soát”.",
+          "Diễn đạt trẻ “có tiền sử thụ tinh nhân tạo”, trong khi nguồn chỉ ghi “thụ tinh nhân tạo”."
+        ]
+      },
+      {
+        "id": "a3s_tes_0013_v3",
+        "issues": [
+          "Diễn giải điều trị sớm thành lấy sỏi “ngay khi phát hiện”; tài liệu không quy định thời điểm cụ thể này."
+        ]
+      },
+      {
+        "id": "a3s_tes_0024_v2",
+        "issues": [
+          "Mô tả CT giúp xác định “chính xác” kích thước u; tài liệu chỉ nêu CT xác định kích thước u."
+        ]
+      },
+      {
+        "id": "a3s_tes_0024_v3",
+        "issues": [
+          "Thêm chi tiết “vùng mặt” cho biến chứng thẩm mỹ, không có trong tài liệu gốc [P1]."
+        ]
+      },
+      {
+        "id": "a3s_tes_0026_v1",
+        "issues": [
+          "Khẳng định tài liệu được cung cấp không nêu chi tiết chống chỉ định toàn thân và tại chỗ là sai, vì P2 có nêu các chống chỉ định này."
+        ]
+      },
+      {
+        "id": "a3s_tes_0026_v3",
+        "issues": [
+          "Bổ sung rằng tình trạng khe hở nghiêm trọng liên quan tới các cấu trúc giải phẫu xung quanh; [P2] chỉ nêu tình trạng nghiêm trọng của khe hở."
+        ]
+      },
+      {
+        "id": "a3s_tes_0029_v1",
+        "issues": [
+          "Tách hai điều kiện kết hợp trong tài liệu thành các chỉ định độc lập, làm sai quan hệ điều kiện."
+        ]
+      },
+      {
+        "id": "a3s_tes_0034_v2",
+        "issues": [
+          "Diễn đạt xử trí dị ứng da thành “điều trị triệu chứng dị ứng da”; tài liệu chỉ nêu điều trị dị ứng da."
+        ]
+      },
+      {
+        "id": "a3s_tes_0044_v2",
+        "issues": [
+          "Diễn đạt “cơ địa dị ứng” có thể mở rộng chống chỉ định sang người chỉ có khuynh hướng dị ứng, trong khi nguồn nêu người bệnh dị ứng với thành phần khí cụ."
+        ]
+      },
+      {
+        "id": "a3s_tes_0046_v2",
+        "issues": [
+          "Thêm chi tiết 'phẫu thuật' vào xử trí tuột chỉ thép và lấy bỏ vít neo chặn, không có trong nội dung [P3]."
+        ]
+      },
+      {
+        "id": "a3s_tes_0048_v3",
+        "issues": [
+          "Thêm mức độ “tốt” vào tình trạng viêm nhiễm đã được kiểm soát; tài liệu chỉ nêu “đã được kiểm soát”."
+        ]
+      },
+      {
+        "id": "a3s_tes_0055_v1",
+        "issues": [
+          "Thêm từ 'thường' khi nói sự kết hợp Tessier 6-7-8 xuất hiện trong hội chứng Treacher Collins, trong khi nguồn chỉ nêu 'được thấy'."
+        ]
+      },
+      {
+        "id": "a3s_tes_0057_v1",
+        "issues": [
+          "Gộp biến chứng muộn với tai biến sau thực hiện rồi nêu NSAID như lựa chọn xử trí cho cả hai; nguồn chỉ nêu NSAID cho đau cơ nhai/khớp thái dương hàm sau thực hiện."
+        ]
+      },
+      {
+        "id": "a3s_tes_0059_v2",
+        "issues": [
+          "Thêm chi tiết gõ ngang có thể không đau, không có trong tài liệu gốc."
+        ]
+      },
+      {
+        "id": "a3s_tes_0063_v2",
+        "issues": [
+          "Tự giới hạn sỏi nằm ở ống tuyến Wharton; tài liệu chỉ nói sỏi gây tắc nước bọt, không xác định vị trí sỏi trong mô tả triệu chứng Garel.",
+          "Thêm ý triệu chứng hết “ngay”, trong khi tài liệu chỉ nêu khi nước bọt thoát ra được thì hết sưng và đau."
+        ]
+      }
+    ]
+  }
+}

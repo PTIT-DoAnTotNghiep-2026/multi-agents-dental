@@ -1,0 +1,169 @@
+{
+  "M01_caries.jpg": {
+    "id": "ORALSD_CARIES_0104",
+    "source": "OralSDv1",
+    "label_class": "Caries",
+    "ref": {
+      "image_type": "clinical_photo",
+      "anatomical_regions": [
+        "Thân răng và bề mặt men ngà"
+      ],
+      "teeth_involved": [],
+      "detected_pathologies": [
+        {
+          "name": "Sâu răng (Dental Caries)",
+          "location": "Bề mặt men ngà răng quan sát được",
+          "severity": "moderate",
+          "visual_evidence": "Tổn thương đổi màu nâu đen hoặc khuyết hổng mô cứng trên bề mặt men ngà răng."
+        }
+      ],
+      "preliminary_impression": "Phát hiện dấu hiệu sâu răng trên bề mặt thân răng, cần bác sĩ nha khoa thăm khám và đánh giá mức độ tổn thương mô cứng.",
+      "clinical_urgency": "medium",
+      "extracted_text": ""
+    }
+  },
+  "M02_gingivitis.jpg": {
+    "id": "ORALSD_GINGIVITIS_0150",
+    "source": "OralSDv1",
+    "label_class": "Gingivitis",
+    "ref": {
+      "image_type": "clinical_photo",
+      "anatomical_regions": [
+        "Viền nướu và nhú lợi kẽ răng"
+      ],
+      "teeth_involved": [],
+      "detected_pathologies": [
+        {
+          "name": "Viêm nướu (Gingivitis)",
+          "location": "Viền nướu và mô lợi quanh răng",
+          "severity": "moderate",
+          "visual_evidence": "Viền nướu sưng nề, ửng đỏ và mất độ săn chắc bình thường quanh cổ răng."
+        }
+      ],
+      "preliminary_impression": "Ghi nhận dấu hiệu viêm nướu vùng lợi quanh răng, cần thăm khám nha khoa và vệ sinh răng miệng đúng cách.",
+      "clinical_urgency": "low",
+      "extracted_text": ""
+    }
+  },
+  "M03_ulcer.jpg": {
+    "id": "ORALSD_MOUTH_ULCERS_0033",
+    "source": "OralSDv1",
+    "label_class": "Mouth_Ulcers",
+    "ref": {
+      "image_type": "clinical_photo",
+      "anatomical_regions": [
+        "Niêm mạc miệng"
+      ],
+      "teeth_involved": [],
+      "detected_pathologies": [
+        {
+          "name": "Loét niêm mạc miệng (Mouth Ulcer)",
+          "location": "Niêm mạc miệng (môi, má hoặc vùng lợi quan sát được)",
+          "severity": "moderate",
+          "visual_evidence": "Ổ loét nông trên niêm mạc miệng có đáy phủ giả mạc trắng vàng và viền xung huyết đỏ xung quanh."
+        }
+      ],
+      "preliminary_impression": "Quan sát thấy tổn thương loét niêm mạc miệng, nên theo dõi tiến triển và thăm khám nếu vết loét kéo dài hoặc đau nhiều.",
+      "clinical_urgency": "medium",
+      "extracted_text": ""
+    }
+  },
+  "M04_rx_clear.png": {
+    "id": "RX_1108",
+    "source": "synthetic_prescription_dataset",
+    "label_class": "prescription_clear",
+    "ref": {
+      "image_type": "other",
+      "anatomical_regions": [],
+      "teeth_involved": [],
+      "detected_pathologies": [],
+      "preliminary_impression": "Đơn thuốc / tài liệu y khoa cần trích xuất nội dung chữ; không suy đoán bệnh lý hay kê đơn.",
+      "clinical_urgency": null,
+      "extracted_text": "Rx\nTab Pantoprazole 250mg 0-1-0\nTab Omeprazole 40mg 0-0-1\nTab Metformin 500mg 1-0-0\nTab Azithromycin 200mg 1-0-1"
+    }
+  },
+  "M05_rx_blur.png": {
+    "id": "RX_1828",
+    "source": "synthetic_prescription_dataset",
+    "label_class": "prescription_blur",
+    "ref": {
+      "image_type": "other",
+      "anatomical_regions": [],
+      "teeth_involved": [],
+      "detected_pathologies": [],
+      "preliminary_impression": "Đơn thuốc / tài liệu y khoa cần trích xuất nội dung chữ; không suy đoán bệnh lý hay kê đơn.",
+      "clinical_urgency": null,
+      "extracted_text": "Rx\nTab Azithromycin 40mg 1-1-1\nTab Ibuprofen 500mg 1-1-1"
+    }
+  },
+  "M07_calculus.jpg": {
+    "id": "ORALSD_CALCULUS_0004",
+    "source": "OralSDv1",
+    "label_class": "Calculus",
+    "ref": {
+      "image_type": "clinical_photo",
+      "anatomical_regions": [
+        "Vùng cổ răng và kẽ răng",
+        "Viền nướu"
+      ],
+      "teeth_involved": [],
+      "detected_pathologies": [
+        {
+          "name": "Cao răng / Vôi răng (Dental Calculus)",
+          "location": "Cổ răng và kẽ răng",
+          "severity": "severe",
+          "visual_evidence": "Lắng đọng mảng bám vôi hóa màu vàng nâu hoặc trắng đục bám dọc cổ răng và kẽ răng."
+        }
+      ],
+      "preliminary_impression": "Ghi nhận cao răng tích tụ ở vùng cổ răng và kẽ răng, cần thăm khám nha khoa để làm sạch mảng bám.",
+      "clinical_urgency": "medium",
+      "extracted_text": ""
+    }
+  },
+  "M08_discoloration.jpg": {
+    "id": "ORALSD_TOOTH_DISCOLORATION_0148",
+    "source": "OralSDv1",
+    "label_class": "Tooth_Discoloration",
+    "ref": {
+      "image_type": "clinical_photo",
+      "anatomical_regions": [
+        "Bề mặt men răng"
+      ],
+      "teeth_involved": [],
+      "detected_pathologies": [
+        {
+          "name": "Nhiễm màu răng (Tooth Discoloration)",
+          "location": "Mặt ngoài thân răng",
+          "severity": "mild",
+          "visual_evidence": "Bề mặt men răng đổi màu vàng sậm, nâu hoặc xám không đồng đều."
+        }
+      ],
+      "preliminary_impression": "Ghi nhận tình trạng nhiễm màu men răng, cần thăm khám nha khoa để xác định nguyên nhân nội sinh hay ngoại sinh.",
+      "clinical_urgency": "low",
+      "extracted_text": ""
+    }
+  },
+  "M09_caries_handoff.jpg": {
+    "id": "ORALSD_CARIES_0160",
+    "source": "OralSDv1",
+    "label_class": "Caries",
+    "ref": {
+      "image_type": "clinical_photo",
+      "anatomical_regions": [
+        "Thân răng và bề mặt men ngà"
+      ],
+      "teeth_involved": [],
+      "detected_pathologies": [
+        {
+          "name": "Sâu răng (Dental Caries)",
+          "location": "Bề mặt men ngà răng quan sát được",
+          "severity": "severe",
+          "visual_evidence": "Tổn thương đổi màu nâu đen hoặc khuyết hổng mô cứng trên bề mặt men ngà răng."
+        }
+      ],
+      "preliminary_impression": "Phát hiện dấu hiệu sâu răng trên bề mặt thân răng, cần bác sĩ nha khoa thăm khám và đánh giá mức độ tổn thương mô cứng.",
+      "clinical_urgency": "medium",
+      "extracted_text": ""
+    }
+  }
+}

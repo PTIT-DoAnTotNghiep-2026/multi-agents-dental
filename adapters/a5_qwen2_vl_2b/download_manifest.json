@@ -1,0 +1,14 @@
+{
+  "version": "a5_v2_epoch2_best",
+  "base_model": "Qwen/Qwen2-VL-2B-Instruct",
+  "revision": "895c3a49bc3fa70a340399125c650a463535e71c",
+  "sha256": {
+    "adapter_config.json": "3981f523de6369f2f3ba31b139ffdbebeb61373d8d9c7639f083ca4423f85efc",
+    "adapter_model.safetensors": "8ef4bf6a1226b7f327cb5e52b1bde7910d54756fe44b32f66b92937830d0799a",
+    "chat_template.jinja": "a0bc6f6fc7a29a80017a433e8f03a1cc1236e838a944a2d034295a60c4f2fddb",
+    "processor_config.json": "b0408469042cc57aa05d827f5564e34e932a2ef1dd39750b87bfdde2ba76ab71",
+    "README.md": "2bec609cd6c5f306509981a173f69d90094b286a3003f423aebef0f520533eab",
+    "tokenizer.json": "312c03cb421e18f41c20c3e35f3302479a3a8f8b1f06779fd900326a0d32c22f",
+    "tokenizer_config.json": "485f6532651ae56feaa34d2267df45c591a1a21f12b519e532b4d42e857c99c7"
+  }
+}

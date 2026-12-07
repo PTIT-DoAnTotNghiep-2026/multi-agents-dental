@@ -1,0 +1,319 @@
+{
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "all_test_320": {
+    "base": {
+      "n": 320,
+      "strict_schema_valid": 0,
+      "schema_valid": 142,
+      "schema_valid_pct": 44.4,
+      "image_type_correct": 55,
+      "image_type_pct": 17.2,
+      "clinical_n": 120,
+      "pathology_exact": 0,
+      "pathology_exact_pct": 0.0,
+      "macro_f1_6class_pct": 0.0,
+      "per_class": {
+        "cao răng / vôi răng (dental calculus)": {
+          "exact": 0,
+          "total": 20,
+          "f1_pct": 0.0
+        },
+        "khuyết thiếu răng / mất răng (hypodontia)": {
+          "exact": 0,
+          "total": 20,
+          "f1_pct": 0.0
+        },
+        "loét niêm mạc miệng (mouth ulcer)": {
+          "exact": 0,
+          "total": 20,
+          "f1_pct": 0.0
+        },
+        "nhiễm màu răng (tooth discoloration)": {
+          "exact": 0,
+          "total": 18,
+          "f1_pct": 0.0
+        },
+        "sâu răng (dental caries)": {
+          "exact": 0,
+          "total": 20,
+          "f1_pct": 0.0
+        },
+        "viêm nướu (gingivitis)": {
+          "exact": 0,
+          "total": 22,
+          "f1_pct": 0.0
+        }
+      },
+      "urgency_all_correct": 14,
+      "urgency_all_pct": 4.4,
+      "urgency_clin_correct": 14,
+      "urgency_clin_pct": 11.7,
+      "ocr_n": 200,
+      "ocr_exact": 0,
+      "ocr_exact_pct": 0.0,
+      "ocr_cer": 1.0
+    },
+    "a5_v2": {
+      "n": 320,
+      "strict_schema_valid": 320,
+      "schema_valid": 320,
+      "schema_valid_pct": 100.0,
+      "image_type_correct": 320,
+      "image_type_pct": 100.0,
+      "clinical_n": 120,
+      "pathology_exact": 88,
+      "pathology_exact_pct": 73.3,
+      "macro_f1_6class_pct": 72.89,
+      "per_class": {
+        "cao răng / vôi răng (dental calculus)": {
+          "exact": 12,
+          "total": 20,
+          "f1_pct": 60.0
+        },
+        "khuyết thiếu răng / mất răng (hypodontia)": {
+          "exact": 19,
+          "total": 20,
+          "f1_pct": 79.17
+        },
+        "loét niêm mạc miệng (mouth ulcer)": {
+          "exact": 20,
+          "total": 20,
+          "f1_pct": 97.56
+        },
+        "nhiễm màu răng (tooth discoloration)": {
+          "exact": 13,
+          "total": 18,
+          "f1_pct": 74.29
+        },
+        "sâu răng (dental caries)": {
+          "exact": 10,
+          "total": 20,
+          "f1_pct": 52.63
+        },
+        "viêm nướu (gingivitis)": {
+          "exact": 14,
+          "total": 22,
+          "f1_pct": 73.68
+        }
+      },
+      "urgency_all_correct": 294,
+      "urgency_all_pct": 91.9,
+      "urgency_clin_correct": 94,
+      "urgency_clin_pct": 78.3,
+      "ocr_n": 200,
+      "ocr_exact": 200,
+      "ocr_exact_pct": 100.0,
+      "ocr_cer": 0.0
+    },
+    "mcnemar_v2_vs_base": {
+      "schema_valid": {
+        "v2_only": 178,
+        "base_only": 0,
+        "p_value": 0.0
+      },
+      "image_type": {
+        "v2_only": 265,
+        "base_only": 0,
+        "p_value": 0.0
+      },
+      "pathology_exact": {
+        "v2_only": 88,
+        "base_only": 0,
+        "p_value": 0.0
+      },
+      "urgency_clin": {
+        "v2_only": 80,
+        "base_only": 0,
+        "p_value": 0.0
+      },
+      "ocr_exact": {
+        "v2_only": 200,
+        "base_only": 0,
+        "p_value": 0.0
+      }
+    }
+  },
+  "clean_dedup_289": {
+    "base": {
+      "n": 289,
+      "strict_schema_valid": 0,
+      "schema_valid": 129,
+      "schema_valid_pct": 44.6,
+      "image_type_correct": 42,
+      "image_type_pct": 14.5,
+      "clinical_n": 89,
+      "pathology_exact": 0,
+      "pathology_exact_pct": 0.0,
+      "macro_f1_6class_pct": 0.0,
+      "per_class": {
+        "cao răng / vôi răng (dental calculus)": {
+          "exact": 0,
+          "total": 11,
+          "f1_pct": 0.0
+        },
+        "khuyết thiếu răng / mất răng (hypodontia)": {
+          "exact": 0,
+          "total": 20,
+          "f1_pct": 0.0
+        },
+        "loét niêm mạc miệng (mouth ulcer)": {
+          "exact": 0,
+          "total": 18,
+          "f1_pct": 0.0
+        },
+        "nhiễm màu răng (tooth discoloration)": {
+          "exact": 0,
+          "total": 17,
+          "f1_pct": 0.0
+        },
+        "sâu răng (dental caries)": {
+          "exact": 0,
+          "total": 11,
+          "f1_pct": 0.0
+        },
+        "viêm nướu (gingivitis)": {
+          "exact": 0,
+          "total": 12,
+          "f1_pct": 0.0
+        }
+      },
+      "urgency_all_correct": 10,
+      "urgency_all_pct": 3.5,
+      "urgency_clin_correct": 10,
+      "urgency_clin_pct": 11.2,
+      "ocr_n": 200,
+      "ocr_exact": 0,
+      "ocr_exact_pct": 0.0,
+      "ocr_cer": 1.0
+    },
+    "a5_v2": {
+      "n": 289,
+      "strict_schema_valid": 289,
+      "schema_valid": 289,
+      "schema_valid_pct": 100.0,
+      "image_type_correct": 289,
+      "image_type_pct": 100.0,
+      "clinical_n": 89,
+      "pathology_exact": 69,
+      "pathology_exact_pct": 77.5,
+      "macro_f1_6class_pct": 74.25,
+      "per_class": {
+        "cao răng / vôi răng (dental calculus)": {
+          "exact": 6,
+          "total": 11,
+          "f1_pct": 60.0
+        },
+        "khuyết thiếu răng / mất răng (hypodontia)": {
+          "exact": 19,
+          "total": 20,
+          "f1_pct": 84.44
+        },
+        "loét niêm mạc miệng (mouth ulcer)": {
+          "exact": 18,
+          "total": 18,
+          "f1_pct": 100.0
+        },
+        "nhiễm màu răng (tooth discoloration)": {
+          "exact": 12,
+          "total": 17,
+          "f1_pct": 72.73
+        },
+        "sâu răng (dental caries)": {
+          "exact": 7,
+          "total": 11,
+          "f1_pct": 58.33
+        },
+        "viêm nướu (gingivitis)": {
+          "exact": 7,
+          "total": 12,
+          "f1_pct": 70.0
+        }
+      },
+      "urgency_all_correct": 272,
+      "urgency_all_pct": 94.1,
+      "urgency_clin_correct": 72,
+      "urgency_clin_pct": 80.9,
+      "ocr_n": 200,
+      "ocr_exact": 200,
+      "ocr_exact_pct": 100.0,
+      "ocr_cer": 0.0
+    },
+    "mcnemar_v2_vs_base": {
+      "schema_valid": {
+        "v2_only": 160,
+        "base_only": 0,
+        "p_value": 0.0
+      },
+      "image_type": {
+        "v2_only": 247,
+        "base_only": 0,
+        "p_value": 0.0
+      },
+      "pathology_exact": {
+        "v2_only": 69,
+        "base_only": 0,
+        "p_value": 0.0
+      },
+      "urgency_clin": {
+        "v2_only": 62,
+        "base_only": 0,
+        "p_value": 0.0
+      },
+      "ocr_exact": {
+        "v2_only": 200,
+        "base_only": 0,
+        "p_value": 0.0
+      }
+    }
+  },
+  "latency_batch1_40img": {
+    "base": {
+      "all_40": {
+        "n": 40,
+        "mean": 6.494,
+        "sd": 4.061,
+        "median": 5.903,
+        "p90": 9.406
+      },
+      "clinical_20": {
+        "n": 20,
+        "mean": 7.622,
+        "sd": 4.971,
+        "median": 6.4,
+        "p90": 17.132
+      },
+      "ocr_20": {
+        "n": 20,
+        "mean": 5.366,
+        "sd": 2.542,
+        "median": 5.903,
+        "p90": 8.237
+      },
+      "tok_per_s_mean": 28.8
+    },
+    "a5_v2": {
+      "all_40": {
+        "n": 40,
+        "mean": 11.151,
+        "sd": 1.935,
+        "median": 11.494,
+        "p90": 13.377
+      },
+      "clinical_20": {
+        "n": 20,
+        "mean": 12.767,
+        "sd": 0.744,
+        "median": 12.983,
+        "p90": 13.546
+      },
+      "ocr_20": {
+        "n": 20,
+        "mean": 9.535,
+        "sd": 1.28,
+        "median": 9.361,
+        "p90": 11.383
+      },
+      "tok_per_s_mean": 14.9
+    }
+  }
+}

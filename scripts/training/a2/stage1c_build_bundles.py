@@ -1,17 +1,18 @@
 """Stage 1c: Assemble real InternalHybridRetriever Parent bundles (<= 3000 E5 tokens) using CUDA-cached rerank scores."""
 from __future__ import annotations
 
+import os
+
 import json
 import random
 import sys
 import time
 from collections import Counter
-import os
 from pathlib import Path
 from typing import Any
 
 REPO = Path(__file__).resolve().parents[3]
-OUT = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a2_dataset_v4_parent_child"
+OUT = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a2_dataset_v4_parent_child")
 sys.path.insert(0, str(REPO))
 
 from src.agents.contracts import evidence_bundle  # noqa: E402

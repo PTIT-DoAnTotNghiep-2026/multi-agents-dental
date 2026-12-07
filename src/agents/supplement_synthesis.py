@@ -97,19 +97,51 @@ def _deduplicate_adjacent_sentences(text: str) -> str:
     return "\n".join(out_lines)
 
 
+_UNIT_PATTERN = (
+    r"(%|mg|mcg|µg|ug|kg|g|ml|l|ppm|mm|cm|m|giờ|tiếng|phút|giây|ngày|tuần|tháng|năm|tuổi|lần|viên|độ)"
+)
+_UNIT_RE = re.compile(rf"(\d+(?:[.,]\d+)?)\s*{_UNIT_PATTERN}(?![\wÀ-ỹ])", re.IGNORECASE)
+
+
+def _normalize_number_variants(match: str) -> set[str]:
+    norm = match.replace(",", ".").lstrip("0") or "0"
+    if norm.startswith("."):
+        norm = "0" + norm
+    out = {norm}
+    if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", match):
+        out.add(re.sub(r"[.,]", "", match))
+    return out
+
+
+def _normalize_unit(unit: str) -> str:
+    low = unit.casefold()
+    if low == "tiếng":
+        return "giờ"
+    if low in ("µg", "ug"):
+        return "mcg"
+    return low
+
+
 def _extract_numbers(text: str, *, strip_list_prefix: bool = False) -> set[str]:
     clean = CITE.sub("", text)
     if strip_list_prefix:
         clean = re.sub(r"(?m)^\s*(?:(?:#+|\*+|-|\+|•)\s*)*\d+[\.\):]\s+", " ", clean)
     nums: set[str] = set()
     for match in re.findall(r"\d+(?:[.,]\d+)?", clean):
-        norm = match.replace(",", ".").lstrip("0") or "0"
-        if norm.startswith("."):
-            norm = "0" + norm
-        nums.add(norm)
-        if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", match):
-            nums.add(re.sub(r"[.,]", "", match))
+        nums.update(_normalize_number_variants(match))
     return nums
+
+
+def _extract_number_unit_pairs(text: str, *, strip_list_prefix: bool = False) -> set[tuple[str, str]]:
+    clean = CITE.sub("", text)
+    if strip_list_prefix:
+        clean = re.sub(r"(?m)^\s*(?:(?:#+|\*+|-|\+|•)\s*)*\d+[\.\):]\s+", " ", clean)
+    pairs: set[tuple[str, str]] = set()
+    for num_raw, unit_raw in _UNIT_RE.findall(clean):
+        u = _normalize_unit(unit_raw)
+        for num_norm in _normalize_number_variants(num_raw):
+            pairs.add((num_norm, u))
+    return pairs
 
 
 def make_a4_v2_messages(question: str, a2_text: str | None, a3_text: str | None) -> list[dict[str, str]]:
@@ -136,7 +168,13 @@ class SupplementSynthesisAgent:
             else bool(skip_single_source)
         )
 
-    def _run_v2(self, question: str, parts: list[tuple[str, str]], fallback: str) -> tuple[str, str, str]:
+    def _run_v2(
+        self,
+        question: str,
+        parts: list[tuple[str, str]],
+        fallback: str,
+        source_catalog: dict[str, Evidence] | None = None,
+    ) -> tuple[str, str, str]:
         a2_text = next((t for role, t in parts if role == "A2"), None)
         a3_text = next((t for role, t in parts if role == "A3"), None)
         base_messages = make_a4_v2_messages(question, a2_text, a3_text)
@@ -176,12 +214,34 @@ class SupplementSynthesisAgent:
                 if re.search(r"\[[^\]\n]+\]", CITE.sub("", candidate)):
                     raise ValueError("A4 sai định dạng trích dẫn")
 
-                # Zero-new-numbers guardrail (ignores markdown numbered list prefixes on BOTH sides and decimal/thousands variants).
+                # Zero-new-numbers guardrail against A2/A3 drafts AND original retrieved chunks [Ix]/[Px] with units.
                 src_nums = _extract_numbers(fallback, strip_list_prefix=True)
                 ans_nums = _extract_numbers(candidate, strip_list_prefix=True)
                 extra_nums = sorted(ans_nums - src_nums)
                 if extra_nums:
                     raise ValueError(f"A4 thêm số liệu ngoài nguồn: {extra_nums[:5]}")
+
+                src_pairs = _extract_number_unit_pairs(fallback, strip_list_prefix=True)
+                ans_pairs = _extract_number_unit_pairs(candidate, strip_list_prefix=True)
+                extra_draft_pairs = sorted(ans_pairs - src_pairs)
+                if extra_draft_pairs:
+                    raise ValueError(f"A4 thay đổi cặp số-đơn vị ngoài nguồn: {extra_draft_pairs[:5]}")
+
+                if source_catalog:
+                    cited_contents = "\n".join(
+                        source_catalog[cid].content
+                        for cid in original_ids
+                        if cid in source_catalog and source_catalog[cid].content
+                    )
+                    if cited_contents:
+                        cat_nums = _extract_numbers(cited_contents, strip_list_prefix=True)
+                        extra_cat_nums = sorted(ans_nums - cat_nums)
+                        if extra_cat_nums:
+                            raise ValueError(f"A4 chứa số liệu không có trong đoạn nguồn gốc: {extra_cat_nums[:5]}")
+                        cat_pairs = _extract_number_unit_pairs(cited_contents, strip_list_prefix=True)
+                        extra_cat_pairs = sorted(ans_pairs - cat_pairs)
+                        if extra_cat_pairs:
+                            raise ValueError(f"A4 chứa cặp số-đơn vị không có trong đoạn nguồn gốc: {extra_cat_pairs[:5]}")
 
                 # Every substantive paragraph must cite a valid source or explicitly state a gap / conflict / section heading.
                 for block in candidate.split("\n\n"):
@@ -321,7 +381,12 @@ class SupplementSynthesisAgent:
         else:
             try:
                 if self.protocol == A4_SYNTHESIS_V2_PROTOCOL:
-                    body, thinking, raw = self._run_v2(knowledge.get("question", ""), parts, fallback)
+                    body, thinking, raw = self._run_v2(
+                        knowledge.get("question", ""),
+                        parts,
+                        fallback,
+                        source_catalog=catalog,
+                    )
                 else:
                     body, thinking, raw = self._run_v1(knowledge.get("question", ""), parts, fallback)
                 used_model = True

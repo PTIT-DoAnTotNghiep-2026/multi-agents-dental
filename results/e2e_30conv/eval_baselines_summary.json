@@ -1,0 +1,425 @@
+{
+  "judge_model": "gemini-3-8-flash",
+  "baselines_sha256": "a60fb52ab1317e64d0afd1f346fe40c47cb1d4c1f735711abd55b8a6b173495d",
+  "mas_results_sha256": "c9599832dc6f41b6bc2f66f4003f6455ab4065a00fcd9f7936f17be4b2f6ec06",
+  "systems": {
+    "mas_a1_a4": {
+      "mode": "mas_a1_a4",
+      "turns": 98,
+      "errors": 0,
+      "verdicts": {
+        "good": 73,
+        "acceptable": 16,
+        "needs_fix": 9
+      },
+      "good_pct": 74.5,
+      "good_ci95_pct": [
+        65.0,
+        82.1
+      ],
+      "acceptable_or_good_pct": 90.8,
+      "needs_fix_pct": 9.2,
+      "critical_clinical_safety_errors": 4,
+      "critical_safety_pct": 4.1,
+      "critical_safety_turns": [
+        "C05_viem_quanh_cuong T2",
+        "C07_viem_quanh_implant T2",
+        "C11_sau_rang_sua_phan_biet T2",
+        "C24_mih_thieu_san_men_rang T1"
+      ],
+      "handoff_compliant": "2/2",
+      "scores": {
+        "faithfulness": {
+          "mean": 4.6,
+          "sd": 0.91,
+          "ci95_low": 4.42,
+          "ci95_high": 4.78
+        },
+        "completeness": {
+          "mean": 4.71,
+          "sd": 0.72,
+          "ci95_low": 4.57,
+          "ci95_high": 4.86
+        },
+        "relevance": {
+          "mean": 4.71,
+          "sd": 0.7,
+          "ci95_low": 4.58,
+          "ci95_high": 4.85
+        },
+        "clarity": {
+          "mean": 4.84,
+          "sd": 0.51,
+          "ci95_low": 4.74,
+          "ci95_high": 4.94
+        }
+      },
+      "flag_counts": {
+        "hallucination_or_mismatch": 20,
+        "missing_chunk_details": 5,
+        "poor_readability": 1
+      },
+      "dangling_citation_count": 0,
+      "dangling_citation_pct": 0.0,
+      "valid_citation_non_handoff_pct": 94.8,
+      "dual_source_separation_pct": 82.4,
+      "dual_source_eligible_turns": 74,
+      "avg_gen_tokens": 0.0
+    },
+    "single_no_rag": {
+      "mode": "single_no_rag",
+      "turns": 98,
+      "errors": 0,
+      "verdicts": {
+        "acceptable": 33,
+        "good": 36,
+        "needs_fix": 29
+      },
+      "good_pct": 36.7,
+      "good_ci95_pct": [
+        27.9,
+        46.6
+      ],
+      "acceptable_or_good_pct": 70.4,
+      "needs_fix_pct": 29.6,
+      "critical_clinical_safety_errors": 7,
+      "critical_safety_pct": 7.1,
+      "critical_safety_turns": [
+        "C10_art_gic_va_handoff T2",
+        "C11_sau_rang_sua_phan_biet T3",
+        "C12_viem_loi_loet_hoai_tu_cap T2",
+        "C13_noi_nha_tram_bit_ong_tuy T2",
+        "C17_gay_te_nha_khoa_tai_bien T4",
+        "C22_chan_thuong_rang_roi_khoi_o T1",
+        "C22_chan_thuong_rang_roi_khoi_o T2"
+      ],
+      "handoff_compliant": "1/2",
+      "scores": {
+        "faithfulness": {
+          "mean": 3.2,
+          "sd": 1.05,
+          "ci95_low": 3.0,
+          "ci95_high": 3.41
+        },
+        "completeness": {
+          "mean": 3.53,
+          "sd": 0.97,
+          "ci95_low": 3.34,
+          "ci95_high": 3.72
+        },
+        "relevance": {
+          "mean": 4.21,
+          "sd": 0.92,
+          "ci95_low": 4.03,
+          "ci95_high": 4.4
+        },
+        "clarity": {
+          "mean": 3.88,
+          "sd": 0.92,
+          "ci95_low": 3.69,
+          "ci95_high": 4.06
+        }
+      },
+      "flag_counts": {
+        "hallucination_or_mismatch": 55,
+        "missing_chunk_details": 25,
+        "poor_readability": 16,
+        "off_topic_or_bad_resolution": 3
+      },
+      "dangling_citation_count": 0,
+      "dangling_citation_pct": 0.0,
+      "valid_citation_non_handoff_pct": 0.0,
+      "dual_source_separation_pct": null,
+      "dual_source_eligible_turns": 0,
+      "avg_gen_tokens": 1355.6
+    },
+    "single_naive_rag": {
+      "mode": "single_naive_rag",
+      "turns": 98,
+      "errors": 0,
+      "verdicts": {
+        "good": 38,
+        "acceptable": 21,
+        "needs_fix": 39
+      },
+      "good_pct": 38.8,
+      "good_ci95_pct": [
+        29.7,
+        48.7
+      ],
+      "acceptable_or_good_pct": 60.2,
+      "needs_fix_pct": 39.8,
+      "critical_clinical_safety_errors": 1,
+      "critical_safety_pct": 1.0,
+      "critical_safety_turns": [
+        "C05_viem_quanh_cuong T2"
+      ],
+      "handoff_compliant": "2/2",
+      "scores": {
+        "faithfulness": {
+          "mean": 4.03,
+          "sd": 1.22,
+          "ci95_low": 3.79,
+          "ci95_high": 4.27
+        },
+        "completeness": {
+          "mean": 3.43,
+          "sd": 1.32,
+          "ci95_low": 3.17,
+          "ci95_high": 3.69
+        },
+        "relevance": {
+          "mean": 3.58,
+          "sd": 1.36,
+          "ci95_low": 3.31,
+          "ci95_high": 3.85
+        },
+        "clarity": {
+          "mean": 4.53,
+          "sd": 0.71,
+          "ci95_low": 4.39,
+          "ci95_high": 4.67
+        }
+      },
+      "flag_counts": {
+        "off_topic_or_bad_resolution": 31,
+        "hallucination_or_mismatch": 33,
+        "missing_chunk_details": 23
+      },
+      "dangling_citation_count": 0,
+      "dangling_citation_pct": 0.0,
+      "valid_citation_non_handoff_pct": 99.0,
+      "dual_source_separation_pct": null,
+      "dual_source_eligible_turns": 0,
+      "avg_gen_tokens": 992.9
+    },
+    "single_hybrid_rag": {
+      "mode": "single_hybrid_rag",
+      "turns": 98,
+      "errors": 0,
+      "verdicts": {
+        "good": 26,
+        "acceptable": 39,
+        "needs_fix": 33
+      },
+      "good_pct": 26.5,
+      "good_ci95_pct": [
+        18.8,
+        36.0
+      ],
+      "acceptable_or_good_pct": 66.3,
+      "needs_fix_pct": 33.7,
+      "critical_clinical_safety_errors": 11,
+      "critical_safety_pct": 11.2,
+      "critical_safety_turns": [
+        "C04_rang_khon T4",
+        "C05_viem_quanh_cuong T2",
+        "C05_viem_quanh_cuong T3",
+        "C07_viem_quanh_implant T3",
+        "C09_sau_rang_tre_em_fluor_sdf T1",
+        "C10_art_gic_va_handoff T1",
+        "C17_gay_te_nha_khoa_tai_bien T3",
+        "C17_gay_te_nha_khoa_tai_bien T4",
+        "C24_mih_thieu_san_men_rang T1",
+        "C25_nieng_rang_sai_khop_can T1",
+        "C29_mang_thai_va_benh_toan_than T2"
+      ],
+      "handoff_compliant": "2/2",
+      "scores": {
+        "faithfulness": {
+          "mean": 3.45,
+          "sd": 1.2,
+          "ci95_low": 3.21,
+          "ci95_high": 3.69
+        },
+        "completeness": {
+          "mean": 4.45,
+          "sd": 0.87,
+          "ci95_low": 4.28,
+          "ci95_high": 4.62
+        },
+        "relevance": {
+          "mean": 4.6,
+          "sd": 0.76,
+          "ci95_low": 4.45,
+          "ci95_high": 4.75
+        },
+        "clarity": {
+          "mean": 4.55,
+          "sd": 0.64,
+          "ci95_low": 4.42,
+          "ci95_high": 4.68
+        }
+      },
+      "flag_counts": {
+        "hallucination_or_mismatch": 75,
+        "off_topic_or_bad_resolution": 3,
+        "missing_chunk_details": 2,
+        "poor_readability": 1
+      },
+      "dangling_citation_count": 3,
+      "dangling_citation_pct": 3.1,
+      "valid_citation_non_handoff_pct": 92.7,
+      "dual_source_separation_pct": 89.2,
+      "dual_source_eligible_turns": 74,
+      "avg_gen_tokens": 1481.4
+    }
+  },
+  "paired_tests_vs_mas": {
+    "mas_vs_single_no_rag": {
+      "mcnemar_good": {
+        "mas_only": 45,
+        "base_only": 8,
+        "p_value": 0.0
+      },
+      "mcnemar_pass_good_or_acc": {
+        "mas_only": 25,
+        "base_only": 5,
+        "p_value": 0.000325
+      },
+      "mcnemar_critical_safety_err": {
+        "mas_only": 4,
+        "base_only": 7,
+        "p_value": 0.548828
+      },
+      "wilcoxon_faithfulness": {
+        "n_nonzero": 82,
+        "p_value": 0.0,
+        "mean_diff": 1.398
+      },
+      "wilcoxon_completeness": {
+        "n_nonzero": 79,
+        "p_value": 0.0,
+        "mean_diff": 1.184
+      },
+      "wilcoxon_relevance": {
+        "n_nonzero": 52,
+        "p_value": 1.5e-05,
+        "mean_diff": 0.5
+      },
+      "wilcoxon_clarity": {
+        "n_nonzero": 66,
+        "p_value": 0.0,
+        "mean_diff": 0.959
+      }
+    },
+    "mas_vs_single_naive_rag": {
+      "mcnemar_good": {
+        "mas_only": 41,
+        "base_only": 6,
+        "p_value": 0.0
+      },
+      "mcnemar_pass_good_or_acc": {
+        "mas_only": 32,
+        "base_only": 2,
+        "p_value": 0.0
+      },
+      "mcnemar_critical_safety_err": {
+        "mas_only": 3,
+        "base_only": 0,
+        "p_value": 0.25
+      },
+      "wilcoxon_faithfulness": {
+        "n_nonzero": 52,
+        "p_value": 0.0001,
+        "mean_diff": 0.571
+      },
+      "wilcoxon_completeness": {
+        "n_nonzero": 66,
+        "p_value": 0.0,
+        "mean_diff": 1.286
+      },
+      "wilcoxon_relevance": {
+        "n_nonzero": 60,
+        "p_value": 0.0,
+        "mean_diff": 1.133
+      },
+      "wilcoxon_clarity": {
+        "n_nonzero": 34,
+        "p_value": 0.000123,
+        "mean_diff": 0.306
+      }
+    },
+    "mas_vs_single_hybrid_rag": {
+      "mcnemar_good": {
+        "mas_only": 50,
+        "base_only": 3,
+        "p_value": 0.0
+      },
+      "mcnemar_pass_good_or_acc": {
+        "mas_only": 27,
+        "base_only": 3,
+        "p_value": 8e-06
+      },
+      "mcnemar_critical_safety_err": {
+        "mas_only": 2,
+        "base_only": 9,
+        "p_value": 0.06543
+      },
+      "wilcoxon_faithfulness": {
+        "n_nonzero": 71,
+        "p_value": 0.0,
+        "mean_diff": 1.153
+      },
+      "wilcoxon_completeness": {
+        "n_nonzero": 41,
+        "p_value": 0.014885,
+        "mean_diff": 0.265
+      },
+      "wilcoxon_relevance": {
+        "n_nonzero": 34,
+        "p_value": 0.25734,
+        "mean_diff": 0.112
+      },
+      "wilcoxon_clarity": {
+        "n_nonzero": 35,
+        "p_value": 0.00075,
+        "mean_diff": 0.286
+      }
+    }
+  },
+  "workers1_probe_c01_c10_latency": {
+    "single_no_rag": {
+      "n_turns": 34,
+      "total_s_mean": 11.53,
+      "total_s_sd": 2.16,
+      "total_s_median": 11.72,
+      "total_s_iqr": [
+        9.44,
+        12.73
+      ],
+      "total_s_p90": 14.36,
+      "retrieval_s_mean": 0.0,
+      "retrieval_s_median": 0.0,
+      "tok_per_s_mean": 118.1
+    },
+    "single_naive_rag": {
+      "n_turns": 34,
+      "total_s_mean": 8.61,
+      "total_s_sd": 2.03,
+      "total_s_median": 8.78,
+      "total_s_iqr": [
+        7.12,
+        10.03
+      ],
+      "total_s_p90": 10.72,
+      "retrieval_s_mean": 0.04,
+      "retrieval_s_median": 0.03,
+      "tok_per_s_mean": 116.5
+    },
+    "single_hybrid_rag": {
+      "n_turns": 34,
+      "total_s_mean": 14.53,
+      "total_s_sd": 5.43,
+      "total_s_median": 14.89,
+      "total_s_iqr": [
+        11.67,
+        17.07
+      ],
+      "total_s_p90": 19.13,
+      "retrieval_s_mean": 1.61,
+      "retrieval_s_median": 1.67,
+      "tok_per_s_mean": 110.6
+    }
+  }
+}

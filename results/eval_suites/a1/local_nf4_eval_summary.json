@@ -1,0 +1,395 @@
+{
+  "a1_v4": {
+    "val59": {
+      "count": 59,
+      "raw_json_valid": "59/59",
+      "schema_valid": "59/59",
+      "context_valid": "59/59",
+      "decision_correct": "58/59 (98.31%)",
+      "control_exact": "56/59 (94.92%)",
+      "control_exact_rate": 0.9492,
+      "decision_macro_f1": 0.9858,
+      "per_decision": {
+        "route": {
+          "support": 40,
+          "precision": 0.9756,
+          "recall": 1.0,
+          "f1": 0.9877
+        },
+        "clarify": {
+          "support": 9,
+          "precision": 1.0,
+          "recall": 0.8889,
+          "f1": 0.9412
+        },
+        "handoff": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "out_of_scope": {
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "respond": {
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "eval_seconds": 135.26
+    },
+    "test59_v4": {
+      "count": 59,
+      "raw_json_valid": "59/59",
+      "schema_valid": "59/59",
+      "context_valid": "59/59",
+      "decision_correct": "57/59 (96.61%)",
+      "control_exact": "57/59 (96.61%)",
+      "control_exact_rate": 0.9661,
+      "decision_macro_f1": 0.9779,
+      "per_decision": {
+        "route": {
+          "support": 38,
+          "precision": 1.0,
+          "recall": 0.9474,
+          "f1": 0.973
+        },
+        "clarify": {
+          "support": 11,
+          "precision": 0.8462,
+          "recall": 1.0,
+          "f1": 0.9167
+        },
+        "handoff": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "out_of_scope": {
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "respond": {
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "eval_seconds": 131.86
+    },
+    "test_mt_v5": {
+      "count": 109,
+      "raw_json_valid": "109/109",
+      "schema_valid": "107/109",
+      "context_valid": "107/109",
+      "decision_correct": "96/109 (88.07%)",
+      "control_exact": "95/109 (87.16%)",
+      "control_exact_rate": 0.8716,
+      "decision_macro_f1": 0.7434,
+      "per_decision": {
+        "route": {
+          "support": 82,
+          "precision": 0.96,
+          "recall": 0.878,
+          "f1": 0.9172
+        },
+        "clarify": {
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "handoff": {
+          "support": 20,
+          "precision": 0.72,
+          "recall": 0.9,
+          "f1": 0.8
+        },
+        "out_of_scope": {
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "respond": {
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "eval_seconds": 298.02
+    }
+  },
+  "a1_v5_ep3": {
+    "val59": {
+      "count": 59,
+      "raw_json_valid": "59/59",
+      "schema_valid": "59/59",
+      "context_valid": "59/59",
+      "decision_correct": "56/59 (94.92%)",
+      "control_exact": "53/59 (89.83%)",
+      "control_exact_rate": 0.8983,
+      "decision_macro_f1": 0.9055,
+      "per_decision": {
+        "route": {
+          "support": 40,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "clarify": {
+          "support": 9,
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8
+        },
+        "handoff": {
+          "support": 4,
+          "precision": 0.5714,
+          "recall": 1.0,
+          "f1": 0.7273
+        },
+        "out_of_scope": {
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "respond": {
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "eval_seconds": 138.87
+    },
+    "test59_v4": {
+      "count": 59,
+      "raw_json_valid": "59/59",
+      "schema_valid": "56/59",
+      "context_valid": "56/59",
+      "decision_correct": "53/59 (89.83%)",
+      "control_exact": "53/59 (89.83%)",
+      "control_exact_rate": 0.8983,
+      "decision_macro_f1": 0.9376,
+      "per_decision": {
+        "route": {
+          "support": 38,
+          "precision": 1.0,
+          "recall": 0.8421,
+          "f1": 0.9143
+        },
+        "clarify": {
+          "support": 11,
+          "precision": 0.8462,
+          "recall": 1.0,
+          "f1": 0.9167
+        },
+        "handoff": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "out_of_scope": {
+          "support": 3,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571
+        },
+        "respond": {
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "eval_seconds": 144.65
+    },
+    "test_mt_v5": {
+      "count": 109,
+      "raw_json_valid": "109/109",
+      "schema_valid": "109/109",
+      "context_valid": "109/109",
+      "decision_correct": "104/109 (95.41%)",
+      "control_exact": "103/109 (94.50%)",
+      "control_exact_rate": 0.945,
+      "decision_macro_f1": 0.7739,
+      "per_decision": {
+        "route": {
+          "support": 82,
+          "precision": 0.9639,
+          "recall": 0.9756,
+          "f1": 0.9697
+        },
+        "clarify": {
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "handoff": {
+          "support": 20,
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9
+        },
+        "out_of_scope": {
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "respond": {
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "eval_seconds": 326.54
+    }
+  },
+  "a1_v5_ep2": {
+    "val59": {
+      "count": 59,
+      "raw_json_valid": "59/59",
+      "schema_valid": "59/59",
+      "context_valid": "59/59",
+      "decision_correct": "58/59 (98.31%)",
+      "control_exact": "55/59 (93.22%)",
+      "control_exact_rate": 0.9322,
+      "decision_macro_f1": 0.966,
+      "per_decision": {
+        "route": {
+          "support": 40,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "clarify": {
+          "support": 9,
+          "precision": 1.0,
+          "recall": 0.8889,
+          "f1": 0.9412
+        },
+        "handoff": {
+          "support": 4,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8889
+        },
+        "out_of_scope": {
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "respond": {
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "eval_seconds": 138.27
+    },
+    "test59_v4": {
+      "count": 59,
+      "raw_json_valid": "59/59",
+      "schema_valid": "58/59",
+      "context_valid": "58/59",
+      "decision_correct": "55/59 (93.22%)",
+      "control_exact": "55/59 (93.22%)",
+      "control_exact_rate": 0.9322,
+      "decision_macro_f1": 0.9437,
+      "per_decision": {
+        "route": {
+          "support": 38,
+          "precision": 1.0,
+          "recall": 0.8947,
+          "f1": 0.9444
+        },
+        "clarify": {
+          "support": 11,
+          "precision": 0.8462,
+          "recall": 1.0,
+          "f1": 0.9167
+        },
+        "handoff": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "out_of_scope": {
+          "support": 3,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571
+        },
+        "respond": {
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "eval_seconds": 135.78
+    },
+    "test_mt_v5": {
+      "count": 109,
+      "raw_json_valid": "109/109",
+      "schema_valid": "109/109",
+      "context_valid": "109/109",
+      "decision_correct": "105/109 (96.33%)",
+      "control_exact": "104/109 (95.41%)",
+      "control_exact_rate": 0.9541,
+      "decision_macro_f1": 0.7798,
+      "per_decision": {
+        "route": {
+          "support": 82,
+          "precision": 0.9643,
+          "recall": 0.9878,
+          "f1": 0.9759
+        },
+        "clarify": {
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "handoff": {
+          "support": 20,
+          "precision": 0.9474,
+          "recall": 0.9,
+          "f1": 0.9231
+        },
+        "out_of_scope": {
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "respond": {
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "eval_seconds": 306.63
+    }
+  }
+}

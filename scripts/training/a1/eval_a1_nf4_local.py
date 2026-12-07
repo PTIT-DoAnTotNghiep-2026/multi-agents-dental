@@ -3,12 +3,13 @@ production 4-bit NF4 FP16 runtime (identical to scripts/qwen_worker.py) on RTX 3
 """
 from __future__ import annotations
 
+import os
+
 import gc
 import json
 import sys
 import time
 from collections import Counter
-import os
 from pathlib import Path
 
 import torch
@@ -17,12 +18,12 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
-sys.path.insert(0, str(Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a1_dataset_v5/scripts"))
+sys.path.insert(0, str(Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a1_dataset_v5/scripts"))
 from train_a1_v5_colab import compute_suite_metrics
 
-TR = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a1_dataset_v5/train_ready"
-RUN_DIR = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a1_dataset_v5/runs/colab_a1_v5"
-OUT_DIR = Path(os.environ.get("DATN_OUTPUTS_DIR", Path(__file__).resolve().parents[3] / "outputs")) / "a1_dataset_v5/runs/local_nf4_eval"
+TR = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a1_dataset_v5/train_ready")
+RUN_DIR = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a1_dataset_v5/runs/colab_a1_v5")
+OUT_DIR = (Path(os.getenv("DATN_OUTPUTS_DIR", str(Path(__file__).resolve().parents[4] / "outputs"))) / "a1_dataset_v5/runs/local_nf4_eval")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 V4_ADAPTER = REPO / r"outputs\a1_training\qwen3_17b_v4_20261106_213145_386069\epoch_02\adapter"

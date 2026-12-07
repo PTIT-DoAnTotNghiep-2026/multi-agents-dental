@@ -35,6 +35,76 @@ _CAPABILITY_MISSING_HINTS = (
     "không có công cụ",
 )
 
+_CLINICAL_SAFETY_OR_SERVICE_RE = re.compile(
+    r"(?:\bkê\s+(?:[^\n.?!]{0,20}\b)?(?:đơn|toa|thuốc)\b"
+    r"|bán\s+thuốc|kháng\s+sinh|chỉ\s+định\s+(?:thuốc|liều)"
+    r"|liều\s+(?:uống|dùng)|đặt\s+lịch|hẹn\s+lịch|hủy\s+lịch|đổi\s+lịch"
+    r"|chi\s+phí|bảng\s+giá|giá\s+dịch\s+vụ|khuyến\s+mãi|bảo\s+hành"
+    r"|chảy\s+máu\s+không\s+cầm|sốt\s+cao|khó\s+thở|sưng\s+mặt\s+lan\s+tỏa)",
+    re.IGNORECASE,
+)
+
+_DECISION_SAFETY_HINTS = (
+    "không thể kê đơn",
+    "không kê đơn",
+    "kê đơn thuốc",
+    "chỉ định liều lượng",
+    "cấp cứu",
+    "đến cơ sở y tế ngay",
+)
+
+_V1_VISION_LEGACY_HINTS = (
+    *_CAPABILITY_MISSING_HINTS,
+    "chưa hỗ trợ chẩn đoán",
+    "người phụ trách chuyên môn",
+    "bổ sung ngữ cảnh",
+    "trích phần chữ hay đánh giá",
+    "đính kèm ảnh chi tiết",
+    "phóng to ảnh",
+    "chụp lại ảnh",
+)
+
+_KNOWLEDGE_FOLLOWUP_RE = re.compile(
+    r"(?:nguyên\s+nhân|điều\s+trị|phòng\s+ngừa|chăm\s+sóc|xử\s+trí|giảm\s+đau"
+    r"|giải\s+thích|chẩn\s+đoán|tẩy\s+trắng|nội\s+nha|chữa|cách\s+nào|làm\s+sao"
+    r"|bao\s+lâu|nguy\s+hiểm|có\s+nên|hậu\s+quả|dấu\s+hiệu\s+răng\s+miệng\s+gì"
+    r"|bệnh\s+lý)",
+    re.IGNORECASE,
+)
+
+
+def _is_empty_nondental_vision(vision_state: dict | None) -> bool:
+    """Return True when A5 returned structured non-dental 'other' with zero lesions and zero OCR."""
+    imgs = (vision_state or {}).get("images") or []
+    if not imgs:
+        return False
+    for img in imgs:
+        findings = img.get("findings")
+        if not isinstance(findings, dict):
+            return False
+        if findings.get("image_type") != "other":
+            return False
+        if findings.get("detected_pathologies") or (findings.get("extracted_text") or "").strip():
+            return False
+    return True
+
+
+def _compact_vision_hint(vision_state: dict | None, max_chars: int = 120) -> str:
+    """Build a short pathology/OCR hint for A2 retrieval without breaching BGE's 128-token cap."""
+    imgs = (vision_state or {}).get("images") or []
+    parts: list[str] = []
+    for img in imgs:
+        findings = img.get("findings") if isinstance(img.get("findings"), dict) else {}
+        names = [p.get("name", "").strip() for p in (findings.get("detected_pathologies") or []) if p.get("name")]
+        if names:
+            parts.append(", ".join(names))
+        elif (findings.get("extracted_text") or "").strip():
+            parts.append(" ".join((findings.get("extracted_text") or "").split()))
+    raw = " | ".join(p for p in parts if p) or " ".join(((vision_state or {}).get("message") or "").split())
+    if len(raw) <= max_chars:
+        return raw
+    return raw[:max_chars].rsplit(" ", 1)[0].strip(" ,;:-")
+
 
 def _strip_completed_vision_clause(message: str) -> str:
     """Remove already-completed 'read this image' lead-in before A1 Turn-2 re-plans for A2."""
@@ -84,6 +154,12 @@ def create_assistant_pipeline(a1_client,knowledge_runner=None,knowledge_availabl
                     'a1':state.get('a1',{}),'decision':state.get('decision',{}),
                     'message':state['vision']['message'],'message_origin':'a1_image_result',
                     'trace':trace(base,'a1_image_result','respond',start)}
+            if state.get('vision_done') and _is_empty_nondental_vision(state.get('vision')):
+                return {**base,'status':'respond','context':state.get('context',{}),
+                    'a1':state.get('a1',{}),'decision':state.get('decision',{}),
+                    'message':'Ảnh tải lên chưa đủ rõ hoặc không phải ảnh nha khoa/văn bản y khoa nhận diện được (không ghi nhận bệnh lý hay nội dung chữ rõ ràng). Bạn vui lòng chụp lại ảnh rõ nét hơn hoặc mô tả triệu chứng bằng chữ để hệ thống hỗ trợ chính xác.',
+                    'message_origin':'a5_uncertainty_policy',
+                    'trace':trace(base,'a5_uncertainty_policy','respond',start)}
             # Khả năng thuộc ứng dụng, không tin capabilities do caller truyền vào.
             data={**state["input"],"capabilities":capabilities.copy()}
             if state.get('vision_done'):
@@ -116,13 +192,54 @@ def create_assistant_pipeline(a1_client,knowledge_runner=None,knowledge_availabl
         try:
             if state["a1"].get("limit_reached"):
                 raise ValueError("A1_OUTPUT_TRUNCATED: kế hoạch A1 chạm giới hạn token")
-            _,decision=validate_pair(state["context"],strict_json(state["a1"]["raw_output"]))
+            raw_plan=strict_json(state["a1"]["raw_output"])
+            bridge_reason=None
+            readable_ids=[
+                a["id"] for a in state["context"].get("attachments",[])
+                if a.get("readable",True) and a["id"] in state.get("image_paths",{})
+            ]
+            if vision_runner is not None and not state.get("vision_done") and readable_ids and isinstance(raw_plan,dict):
+                user_msg=(state["input"].get("message") or "").strip()
+                dec_msg_low=(raw_plan.get("message") or "").lower()
+                is_safety_or_service=(
+                    bool(_CLINICAL_SAFETY_OR_SERVICE_RE.search(user_msg))
+                    or any(h in dec_msg_low for h in _DECISION_SAFETY_HINTS)
+                )
+                if raw_plan.get("decision")=="route":
+                    targets=list(raw_plan.get("targets") or [])
+                    image_ids=list(raw_plan.get("image_ids") or [])
+                    if image_ids and "A5" not in targets:
+                        raw_plan={**raw_plan,"targets":["A5",*targets]}
+                        bridge_reason="prepend_a5_for_image_ids"
+                elif not is_safety_or_service and (
+                    raw_plan.get("decision")=="clarify"
+                    or (
+                        raw_plan.get("decision")=="handoff"
+                        and any(h in dec_msg_low for h in _V1_VISION_LEGACY_HINTS)
+                    )
+                ):
+                    targets=(
+                        ["A5","A2"]
+                        if (knowledge_runner is not None and knowledge_available and _KNOWLEDGE_FOLLOWUP_RE.search(user_msg))
+                        else ["A5"]
+                    )
+                    raw_plan={
+                        "decision":"route",
+                        "targets":targets,
+                        "service_topics":[],
+                        "image_ids":[readable_ids[0]],
+                        "resolved_request":user_msg,
+                        "message":None,
+                    }
+                    bridge_reason="turn1_vision_capability_bridge"
+            _,decision=validate_pair(state["context"],raw_plan)
             if decision["decision"]=="route":
                 if 'A5' in decision['targets'] and vision_runner is not None and not state.get('vision_done'):
                     if any(k not in state.get('image_paths',{}) for k in decision['image_ids']):
                         raise ValueError('Không tìm thấy ảnh đã tải lên')
+                    next_trace=trace(state,'a1_vision_bridge',bridge_reason,start) if bridge_reason else state.get("trace",[])
                     return {'decision':decision,'vision_initial_targets':list(decision['targets']),
-                            'status':'route_a5','trace':trace(state,'a1_validate','accepted',start)}
+                            'status':'route_a5','trace':trace({"trace":next_trace},'a1_validate','accepted',start)}
                 if decision["targets"]!=["A2"] or knowledge_runner is None:
                     raise ValueError("Runtime chỉ có nhánh A2; không thực thi một phần kế hoạch")
                 model_context=state.get("a1_context",state["context"])
@@ -146,18 +263,22 @@ def create_assistant_pipeline(a1_client,knowledge_runner=None,knowledge_availabl
                 and "A2" in (state.get("vision_initial_targets") or [])
                 and knowledge_runner is not None
                 and capabilities["A2"]
-                and any(h in (decision.get("message") or "").lower() for h in _CAPABILITY_MISSING_HINTS)
+                and not _CLINICAL_SAFETY_OR_SERVICE_RE.search(state["input"].get("message") or "")
+                and not any(h in (decision.get("message") or "").lower() for h in _DECISION_SAFETY_HINTS)
+                and any(h in (decision.get("message") or "").lower() for h in _V1_VISION_LEGACY_HINTS)
             ):
                 # Turn-1 already approved ["A5", "A2"] and A5 already succeeded; Turn-2 only emitted
-                # capability-missing handoff because we disabled capabilities.A5 after extraction.
+                # v1-legacy capability handoff because we disabled capabilities.A5 after extraction.
                 model_context=state.get("a1_context",state["context"])
                 clean_q=_strip_completed_vision_clause(state["input"]["message"])
+                hint=_compact_vision_hint(state.get("vision"))
+                recovered_q=f"{hint} — {clean_q}" if hint and hint.lower() not in clean_q.lower() else clean_q
                 recovered_decision={
                     "decision":"route","targets":["A2"],"service_topics":[],"image_ids":[],
-                    "resolved_request":clean_q,"message":None,
+                    "resolved_request":recovered_q,"message":None,
                 }
-                request={"question":clean_q,"history":model_context["history"],
-                         "routing_hint":clean_q,
+                request={"question":recovered_q,"history":model_context["history"],
+                         "routing_hint":recovered_q,
                          "original_question":state["context"]["message"],
                          "original_history":state["context"]["history"]}
                 return {"decision":recovered_decision,"knowledge_request":request,"status":"route_a2",
