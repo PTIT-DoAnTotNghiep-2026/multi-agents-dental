@@ -137,6 +137,63 @@ class AssistantState(TypedDict,total=False):
     vision_done:bool
 
 
+def _adapt_initial_vision_plan(state, plan, capabilities):
+    """Adapt older A1 plans to A5 before validating the resulting plan."""
+    readable_ids = [
+        attachment["id"]
+        for attachment in state["context"].get("attachments", [])
+        if attachment.get("readable", True) and attachment["id"] in state.get("image_paths", {})
+    ]
+    if not capabilities["A5"] or state.get("vision_done") or not readable_ids or not isinstance(plan, dict):
+        return plan, None
+
+    user_message = (state["input"].get("message") or "").strip()
+    decision_message = (plan.get("message") or "").lower()
+    if plan.get("decision") == "route":
+        targets = list(plan.get("targets") or [])
+        image_ids = list(plan.get("image_ids") or [])
+        if image_ids and "A5" not in targets:
+            return {**plan, "targets": ["A5", *targets]}, "prepend_a5_for_image_ids"
+        return plan, None
+
+    if _CLINICAL_SAFETY_OR_SERVICE_RE.search(user_message) or any(
+        hint in decision_message for hint in _DECISION_SAFETY_HINTS
+    ):
+        return plan, None
+
+    legacy_handoff = plan.get("decision") == "handoff" and any(
+        hint in decision_message for hint in _V1_VISION_LEGACY_HINTS
+    )
+    if plan.get("decision") != "clarify" and not legacy_handoff:
+        return plan, None
+
+    targets = ["A5"]
+    if capabilities["A2"] and _KNOWLEDGE_FOLLOWUP_RE.search(user_message):
+        targets.append("A2")
+    return {
+        "decision": "route",
+        "targets": targets,
+        "service_topics": [],
+        "image_ids": [readable_ids[0]],
+        "resolved_request": user_message,
+        "message": None,
+    }, "turn1_vision_capability_bridge"
+
+
+def _knowledge_request(state, routing_hint, *, use_resolved_question):
+    original = state["context"]
+    context = state.get("a1_context", original)
+    request = {
+        "question": routing_hint if use_resolved_question else context["message"],
+        "history": context["history"],
+        "routing_hint": routing_hint,
+    }
+    if use_resolved_question or context != original:
+        request["original_question"] = original["message"]
+        request["original_history"] = original["history"]
+    return request
+
+
 def create_assistant_pipeline(a1_client,knowledge_runner=None,knowledge_available=True,synthesis_agent=None,vision_runner=None):
     capabilities={"A2":knowledge_runner is not None and knowledge_available,"A5":vision_runner is not None,"lookup_clinic_service":False}
 
@@ -193,45 +250,7 @@ def create_assistant_pipeline(a1_client,knowledge_runner=None,knowledge_availabl
             if state["a1"].get("limit_reached"):
                 raise ValueError("A1_OUTPUT_TRUNCATED: kế hoạch A1 chạm giới hạn token")
             raw_plan=strict_json(state["a1"]["raw_output"])
-            bridge_reason=None
-            readable_ids=[
-                a["id"] for a in state["context"].get("attachments",[])
-                if a.get("readable",True) and a["id"] in state.get("image_paths",{})
-            ]
-            if vision_runner is not None and not state.get("vision_done") and readable_ids and isinstance(raw_plan,dict):
-                user_msg=(state["input"].get("message") or "").strip()
-                dec_msg_low=(raw_plan.get("message") or "").lower()
-                is_safety_or_service=(
-                    bool(_CLINICAL_SAFETY_OR_SERVICE_RE.search(user_msg))
-                    or any(h in dec_msg_low for h in _DECISION_SAFETY_HINTS)
-                )
-                if raw_plan.get("decision")=="route":
-                    targets=list(raw_plan.get("targets") or [])
-                    image_ids=list(raw_plan.get("image_ids") or [])
-                    if image_ids and "A5" not in targets:
-                        raw_plan={**raw_plan,"targets":["A5",*targets]}
-                        bridge_reason="prepend_a5_for_image_ids"
-                elif not is_safety_or_service and (
-                    raw_plan.get("decision")=="clarify"
-                    or (
-                        raw_plan.get("decision")=="handoff"
-                        and any(h in dec_msg_low for h in _V1_VISION_LEGACY_HINTS)
-                    )
-                ):
-                    targets=(
-                        ["A5","A2"]
-                        if (knowledge_runner is not None and knowledge_available and _KNOWLEDGE_FOLLOWUP_RE.search(user_msg))
-                        else ["A5"]
-                    )
-                    raw_plan={
-                        "decision":"route",
-                        "targets":targets,
-                        "service_topics":[],
-                        "image_ids":[readable_ids[0]],
-                        "resolved_request":user_msg,
-                        "message":None,
-                    }
-                    bridge_reason="turn1_vision_capability_bridge"
+            raw_plan, bridge_reason = _adapt_initial_vision_plan(state, raw_plan, capabilities)
             _,decision=validate_pair(state["context"],raw_plan)
             if decision["decision"]=="route":
                 if 'A5' in decision['targets'] and vision_runner is not None and not state.get('vision_done'):
@@ -242,19 +261,12 @@ def create_assistant_pipeline(a1_client,knowledge_runner=None,knowledge_availabl
                             'status':'route_a5','trace':trace({"trace":next_trace},'a1_validate','accepted',start)}
                 if decision["targets"]!=["A2"] or knowledge_runner is None:
                     raise ValueError("Runtime chỉ có nhánh A2; không thực thi một phần kế hoạch")
-                model_context=state.get("a1_context",state["context"])
-                if state.get('vision_done') and decision.get("resolved_request"):
-                    # Keep the concise A1-resolved dental query so BGE reranker (128-token cap) never rejects long OCR text.
-                    request={"question":decision["resolved_request"],"history":model_context["history"],
-                             "routing_hint":decision["resolved_request"],
-                             "original_question":state["context"]["message"],
-                             "original_history":state["context"]["history"]}
-                else:
-                    request={"question":model_context["message"],"history":model_context["history"],
-                             "routing_hint":decision["resolved_request"]}
-                    if model_context!=state["context"]:
-                        request["original_question"]=state["context"]["message"]
-                        request["original_history"]=state["context"]["history"]
+                # After OCR, pass A2 the concise resolved question rather than the full image text.
+                request = _knowledge_request(
+                    state,
+                    decision["resolved_request"],
+                    use_resolved_question=bool(state.get("vision_done") and decision["resolved_request"]),
+                )
                 return {"decision":decision,"knowledge_request":request,"status":"route_a2",
                         "trace":trace(state,"a1_validate","accepted",start)}
             if (
@@ -269,7 +281,6 @@ def create_assistant_pipeline(a1_client,knowledge_runner=None,knowledge_availabl
             ):
                 # Turn-1 already approved ["A5", "A2"] and A5 already succeeded; Turn-2 only emitted
                 # v1-legacy capability handoff because we disabled capabilities.A5 after extraction.
-                model_context=state.get("a1_context",state["context"])
                 clean_q=_strip_completed_vision_clause(state["input"]["message"])
                 hint=_compact_vision_hint(state.get("vision"))
                 recovered_q=f"{hint} — {clean_q}" if hint and hint.lower() not in clean_q.lower() else clean_q
@@ -277,10 +288,7 @@ def create_assistant_pipeline(a1_client,knowledge_runner=None,knowledge_availabl
                     "decision":"route","targets":["A2"],"service_topics":[],"image_ids":[],
                     "resolved_request":recovered_q,"message":None,
                 }
-                request={"question":recovered_q,"history":model_context["history"],
-                         "routing_hint":recovered_q,
-                         "original_question":state["context"]["message"],
-                         "original_history":state["context"]["history"]}
+                request = _knowledge_request(state, recovered_q, use_resolved_question=True)
                 return {"decision":recovered_decision,"knowledge_request":request,"status":"route_a2",
                         "trace":trace(state,"a1_validate","accepted",start)}
             message=decision["message"]

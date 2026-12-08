@@ -4,7 +4,7 @@ Repo lưu mã nguồn, dữ liệu, tập huấn luyện, các LoRA adapter và 
 
 ## 1. Tổng quan kiến trúc
 
-Hệ thống dùng LangGraph (`src/graph/assistant_pipeline.py` và `src/graph/knowledge_workflow.py`) để điều phối qua 5 agent chuyên trách:
+Hệ thống dùng LangGraph (`src/graph/assistant_pipeline.py` và `src/graph/knowledge_pipeline.py`) để điều phối qua 5 agent chuyên trách:
 
 | Tác tử | Vai trò | Mô hình nền | Adapter trong repo | Ghi chú kỹ thuật |
 | :--- | :--- | :--- | :--- | :--- |
@@ -109,7 +109,6 @@ multi-agents-dental/
 │   ├── core/                     # Giao tiếp IPC với worker GPU
 │   ├── graph/                    # Đồ thị LangGraph tầng trợ lý & tầng tri thức
 │   ├── rag/                      # Hybrid retriever, reranker, Parent-Child, PubMed live
-│   ├── retrieval/                # Dense index và bộ đánh giá xếp hạng
 │   ├── training/                 # Tiện ích chuẩn hóa hội thoại, prompt, kiểm tra runtime
 │   └── web/                      # Giao diện web (HTML/CSS/JS) hỗ trợ Markdown & lịch sử chat
 ├── tests/                        # Bộ kiểm thử đơn vị và tích hợp (20 file .py)
